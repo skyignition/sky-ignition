@@ -22,12 +22,12 @@ export default function Home() {
         <Hero />
         <Marquee />
         <CoreSolutions />
+        <Comparison />
         <FeaturedProjects />
         <Clients />
         <About />
         <Results />
         <Process />
-        <Comparison />
         <FAQ />
         <CTA />
       </main>

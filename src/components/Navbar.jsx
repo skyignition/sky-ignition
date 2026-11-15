@@ -34,11 +34,9 @@ export default function Navbar() {
             </svg>
           </a>
           <div className="nav-links">
-            <a href="#about-us">About</a>
-            <a href="#results">Results</a>
-            <a href="#process">Process</a>
-            <a href="#comparison">Why Us</a>
-            <a href="#faq">FAQ</a>
+            <a href="#projects">Case Studies</a>
+            <a href="#solutions">Security &amp; QA</a>
+            <a href="#contact">Free Tech Audit</a>
           </div>
           <a href="#contact" className="btn btn-primary btn-sm desktop-cta">
             Book a call
@@ -70,11 +68,9 @@ export default function Navbar() {
         {/* Mobile Dropdown Panel */}
         {isOpen && (
           <div className="mobile-nav-menu">
-            <a href="#about-us" onClick={() => setIsOpen(false)}>About</a>
-            <a href="#results" onClick={() => setIsOpen(false)}>Results</a>
-            <a href="#process" onClick={() => setIsOpen(false)}>Process</a>
-            <a href="#comparison" onClick={() => setIsOpen(false)}>Why Us</a>
-            <a href="#faq" onClick={() => setIsOpen(false)}>FAQ</a>
+            <a href="#projects" onClick={() => setIsOpen(false)}>Case Studies</a>
+            <a href="#solutions" onClick={() => setIsOpen(false)}>Security &amp; QA</a>
+            <a href="#contact" onClick={() => setIsOpen(false)}>Free Tech Audit</a>
             <a href="#contact" className="btn btn-primary btn-sm w-full mt-2" onClick={() => setIsOpen(false)}>
               Book a call
             </a>

@@ -6,7 +6,7 @@ const faqs = [
   },
   {
     question: "What platforms do you advertise on?",
-    answer: "We specialize in Meta (Facebook & Instagram), Google Ads, TikTok, and YouTube—focusing wherever your highest-intent customers spend their time.",
+    answer: "We specialize in Meta (Facebook & Instagram), Google Ads, TikTok, and YouTube, focusing wherever your highest-intent customers spend their time.",
     open: false,
   },
   {
