@@ -2,6 +2,7 @@ import SvgSprites from "@/components/SvgSprites";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
+import CoreSolutions from "@/components/CoreSolutions";
 import FeaturedProjects from "@/components/FeaturedProjects";
 import Clients from "@/components/Clients";
 import About from "@/components/About";
@@ -20,6 +21,7 @@ export default function Home() {
       <main>
         <Hero />
         <Marquee />
+        <CoreSolutions />
         <FeaturedProjects />
         <Clients />
         <About />

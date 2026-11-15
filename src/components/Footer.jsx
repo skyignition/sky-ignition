@@ -5,7 +5,7 @@ export default function Footer() {
         <div className="footer-top">
           <div className="footer-brand">
             <div style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "20px", fontWeight: 700 }}>
-              <svg width="28" height="28">
+              <svg width="22" height="22" viewBox="0 0 24 24" className="text-[#ff4533]">
                 <use href="#logo-icon" />
               </svg>
               Conversion
