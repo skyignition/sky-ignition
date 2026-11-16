@@ -8,38 +8,158 @@ export default function Navbar() {
   return (
     <>
       <header className="nav-wrap">
-        <nav
-          className="nav"
-          style={{
-            background: "rgba(12, 12, 14, 0.28)",
-            backdropFilter: "blur(48px) saturate(220%)",
-            WebkitBackdropFilter: "blur(48px) saturate(220%)",
-            border: "1px solid rgba(255, 255, 255, 0.16)",
-            boxShadow: "0 12px 40px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.18)",
+        <style
+          dangerouslySetInnerHTML={{
+            __html: `
+              .nav-custom {
+                max-width: 1180px !important;
+                width: 95% !important;
+                padding: 10px 16px !important;
+                background: rgba(10, 10, 12, 0.72) !important;
+                backdrop-filter: blur(36px) saturate(200%) !important;
+                -webkit-backdrop-filter: blur(36px) saturate(200%) !important;
+                border: 1px solid rgba(255, 255, 255, 0.12) !important;
+                border-radius: 9999px !important;
+                box-shadow: 0 16px 45px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                font-family: var(--font-main), 'Satoshi', sans-serif !important;
+              }
+              .nav-brand-group {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                text-decoration: none;
+                white-space: nowrap;
+                margin-right: 48px;
+              }
+              .nav-brand-icon-box {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                color: #ff4533;
+              }
+              .nav-brand-name {
+                font-size: 15.5px;
+                font-weight: 700;
+                color: #ffffff;
+                letter-spacing: -0.02em;
+                white-space: nowrap;
+              }
+              .nav-links-center {
+                display: flex;
+                align-items: center;
+                gap: 28px;
+              }
+              .nav-link-item {
+                font-size: 14.5px;
+                font-weight: 500;
+                color: rgba(255, 255, 255, 0.7);
+                text-decoration: none;
+                transition: color 0.18s ease;
+                letter-spacing: -0.01em;
+                white-space: nowrap;
+                opacity: 0.85;
+              }
+              .nav-link-item:hover {
+                color: #ffffff;
+                opacity: 1;
+              }
+              .nav-link-item.active {
+                color: #ffffff;
+                font-weight: 700;
+                opacity: 1;
+              }
+              .nav-audit-pill {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 7px 16px;
+                border-radius: 9999px;
+                background: rgba(255, 69, 51, 0.08);
+                border: 1px solid rgba(255, 69, 51, 0.35);
+                color: #ffffff;
+                font-size: 13.5px;
+                font-weight: 600;
+                letter-spacing: -0.01em;
+                text-decoration: none;
+                transition: background 0.2s ease, border-color 0.2s ease;
+                white-space: nowrap;
+              }
+              .nav-audit-pill:hover {
+                background: rgba(255, 69, 51, 0.16);
+                border-color: rgba(255, 69, 51, 0.6);
+              }
+              .nav-audit-dot {
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: #ff4533;
+              }
+              .nav-cta-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                background: #ff4533;
+                color: #ffffff;
+                font-size: 14px;
+                font-weight: 600;
+                letter-spacing: -0.01em;
+                padding: 10px 20px;
+                border-radius: 9999px;
+                text-decoration: none;
+                transition: background 0.2s ease;
+                white-space: nowrap;
+              }
+              .nav-cta-btn:hover {
+                background: #ff5a4a;
+              }
+              .nav-cta-btn svg {
+                transition: transform 0.18s ease;
+              }
+              .nav-cta-btn:hover svg {
+                transform: translateX(2px);
+              }
+              @media (max-width: 980px) {
+                .nav-links-center, .nav-audit-pill, .nav-cta-btn {
+                  display: none !important;
+                }
+              }
+            `,
           }}
-        >
-          <a
-            href="#hero"
-            aria-label="Home"
-            className="flex items-center text-[#ff4533] hover:text-[#ff5e4d] transition-all hover:scale-105"
-            style={{ color: "#ff4533" }}
-          >
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              style={{ stroke: "#ff4533", color: "#ff4533", filter: "drop-shadow(0 0 8px rgba(255,69,51,0.5))" }}
-            >
-              <use href="#logo-icon" />
-            </svg>
+        />
+
+        <nav className="nav nav-custom">
+          {/* Original Brand Logo & Text */}
+          <a href="#hero" className="nav-brand-group" aria-label="Sky Ignition Labs Home">
+            <div className="nav-brand-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" style={{ stroke: "#ff4533", color: "#ff4533" }}>
+                <use href="#logo-icon" />
+              </svg>
+            </div>
+            <span className="nav-brand-name">Sky Ignition Labs</span>
           </a>
-          <div className="nav-links">
-            <a href="#projects">Case Studies</a>
-            <a href="#solutions">Security &amp; QA</a>
-            <a href="#contact">Free Tech Audit</a>
+
+          {/* Navigation Links */}
+          <div className="nav-links-center">
+            <a href="/" className="nav-link-item">Home</a>
+            <a href="/security" className="nav-link-item">Security &amp; QA</a>
+            <a href="/#projects" className="nav-link-item">Case Studies</a>
+            <a href="/#audit" className="nav-audit-pill">
+              <span className="nav-audit-dot"></span>
+              <span>Free 15-Point Audit</span>
+            </a>
           </div>
-          <a href="#contact" className="btn btn-primary btn-sm desktop-cta">
-            Book a call
+
+          {/* Clean CTA Button */}
+          <a href="#contact" className="nav-cta-btn">
+            <span>Book a call</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
           </a>
 
           {/* Mobile Hamburger Button */}
@@ -68,11 +188,19 @@ export default function Navbar() {
         {/* Mobile Dropdown Panel */}
         {isOpen && (
           <div className="mobile-nav-menu">
-            <a href="#projects" onClick={() => setIsOpen(false)}>Case Studies</a>
-            <a href="#solutions" onClick={() => setIsOpen(false)}>Security &amp; QA</a>
-            <a href="#contact" onClick={() => setIsOpen(false)}>Free Tech Audit</a>
-            <a href="#contact" className="btn btn-primary btn-sm w-full mt-2" onClick={() => setIsOpen(false)}>
-              Book a call
+            <a href="/" onClick={() => setIsOpen(false)}>Home</a>
+            <a href="/security" onClick={() => setIsOpen(false)}>Security &amp; QA</a>
+            <a href="/#projects" onClick={() => setIsOpen(false)}>Case Studies</a>
+            <a href="/#audit" className="nav-audit-pill w-full justify-center my-1" onClick={() => setIsOpen(false)}>
+              <span className="nav-audit-dot"></span>
+              <span>Free 15-Point Audit</span>
+            </a>
+            <a href="#contact" className="nav-cta-btn w-full justify-center mt-2" onClick={() => setIsOpen(false)}>
+              <span>Book a call</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
             </a>
           </div>
         )}

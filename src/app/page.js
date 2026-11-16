@@ -9,6 +9,7 @@ import About from "@/components/About";
 import Results from "@/components/Results";
 import Process from "@/components/Process";
 import Comparison from "@/components/Comparison";
+import FreeAuditBanner from "@/components/FreeAuditBanner";
 import FAQ from "@/components/FAQ";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
@@ -23,6 +24,7 @@ export default function Home() {
         <Marquee />
         <CoreSolutions />
         <Comparison />
+        <FreeAuditBanner />
         <FeaturedProjects />
         <Clients />
         <About />

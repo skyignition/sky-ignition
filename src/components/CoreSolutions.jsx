@@ -2,12 +2,8 @@
 
 import { useState } from "react";
 import {
-  FunnelAuditIcon,
-  CampaignSetupIcon,
-  MaximizeProfitIcon,
   CustomSoftwareIcon,
 } from "./FramerIcons";
-import UserSearchIcon from "./UserSearchIcon";
 import {
   WebExperiencesIcon,
   AiBotIcon,
@@ -20,6 +16,10 @@ export default function CoreSolutions() {
   const toggleCard = (idx) => {
     setExpandedCard(expandedCard === idx ? null : idx);
   };
+
+  const sharedGradient =
+    "radial-gradient(440px 260px at 0% 0%, rgba(255, 69, 51, 0.14) 0%, rgba(20, 20, 24, 0.4) 60%, transparent 100%), #0c0c0e";
+
   const pillars = [
     {
       number: "01",
@@ -41,10 +41,7 @@ export default function CoreSolutions() {
           text: "Built-in speed optimization, clean semantic structure, and high-performance scores out of the box.",
         },
       ],
-      gradient:
-        "radial-gradient(circle at 0% 0%, rgba(20, 115, 230, 0.22) 0%, rgba(13, 13, 13, 0) 65%), #0e0e11",
       accentColor: "#ff4533",
-      borderColor: "rgba(255, 255, 255, 0.1)",
       tag: "Click & Convert",
     },
     {
@@ -67,10 +64,7 @@ export default function CoreSolutions() {
           text: "Full GHL sub-account setups, custom pipeline logic, and frictionless calendar/booking integrations.",
         },
       ],
-      gradient:
-        "radial-gradient(circle at 100% 0%, rgba(255, 69, 51, 0.22) 0%, rgba(13, 13, 13, 0) 65%), #0e0e11",
       accentColor: "#ff4533",
-      borderColor: "rgba(255, 255, 255, 0.1)",
       tag: "Highest-Margin Upsell",
     },
     {
@@ -93,10 +87,7 @@ export default function CoreSolutions() {
           text: "Connecting payment gateways, ERPs, and existing software into one unified system.",
         },
       ],
-      gradient:
-        "radial-gradient(circle at 0% 100%, rgba(255, 140, 50, 0.22) 0%, rgba(13, 13, 13, 0) 65%), #0e0e11",
-      accentColor: "#ff8c32",
-      borderColor: "rgba(255, 255, 255, 0.1)",
+      accentColor: "#ff4533",
       tag: "Full-Stack Custom",
     },
     {
@@ -119,34 +110,8 @@ export default function CoreSolutions() {
           text: "Zero-downtime launches and CI/CD pipelines across Vercel, Firebase, and Netlify.",
         },
       ],
-      gradient:
-        "radial-gradient(circle at 100% 100%, rgba(56, 189, 248, 0.22) 0%, rgba(13, 13, 13, 0) 65%), #0e0e11",
-      accentColor: "#38bdf8",
-      borderColor: "rgba(255, 255, 255, 0.1)",
+      accentColor: "#ff4533",
       tag: "Zero-Risk Delivery",
-    },
-  ];
-
-  const techStack = [
-    {
-      category: "Core Frontend",
-      techs: ["Next.js", "React.js", "TypeScript", "JavaScript (ES6+)"],
-    },
-    {
-      category: "Styling & Motion",
-      techs: ["Tailwind CSS", "Framer Motion", "Shadcn UI", "Vanilla CSS"],
-    },
-    {
-      category: "Backend & Database",
-      techs: ["Node.js", "Express", "PostgreSQL", "MongoDB", "Firebase"],
-    },
-    {
-      category: "CRM & AI Ops",
-      techs: ["GoHighLevel (GHL)", "Custom AI Chat & Voice Agents", "Webhook Automations"],
-    },
-    {
-      category: "DevOps & Cloud",
-      techs: ["Git / GitHub", "Vercel", "Netlify", "End-to-End QA"],
     },
   ];
 
@@ -171,7 +136,7 @@ export default function CoreSolutions() {
         }
         .service-card-lux {
           position: relative;
-          background: #0d0d0d;
+          background: ${sharedGradient};
           border: 1px solid rgba(255, 255, 255, 0.08);
           border-radius: 22px;
           padding: 34px 30px;
@@ -183,15 +148,26 @@ export default function CoreSolutions() {
           cursor: pointer;
           user-select: none;
         }
+        .service-card-lux::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          border-radius: 22px;
+          padding: 1px;
+          background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(255, 255, 255, 0.08) 100%);
+          -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+          mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+          -webkit-mask-composite: xor;
+          mask-composite: exclude;
+          pointer-events: none;
+        }
         .service-card-lux:hover {
           transform: translateY(-4px);
           border-color: rgba(255, 255, 255, 0.16);
-          background: #101010;
           box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
         }
         .service-card-lux.expanded {
           border-color: rgba(255, 255, 255, 0.22);
-          background: #111111;
         }
         .card-top-row {
           display: flex;
@@ -311,13 +287,14 @@ export default function CoreSolutions() {
           padding-top: 16px;
         }
         .card-deliverables-panel {
-          background: #090909;
-          border: 1px solid rgba(255, 255, 255, 0.05);
+          background: rgba(0, 0, 0, 0.45);
+          border: 1px solid rgba(255, 255, 255, 0.06);
           border-radius: 16px;
           padding: 16px 18px;
           display: flex;
           flex-direction: column;
           gap: 12px;
+          backdrop-filter: blur(10px);
         }
         .drawer-header {
           font-size: 10px;
@@ -351,115 +328,6 @@ export default function CoreSolutions() {
           font-size: 12px;
           color: rgba(255, 255, 255, 0.55);
           line-height: 1.45;
-        }
-        .tech-variations-wrap {
-          max-width: 1100px;
-          margin: 0 auto 64px;
-        }
-        .tech-var-label {
-          display: flex;
-          align-items: center;
-          gap: 14px;
-          margin: 48px 0 24px;
-        }
-        .tech-var-pill {
-          font-family: monospace;
-          font-size: 11px;
-          font-weight: 700;
-          letter-spacing: 0.1em;
-          text-transform: uppercase;
-          color: #ff4533;
-          background: rgba(255, 69, 51, 0.1);
-          border: 1px solid rgba(255, 69, 51, 0.25);
-          padding: 5px 12px;
-          border-radius: 999px;
-          white-space: nowrap;
-        }
-        .tech-var-line {
-          height: 1px;
-          flex: 1;
-          background: rgba(255, 255, 255, 0.08);
-        }
-        /* Tech Stack Variation 1: Borderless Open Table (No Cards) */
-        .tech-open-table {
-          width: 100%;
-          border-top: 1px solid rgba(255, 255, 255, 0.12);
-        }
-        .tech-open-row {
-          display: grid;
-          grid-template-columns: 240px 1fr;
-          gap: 32px;
-          padding: 22px 12px;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-          align-items: center;
-        }
-        @media (max-width: 768px) {
-          .tech-open-row {
-            grid-template-columns: 1fr;
-            gap: 10px;
-          }
-        }
-        .tech-open-cat {
-          font-size: 15px;
-          font-weight: 500;
-          color: rgba(255, 255, 255, 0.48);
-          letter-spacing: -0.01em;
-        }
-        .tech-open-items {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
-          gap: 12px 28px;
-        }
-        .tech-open-item {
-          font-size: 16.5px;
-          font-weight: 500;
-          color: #ffffff;
-          letter-spacing: -0.015em;
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-        }
-        .tech-open-dot {
-          width: 5px;
-          height: 5px;
-          border-radius: 50%;
-          background: #ff4533;
-        }
-        /* Tech Stack Variation 2: Editorial Paragraph with Highlighted Words */
-        .tech-editorial-box {
-          max-width: 960px;
-          margin: 0 auto;
-          padding: 12px 0;
-        }
-        .tech-editorial-p {
-          font-size: clamp(21px, 2.5vw, 31px);
-          font-weight: 400;
-          line-height: 1.52;
-          letter-spacing: -0.025em;
-          color: rgba(255, 255, 255, 0.4);
-        }
-        .tech-editorial-p .hl-w {
-          color: #ffffff;
-          font-weight: 500;
-        }
-        .tech-editorial-p .hl-c {
-          color: #ff4533;
-          font-family: var(--font-serif), 'Instrument Serif', serif;
-          font-style: italic;
-          font-size: 1.12em;
-          font-weight: 400;
-          padding: 0 3px;
-        }
-        .tech-editorial-p .hl-tag {
-          display: inline-block;
-          color: #ffffff;
-          font-weight: 500;
-          background: rgba(255, 255, 255, 0.06);
-          border: 1px solid rgba(255, 255, 255, 0.12);
-          border-radius: 8px;
-          padding: 0px 10px;
-          margin: 0 2px;
         }
       `,
         }}
@@ -558,28 +426,6 @@ export default function CoreSolutions() {
               </div>
             );
           })}
-        </div>
-
-        {/* Section 4: Scope-Flex Bridge */}
-        <div className="scope-flex-banner">
-          <div className="scope-flex-content">
-            <div className="scope-tag">SCOPE-FLEX BRIDGE</div>
-            <h3 className="scope-title">
-              Have a custom client request that doesn&apos;t fit a neat box?
-            </h3>
-            <p className="scope-text">
-              Whether you need a rapid 48-hour landing page build, a legacy codebase rescue, or a dedicated white-label engineering pod for ongoing retainers, <strong>send us the brief.</strong> If it lives in the modern web or AI ecosystem, we’ll scope it within 24 hours.
-            </p>
-            <div className="scope-action">
-              <a href="#contact" className="btn btn-primary scope-btn">
-                Scope a Project With Us
-                <svg width="18" height="18" viewBox="0 0 256 256" fill="currentColor">
-                  <use href="#arrow-right" />
-                </svg>
-              </a>
-            </div>
-          </div>
-          <div className="scope-glow"></div>
         </div>
       </div>
     </section>

@@ -15,7 +15,7 @@ export default function Comparison() {
           Developers who can&apos;t <span className="hl-problem">communicate or miss deadlines</span>
         </>
       ),
-      highlight: "Dedicated Account Lead (Faizan) + Lead Engineer (Talha)",
+      highlight: "Dedicated Account Lead + Lead Engineer",
       rest: " on every build",
     },
     {
@@ -148,29 +148,44 @@ export default function Comparison() {
             }
 
             /* =========================================================
-               VARIATION 1: Borderless Open Table Format (No Cards)
+               VARIATION 1: Translucent Glass Border Card Table
                ========================================================= */
+            .comp-v2-container {
+              max-width: 1400px !important;
+            }
             .comp-open-table {
               width: 100%;
-              max-width: 1080px;
+              max-width: 1360px;
               margin: 0 auto;
-              border-collapse: collapse;
+              background: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.035) 0%,
+                rgba(255, 255, 255, 0.012) 100%
+              );
+              border: 1px solid rgba(255, 255, 255, 0.1);
+              border-radius: 24px;
+              padding: 14px 40px 18px;
+              backdrop-filter: blur(16px);
+              -webkit-backdrop-filter: blur(16px);
+              box-shadow:
+                0 24px 60px rgba(0, 0, 0, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
             }
             .comp-table-head {
               display: grid;
-              grid-template-columns: 1fr 1.15fr;
-              gap: 40px;
-              padding: 0 16px 22px;
-              border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+              grid-template-columns: 1fr 1fr;
+              gap: 48px;
+              padding: 24px 16px 24px;
+              border-bottom: 1px solid rgba(255, 255, 255, 0.12);
             }
             .comp-table-head-old {
-              font-size: 20px;
+              font-size: 22px;
               font-weight: 500;
               letter-spacing: -0.02em;
               color: rgba(255, 255, 255, 0.42);
             }
             .comp-table-head-new {
-              font-size: 22px;
+              font-size: 24px;
               font-weight: 500;
               letter-spacing: -0.02em;
               color: #ffffff;
@@ -182,45 +197,119 @@ export default function Comparison() {
               font-family: var(--font-serif), 'Instrument Serif', serif;
               font-style: italic;
               font-weight: 400;
-              font-size: 25px;
+              font-size: 27px;
             }
             .comp-table-row {
               display: grid;
-              grid-template-columns: 1fr 1.15fr;
-              gap: 40px;
-              padding: 22px 16px;
+              grid-template-columns: 1fr 1fr;
+              gap: 48px;
+              padding: 24px 16px;
               border-bottom: 1px solid rgba(255, 255, 255, 0.07);
               align-items: center;
+              border-radius: 12px;
               transition: background 0.2s ease;
             }
-            .comp-table-row:hover {
-              background: rgba(255, 255, 255, 0.02);
+            .comp-table-row:last-child {
+              border-bottom: none;
             }
-            @media (max-width: 860px) {
-              .comp-table-head {
-                display: none;
-              }
-              .comp-table-row {
-                grid-template-columns: 1fr;
-                gap: 12px;
-                padding: 20px 8px;
-              }
+            .comp-table-row:hover {
+              background: rgba(255, 255, 255, 0.03);
             }
             .comp-cell-old {
               display: flex;
               align-items: center;
               gap: 14px;
-              font-size: 16px;
-              color: rgba(255, 255, 255, 0.46);
+              font-size: 17.5px;
+              color: rgba(255, 255, 255, 0.48);
               line-height: 1.5;
+              white-space: nowrap;
             }
             .comp-cell-new {
               display: flex;
               align-items: center;
               gap: 14px;
-              font-size: 16.5px;
-              color: rgba(255, 255, 255, 0.78);
+              font-size: 17.5px;
+              color: rgba(255, 255, 255, 0.82);
               line-height: 1.5;
+              white-space: nowrap;
+            }
+            .comp-mobile-stack {
+              display: none;
+            }
+            @media (max-width: 1080px) {
+              .comp-open-table {
+                display: none;
+              }
+              .comp-mobile-stack {
+                display: flex;
+                flex-direction: column;
+                gap: 24px;
+                width: 100%;
+              }
+              .comp-mobile-card {
+                background: linear-gradient(
+                  180deg,
+                  rgba(255, 255, 255, 0.04) 0%,
+                  rgba(255, 255, 255, 0.015) 100%
+                );
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 20px;
+                padding: 24px 20px;
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                box-shadow:
+                  0 20px 50px rgba(0, 0, 0, 0.5),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.12);
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+              }
+              .comp-mobile-card.new-card-mobile {
+                border-color: rgba(56, 189, 248, 0.22);
+                background: linear-gradient(
+                  180deg,
+                  rgba(56, 189, 248, 0.06) 0%,
+                  rgba(255, 255, 255, 0.015) 100%
+                );
+              }
+              .comp-mobile-card-title {
+                font-size: 19px;
+                font-weight: 500;
+                letter-spacing: -0.02em;
+                padding-bottom: 14px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                display: flex;
+                align-items: center;
+                gap: 10px;
+              }
+              .comp-mobile-card-title.old-title {
+                color: rgba(255, 255, 255, 0.5);
+              }
+              .comp-mobile-card-title.new-title {
+                color: #ffffff;
+              }
+              .comp-mobile-card-title .serif-italic {
+                font-family: var(--font-serif), 'Instrument Serif', serif;
+                font-style: italic;
+                font-weight: 400;
+                font-size: 22px;
+              }
+              .comp-mobile-item {
+                display: flex;
+                align-items: flex-start;
+                gap: 12px;
+                font-size: 16px;
+                line-height: 1.5;
+              }
+              .comp-mobile-item.old-item {
+                color: rgba(255, 255, 255, 0.5);
+              }
+              .comp-mobile-item.new-item {
+                color: rgba(255, 255, 255, 0.82);
+              }
+              .comp-mobile-item .comp-v2-icon {
+                margin-top: 3px;
+              }
             }
             .hl-word {
               color: #38bdf8;
@@ -450,6 +539,67 @@ export default function Comparison() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Mobile Stacked Cards (Top: The Old Way, Bottom: Sky Ignition Labs) */}
+        <div className="comp-mobile-stack">
+          <div className="comp-mobile-card old-card-mobile">
+            <div className="comp-mobile-card-title old-title">
+              The Old Way (Freelancers &amp; In-House)
+            </div>
+            {rows.map((r, idx) => (
+              <div key={`mob-old-${idx}`} className="comp-mobile-item old-item">
+                <svg
+                  className="comp-v2-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#7a7a7a"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+                <span>{r.problem}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="comp-mobile-card new-card-mobile">
+            <div className="comp-mobile-card-title new-title">
+              <span className="comp-v2-brand-badge">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#000000" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+                  <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+                  <path d="M9 12H4s.55-3.03 2-4.5c1.62-1.63 5-2.5 5-2.5" />
+                  <path d="M15 15v5s3.03-.55 4.5-2c1.63-1.62 2.5-5 2.5-5" />
+                </svg>
+              </span>
+              <span>
+                Sky Ignition <span className="serif-italic">Labs</span>
+              </span>
+            </div>
+            {rows.map((r, idx) => (
+              <div key={`mob-new-${idx}`} className="comp-mobile-item new-item">
+                <svg
+                  className="comp-v2-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#38bdf8"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span>
+                  <span className="hl-word">{r.highlight}</span>
+                  {r.rest}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
