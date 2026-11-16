@@ -1,7 +1,7 @@
 import { SvgSprites, Navbar, Footer } from "@/components";
 
 export const metadata = {
-  title: "Engineering Standards & 15-Point Security Audit | Sky Ignition Labs",
+  title: "Engineering Standards & Security | Sky Ignition Labs",
   description:
     "How Sky Ignition Labs protects your agency's reputation on every build with locked-down security, scalable architecture, and a 15-point manual inspection protocol.",
 };
@@ -9,56 +9,46 @@ export const metadata = {
 export default function SecurityPage() {
   const risks = [
     {
-      number: "01",
-      title: "The Traffic Crash",
+      title: "1. The Traffic Crash",
       pain: "A client runs a big ad campaign, traffic spikes, and the site freezes or throws errors because the code wasn't built to scale.",
       cost: "Refunded retainers, wasted ad spend, and an angry client blaming your agency.",
-      tag: "Scale Bottleneck",
     },
     {
-      number: "02",
-      title: "The Silent Data Leak",
+      title: "2. The Silent Data Leak",
       pain: "Cheap builds often leave database doors unlocked or expose private API keys right in the browser code.",
-      cost: "Customer emails, leads, and payment details get scraped, turning a $5,000 project into a legal nightmare.",
-      tag: "Security Exposure",
+      cost: "Customer emails, leads, and payment details get scraped—turning a $5,000 web project into a legal nightmare.",
     },
     {
-      number: "03",
-      title: "The 'Spaghetti Code' Trap",
+      title: "3. The \"Spaghetti Code\" Trap",
       pain: "AI-pasted code works until you need one small change, at which point three other features break.",
       cost: "Simple updates take weeks, or you end up paying to rebuild the entire site from scratch.",
-      tag: "Technical Debt",
     },
   ];
 
   const standards = [
     {
       title: "Locked-Down Credentials & Keys",
-      desc: "We never leave passwords, database keys, or third-party integrations exposed in public code. Everything sensitive stays behind secure server walls and environment isolation.",
-      badge: "Zero Client Leaks",
+      desc: "We never leave passwords, database keys, or third-party integrations exposed in public code. Everything sensitive stays behind secure server walls.",
     },
     {
       title: "Built for Real-World Traffic",
-      desc: "Whether your client gets 50 visitors a day or 50,000 from a viral campaign, we structure databases and hosting so pages stay fast, responsive, and 100% online.",
-      badge: "High-Concurrency",
+      desc: "Whether your client gets 50 visitors a day or 50,000 from a viral campaign, we structure databases and hosting so pages stay fast and online.",
     },
     {
       title: "Clean, Maintainable Architecture",
-      desc: "No messy shortcuts. Our engineering team writes structured, documented code so future features can be added cleanly without breaking what already works.",
-      badge: "Scalable Codebase",
+      desc: "No messy shortcuts. Talha and our engineering team write structured, documented code so future features can be added cleanly without breaking what already works.",
     },
     {
       title: "Pre-Launch Security & Stress Audit",
       desc: "Before we ever hand you a staging link, we test forms, logins, permissions, and mobile responsiveness so you look like a hero on launch day.",
-      badge: "15-Point QA Pass",
     },
   ];
 
-  const auditPillars = [
+  const pillars = [
     {
-      pillarNum: "PILLAR 01",
+      tag: "Pillar 01",
       title: "Exposed Keys, Data Leaks & Infrastructure Security",
-      subtitle: "Protecting your agency from data breaches, hijacked webhooks, and compliance nightmares.",
+      desc: "Protecting your agency from data breaches, hijacked webhooks, and compliance nightmares.",
       points: [
         {
           num: "01",
@@ -83,9 +73,9 @@ export default function SecurityPage() {
       ],
     },
     {
-      pillarNum: "PILLAR 02",
+      tag: "Pillar 02",
       title: "Core Web Vitals & Paid-Traffic Speed Bottlenecks",
-      subtitle: "Eliminating the hidden performance drag that quietly inflates your client’s CPA and kills ad ROAS.",
+      desc: "Eliminating the hidden performance drag that quietly inflates your client’s CPA and kills ad ROAS.",
       points: [
         {
           num: "05",
@@ -110,9 +100,9 @@ export default function SecurityPage() {
       ],
     },
     {
-      pillarNum: "PILLAR 03",
+      tag: "Pillar 03",
       title: "AI Agent Guardrails & Prompt-Injection Defense",
-      subtitle: "Making sure your client’s AI chatbot doesn't hallucinate fake discounts, leak system prompts, or drain your API wallet.",
+      desc: "Making sure your client’s AI chatbot doesn't hallucinate fake discounts, leak system prompts, or drain your API wallet.",
       points: [
         {
           num: "09",
@@ -137,9 +127,9 @@ export default function SecurityPage() {
       ],
     },
     {
-      pillarNum: "PILLAR 04",
+      tag: "Pillar 04",
       title: "Mobile QA, Lead Capture & Conversion Integrity",
-      subtitle: "Ensuring every click, form submission, and calendar booking actually lands in your client's CRM.",
+      desc: "Ensuring every click, form submission, and calendar booking actually lands in your client's CRM.",
       points: [
         {
           num: "13",
@@ -165,575 +155,394 @@ export default function SecurityPage() {
       <SvgSprites />
       <Navbar />
 
-      <main className="security-page-wrap">
+      <main className="editorial-page">
         <style
           dangerouslySetInnerHTML={{
             __html: `
-              .security-page-wrap {
+              .editorial-page {
                 background: #000000;
                 color: #ffffff;
                 font-family: var(--font-main), 'Satoshi', sans-serif;
                 min-height: 100vh;
                 padding-top: 140px;
-                padding-bottom: 100px;
-                position: relative;
-                overflow: hidden;
+                padding-bottom: 120px;
               }
-              .sec-container {
-                max-width: 1140px;
+              .editorial-container {
+                max-width: 780px;
                 margin: 0 auto;
                 padding: 0 24px;
-                position: relative;
-                z-index: 2;
               }
 
-              /* Hero Section */
-              .sec-hero {
-                text-align: center;
-                max-width: 880px;
-                margin: 0 auto 90px;
-              }
-              .sec-eyebrow {
-                display: inline-flex;
-                align-items: center;
-                gap: 8px;
-                padding: 6px 16px;
-                border-radius: 9999px;
-                background: rgba(255, 69, 51, 0.08);
-                border: 1px solid rgba(255, 69, 51, 0.28);
-                color: #ff4533;
-                font-family: monospace;
-                font-size: 11.5px;
-                font-weight: 600;
-                letter-spacing: 0.08em;
-                text-transform: uppercase;
-                margin-bottom: 24px;
-              }
-              .sec-eyebrow-dot {
-                width: 6px;
-                height: 6px;
-                border-radius: 50%;
-                background: #ff4533;
-              }
-              .sec-h1 {
-                font-size: clamp(38px, 5.2vw, 64px);
+              /* Typography Styles */
+              .editorial-h1 {
+                font-size: clamp(34px, 4.4vw, 52px);
                 font-weight: 600;
                 letter-spacing: -0.035em;
-                line-height: 1.1;
+                line-height: 1.15;
                 color: #ffffff;
-                margin-bottom: 24px;
+                margin: 0 0 28px 0;
               }
-              .sec-h1 .serif-italic {
+              .editorial-h1 .serif-italic {
                 font-family: var(--font-serif), 'Instrument Serif', serif;
                 font-style: italic;
                 font-weight: 400;
-                letter-spacing: 0;
               }
-              .sec-sub {
-                font-size: clamp(16px, 1.9vw, 18.5px);
-                line-height: 1.62;
+              .editorial-lead {
+                font-size: 17.5px;
+                line-height: 1.68;
                 color: rgba(255, 255, 255, 0.65);
-                max-width: 740px;
-                margin: 0 auto 36px;
+                margin-bottom: 48px;
               }
 
-              /* Section 1: The Hidden Risks */
-              .sec-block {
-                margin-bottom: 110px;
+              .editorial-divider {
+                width: 100%;
+                height: 1px;
+                background: rgba(255, 255, 255, 0.1);
+                margin: 48px 0;
               }
-              .sec-block-header {
-                text-align: center;
-                max-width: 720px;
-                margin: 0 auto 48px;
-              }
-              .sec-block-tag {
-                font-family: monospace;
-                font-size: 11px;
-                letter-spacing: 0.12em;
-                text-transform: uppercase;
-                color: rgba(255, 255, 255, 0.45);
-                margin-bottom: 12px;
-              }
-              .sec-block-h2 {
-                font-size: clamp(28px, 3.4vw, 42px);
+
+              .editorial-h2 {
+                font-size: clamp(24px, 3vw, 32px);
                 font-weight: 600;
                 letter-spacing: -0.025em;
-                line-height: 1.2;
+                line-height: 1.25;
                 color: #ffffff;
-                margin-bottom: 14px;
+                margin: 0 0 16px 0;
               }
-              .sec-block-h2 .serif-italic {
+              .editorial-h2 .serif-italic {
                 font-family: var(--font-serif), 'Instrument Serif', serif;
                 font-style: italic;
                 font-weight: 400;
               }
-              .sec-block-desc {
+              .editorial-sub {
                 font-size: 15.5px;
-                color: rgba(255, 255, 255, 0.55);
-                line-height: 1.6;
-              }
-              .sec-risk-grid {
-                display: grid;
-                grid-template-columns: repeat(3, 1fr);
-                gap: 24px;
-              }
-              @media (max-width: 880px) {
-                .sec-risk-grid {
-                  grid-template-columns: 1fr;
-                  gap: 20px;
-                }
-              }
-              .sec-risk-card {
-                background:
-                  radial-gradient(320px 200px at 0% 0%, rgba(255, 69, 51, 0.1) 0%, rgba(13, 13, 15, 0.6) 70%, transparent 100%),
-                  #0c0c0e;
-                border: 1px solid rgba(255, 255, 255, 0.08);
-                border-radius: 20px;
-                padding: 32px 28px;
-                display: flex;
-                flex-direction: column;
-                justify-content: space-between;
-                box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-                transition: transform 0.25s ease, border-color 0.25s ease;
-              }
-              .sec-risk-card:hover {
-                transform: translateY(-4px);
-                border-color: rgba(255, 69, 51, 0.35);
-              }
-              .sec-risk-top {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                margin-bottom: 20px;
-              }
-              .sec-risk-num {
-                font-family: monospace;
-                font-size: 13px;
-                font-weight: 700;
-                color: #ff4533;
-                background: rgba(255, 69, 51, 0.12);
-                border: 1px solid rgba(255, 69, 51, 0.25);
-                padding: 3px 9px;
-                border-radius: 6px;
-              }
-              .sec-risk-tag {
-                font-family: monospace;
-                font-size: 10.5px;
-                color: rgba(255, 255, 255, 0.4);
-                text-transform: uppercase;
-                letter-spacing: 0.06em;
-              }
-              .sec-risk-title {
-                font-size: 20px;
-                font-weight: 600;
-                color: #ffffff;
-                letter-spacing: -0.02em;
-                margin-bottom: 12px;
-              }
-              .sec-risk-pain {
-                font-size: 14.5px;
-                line-height: 1.58;
-                color: rgba(255, 255, 255, 0.62);
-                margin-bottom: 20px;
-              }
-              .sec-risk-cost-box {
-                padding: 14px 16px;
-                background: rgba(239, 68, 68, 0.06);
-                border: 1px solid rgba(239, 68, 68, 0.2);
-                border-radius: 12px;
-              }
-              .sec-cost-lbl {
-                font-family: monospace;
-                font-size: 10px;
-                text-transform: uppercase;
-                letter-spacing: 0.08em;
-                color: #f87171;
-                font-weight: 700;
-                margin-bottom: 4px;
-              }
-              .sec-cost-val {
-                font-size: 13px;
-                line-height: 1.5;
-                color: rgba(255, 255, 255, 0.85);
+                line-height: 1.65;
+                color: rgba(255, 255, 255, 0.6);
+                margin-bottom: 32px;
               }
 
-              /* 15-POINT PROTOCOL BENTO GRID */
-              .sec-15pt-grid {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                gap: 24px;
-              }
-              @media (max-width: 900px) {
-                .sec-15pt-grid {
-                  grid-template-columns: 1fr;
-                }
-              }
-              .sec-pillar-card {
-                background:
-                  radial-gradient(400px 220px at 0% 0%, rgba(255, 69, 51, 0.08) 0%, rgba(13, 13, 15, 0.7) 65%, transparent 100%),
-                  #0c0c0e;
-                border: 1px solid rgba(255, 255, 255, 0.09);
-                border-radius: 24px;
-                padding: 32px 30px;
-                display: flex;
-                flex-direction: column;
-                gap: 24px;
-                box-shadow: 0 16px 45px rgba(0, 0, 0, 0.55);
-                transition: transform 0.25s ease, border-color 0.25s ease;
-              }
-              .sec-pillar-card:hover {
-                transform: translateY(-3px);
-                border-color: rgba(255, 255, 255, 0.18);
-              }
-              .sec-pillar-head {
-                padding-bottom: 18px;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-              }
-              .sec-pillar-label {
-                font-family: monospace;
-                font-size: 11px;
-                font-weight: 700;
-                letter-spacing: 0.1em;
-                color: #ff4533;
-                background: rgba(255, 69, 51, 0.1);
-                border: 1px solid rgba(255, 69, 51, 0.25);
-                padding: 3px 9px;
-                border-radius: 6px;
-                display: inline-block;
-                margin-bottom: 12px;
-              }
-              .sec-pillar-title {
+              .editorial-h3 {
                 font-size: 20px;
                 font-weight: 600;
-                color: #ffffff;
                 letter-spacing: -0.02em;
-                line-height: 1.3;
-                margin-bottom: 8px;
+                color: #ffffff;
+                margin: 32px 0 12px 0;
               }
-              .sec-pillar-sub {
-                font-size: 13.5px;
-                line-height: 1.55;
-                color: rgba(255, 255, 255, 0.55);
+              .editorial-h4 {
+                font-size: 17px;
+                font-weight: 600;
+                letter-spacing: -0.015em;
+                color: #ffffff;
+                margin: 24px 0 8px 0;
+              }
+
+              /* Editorial Content Blocks */
+              .editorial-item {
+                margin-bottom: 32px;
+              }
+              .editorial-item p {
+                font-size: 15.5px;
+                line-height: 1.68;
+                color: rgba(255, 255, 255, 0.65);
+                margin: 8px 0;
+              }
+              .editorial-item strong {
+                color: #ffffff;
+                font-weight: 600;
+              }
+
+              /* Table of Contents / Index Box */
+              .editorial-index-box {
+                background: rgba(255, 255, 255, 0.02);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 12px;
+                padding: 24px 28px;
+                margin: 36px 0 52px;
+              }
+              .editorial-index-title {
+                font-family: monospace;
+                font-size: 11px;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: rgba(255, 255, 255, 0.4);
+                margin-bottom: 14px;
+              }
+              .editorial-index-list {
+                list-style: none;
+                padding: 0;
                 margin: 0;
-              }
-              .sec-pillar-items {
                 display: flex;
                 flex-direction: column;
-                gap: 18px;
+                gap: 10px;
               }
-              .sec-point-row {
+              .editorial-index-list a {
+                color: rgba(255, 255, 255, 0.75);
+                text-decoration: none;
+                font-size: 14.5px;
+                transition: color 0.15s ease;
+              }
+              .editorial-index-list a:hover {
+                color: #ff4533;
+              }
+
+              /* Checklist Points */
+              .editorial-check-item {
                 display: flex;
                 align-items: flex-start;
                 gap: 14px;
+                margin-bottom: 24px;
               }
-              .sec-point-num {
-                font-family: monospace;
-                font-size: 12px;
-                font-weight: 700;
-                color: #ff4533;
-                background: rgba(255, 69, 51, 0.12);
-                border: 1px solid rgba(255, 69, 51, 0.25);
-                padding: 3px 7px;
-                border-radius: 6px;
-                flex-shrink: 0;
+              .editorial-check-icon {
+                color: #38bdf8;
+                font-size: 16px;
                 margin-top: 2px;
-              }
-              .sec-point-content {
-                display: flex;
-                flex-direction: column;
-                gap: 4px;
-              }
-              .sec-point-title {
-                font-size: 15px;
-                font-weight: 600;
-                color: #ffffff;
-                letter-spacing: -0.01em;
-                line-height: 1.35;
-              }
-              .sec-point-desc {
-                font-size: 13px;
-                line-height: 1.55;
-                color: rgba(255, 255, 255, 0.6);
-                margin: 0;
-              }
-
-              /* Section 2: Standards Checklist */
-              .sec-standards-grid {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                gap: 22px;
-              }
-              @media (max-width: 820px) {
-                .sec-standards-grid {
-                  grid-template-columns: 1fr;
-                }
-              }
-              .sec-std-card {
-                background:
-                  radial-gradient(320px 200px at 100% 0%, rgba(56, 189, 248, 0.08) 0%, rgba(13, 13, 15, 0.6) 70%, transparent 100%),
-                  #0c0c0e;
-                border: 1px solid rgba(255, 255, 255, 0.08);
-                border-radius: 20px;
-                padding: 30px 28px;
-                display: flex;
-                flex-direction: column;
-                gap: 14px;
-                transition: transform 0.25s ease, border-color 0.25s ease;
-              }
-              .sec-std-card:hover {
-                transform: translateY(-3px);
-                border-color: rgba(56, 189, 248, 0.35);
-              }
-              .sec-std-header {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 12px;
-              }
-              .sec-std-title-wrap {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-              }
-              .sec-std-icon {
-                width: 22px;
-                height: 22px;
-                color: #38bdf8;
                 flex-shrink: 0;
               }
-              .sec-std-title {
-                font-size: 17.5px;
+              .editorial-check-content h4 {
+                font-size: 16.5px;
                 font-weight: 600;
                 color: #ffffff;
-                letter-spacing: -0.015em;
+                margin: 0 0 6px 0;
+                letter-spacing: -0.01em;
               }
-              .sec-std-badge {
-                font-family: monospace;
-                font-size: 11px;
-                color: #38bdf8;
-                background: rgba(56, 189, 248, 0.1);
-                border: 1px solid rgba(56, 189, 248, 0.25);
-                padding: 3px 9px;
-                border-radius: 6px;
-                white-space: nowrap;
-              }
-              .sec-std-desc {
-                font-size: 14.5px;
-                line-height: 1.62;
+              .editorial-check-content p {
+                font-size: 15px;
+                line-height: 1.65;
                 color: rgba(255, 255, 255, 0.65);
                 margin: 0;
               }
 
-              /* Section 3: Final Callout Box */
-              .sec-cta-card {
-                background: #0d0d10;
+              /* 15-Point Protocol Section */
+              .pillar-section {
+                margin-top: 40px;
+                padding-top: 24px;
+                border-top: 1px solid rgba(255, 255, 255, 0.08);
+              }
+              .pillar-tag {
+                display: none;
+              }
+              .pillar-title {
+                font-size: clamp(24px, 3vw, 32px);
+                font-weight: 600;
+                color: #ffffff;
+                letter-spacing: -0.025em;
+                line-height: 1.25;
+                margin: 0 0 12px 0;
+                text-align: center;
+              }
+              .pillar-title .pillar-prefix {
+                color: #ff4533;
+                margin-right: 10px;
+                font-weight: 700;
+              }
+              .pillar-desc {
+                font-size: 14.5px;
+                line-height: 1.6;
+                color: rgba(255, 255, 255, 0.55);
+                margin: 0 auto 28px auto;
+                text-align: center;
+                max-width: 620px;
+              }
+              .point-item {
+                margin-bottom: 22px;
+              }
+              .point-header {
+                font-size: 16px;
+                font-weight: 600;
+                color: #ffffff;
+                letter-spacing: -0.01em;
+                margin-bottom: 6px;
+              }
+              .point-header .point-num {
+                font-family: monospace;
+                color: #ff4533;
+                margin-right: 8px;
+              }
+              .point-desc {
+                font-size: 14.5px;
+                line-height: 1.65;
+                color: rgba(255, 255, 255, 0.65);
+                margin: 0;
+              }
+
+              /* Bottom CTA Banner (Clean template-style) */
+              .editorial-cta-box {
+                margin-top: 80px;
+                padding: 56px 36px;
+                background: #09090b;
                 border: 1px solid rgba(255, 255, 255, 0.1);
-                border-radius: 28px;
-                padding: 68px 36px;
+                border-radius: 20px;
                 text-align: center;
                 position: relative;
                 overflow: hidden;
-                box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
               }
-              .sec-cta-glow {
-                position: absolute;
-                bottom: -110px;
-                left: 50%;
-                transform: translateX(-50%);
-                width: 680px;
-                max-width: 90%;
-                height: 220px;
-                background: radial-gradient(
-                  ellipse at center,
-                  rgba(59, 130, 246, 0.45) 0%,
-                  rgba(255, 69, 51, 0.35) 45%,
-                  rgba(0, 0, 0, 0) 75%
-                );
-                filter: blur(54px);
-                pointer-events: none;
-              }
-              .sec-cta-inner {
-                position: relative;
-                z-index: 2;
-                max-width: 760px;
-                margin: 0 auto;
-              }
-              .sec-cta-h2 {
-                font-size: clamp(30px, 4vw, 48px);
+              .editorial-cta-box h3 {
+                font-size: clamp(26px, 3.2vw, 36px);
                 font-weight: 600;
-                letter-spacing: -0.03em;
-                line-height: 1.18;
+                letter-spacing: -0.025em;
                 color: #ffffff;
-                margin-bottom: 20px;
+                margin: 0 0 16px 0;
               }
-              .sec-cta-h2 .serif-italic {
+              .editorial-cta-box h3 .serif-italic {
                 font-family: var(--font-serif), 'Instrument Serif', serif;
                 font-style: italic;
                 font-weight: 400;
               }
-              .sec-cta-sub {
-                font-size: 16.5px;
+              .editorial-cta-box p {
+                font-size: 15.5px;
                 line-height: 1.62;
                 color: rgba(255, 255, 255, 0.65);
-                margin-bottom: 34px;
+                max-width: 600px;
+                margin: 0 auto 28px;
               }
-              .sec-cta-btn {
+              .editorial-cta-btn {
                 display: inline-flex;
                 align-items: center;
-                gap: 10px;
+                justify-content: center;
+                gap: 8px;
                 background: #ff4533;
                 color: #ffffff;
-                font-size: 15.5px;
+                font-size: 15px;
                 font-weight: 600;
-                padding: 14px 28px;
-                border-radius: 12px;
+                padding: 13px 26px;
+                border-radius: 10px;
                 text-decoration: none;
-                transition: all 0.2s ease;
-                box-shadow: 0 6px 22px rgba(255, 69, 51, 0.4);
+                transition: background 0.2s ease;
               }
-              .sec-cta-btn:hover {
+              .editorial-cta-btn:hover {
                 background: #ff5a4a;
-                transform: translateY(-2px);
               }
-              .sec-cta-btn svg {
-                transition: transform 0.2s ease;
-              }
-              .sec-cta-btn:hover svg {
-                transform: translateX(3px);
+              @media (max-width: 640px) {
+                .editorial-page {
+                  padding-top: 110px;
+                  padding-bottom: 80px;
+                }
+                .editorial-container {
+                  padding: 0 18px;
+                }
+                .editorial-lead {
+                  font-size: 16px;
+                  margin-bottom: 36px;
+                }
+                .editorial-index-box {
+                  padding: 18px 20px;
+                  margin: 28px 0 40px;
+                }
+                .editorial-cta-box {
+                  padding: 38px 20px;
+                  border-radius: 16px;
+                  margin-top: 60px;
+                }
+                .editorial-cta-btn {
+                  width: 100%;
+                }
               }
             `,
           }}
         />
 
-        <div className="sec-container">
-          {/* Hero Section */}
-          <section className="sec-hero">
-            <div className="sec-eyebrow">
-              <span className="sec-eyebrow-dot" />
-              <span>ENGINEERING STANDARDS &amp; RELIABILITY</span>
-            </div>
-            <h1 className="sec-h1">
-              Great Design Means Nothing If Your Client&apos;s Site Breaks or{" "}
-              <span className="serif-italic">Gets Hacked.</span>
-            </h1>
-            <p className="sec-sub">
-              Anyone can generate a pretty website with AI in an afternoon. Building software that holds up under real traffic, protects customer data, and never embarrasses your agency takes real engineering. Here is how we protect your reputation on every build.
+        <div className="editorial-container">
+          {/* Main Title & Lead */}
+          <h1 className="editorial-h1">
+            Great Design Means Nothing If Your Client&apos;s Site Breaks or{" "}
+            <span className="serif-italic">Gets Hacked.</span>
+          </h1>
+          <p className="editorial-lead">
+            Anyone can generate a pretty website with AI in an afternoon. Building software that holds up under real traffic, protects customer data, and never embarrasses your agency takes real engineering. Here is how we protect your reputation on every build.
+          </p>
+
+          {/* Table of Contents */}
+          <div className="editorial-index-box">
+            <div className="editorial-index-title">Table of Contents</div>
+            <ul className="editorial-index-list">
+              <li><a href="#hidden-risks">1. The Hidden Risk of &ldquo;Vibe-Coded&rdquo; Fulfillment</a></li>
+              <li><a href="#how-we-protect">2. How Sky Ignition Labs Protects Every Build</a></li>
+              <li><a href="#audit-protocol">3. 15-Point Architecture &amp; Security Protocol</a></li>
+              <li><a href="#partnership">4. Built for Agencies Who Care About Reputation</a></li>
+            </ul>
+          </div>
+
+          {/* Section 1: The Hidden Risks */}
+          <section id="hidden-risks">
+            <h2 className="editorial-h2">The Hidden Risk of &ldquo;Vibe-Coded&rdquo; Fulfillment</h2>
+            <p className="editorial-sub">
+              When development is treated as an afterthought or outsourced to fragile AI wrappers, your agency is the one left holding the bill when things go wrong.
             </p>
+
+            {risks.map((risk, idx) => (
+              <div key={idx} className="editorial-item">
+                <h3 className="editorial-h3">{risk.title}</h3>
+                <p><strong>The Pain:</strong> {risk.pain}</p>
+                <p><strong>The Cost to You:</strong> {risk.cost}</p>
+              </div>
+            ))}
           </section>
 
-          {/* Section 1: Hidden Risks */}
-          <section className="sec-block">
-            <div className="sec-block-header">
-              <div className="sec-block-tag">THE PROBLEM WITH CHEAP FULFILLMENT</div>
-              <h2 className="sec-block-h2">The Hidden Risk of &ldquo;Vibe-Coded&rdquo; Builds</h2>
-              <p className="sec-block-desc">
-                When development is treated as an afterthought or outsourced to fragile AI wrappers, your agency is the one left holding the bill when things go wrong.
-              </p>
-            </div>
+          <div className="editorial-divider" />
 
-            <div className="sec-risk-grid">
-              {risks.map((risk, idx) => (
-                <div key={idx} className="sec-risk-card">
-                  <div>
-                    <div className="sec-risk-top">
-                      <span className="sec-risk-num">{risk.number}</span>
-                      <span className="sec-risk-tag">{risk.tag}</span>
+          {/* Section 2: How Sky Ignition Labs Protects Every Build */}
+          <section id="how-we-protect">
+            <h2 className="editorial-h2">How Sky Ignition Labs Protects Every Build</h2>
+            <p className="editorial-sub">
+              Zero jargon, 100% peace of mind. We build websites, portals, and AI systems with the same security rigour used in enterprise web applications.
+            </p>
+
+            {standards.map((std, idx) => (
+              <div key={idx} className="editorial-check-item">
+                <span className="editorial-check-icon">✓</span>
+                <div className="editorial-check-content">
+                  <h4>{std.title}</h4>
+                  <p>{std.desc}</p>
+                </div>
+              </div>
+            ))}
+          </section>
+
+          <div className="editorial-divider" />
+
+          {/* Section 3: 15-Point Diagnostic Breakdown */}
+          <section id="audit-protocol">
+            <h2 className="editorial-h2">
+              Every blind spot cheap devs miss. <span className="serif-italic">Checked by hand.</span>
+            </h2>
+            <p className="editorial-sub">
+              Automated scanners only catch surface-level fluff. Our engineering leads manually stress-test your client’s live website, booking flows, and AI agents across 15 critical failure points—delivering a plain-English, white-label diagnostic report in 48 hours.
+            </p>
+
+            {pillars.map((pillar, pIdx) => (
+              <div key={pIdx} className="pillar-section">
+                <h2 className="pillar-title">
+                  <span className="pillar-prefix">{pillar.tag}:</span>
+                  {pillar.title}
+                </h2>
+                <p className="pillar-desc">{pillar.desc}</p>
+
+                {pillar.points.map((pt, ptIdx) => (
+                  <div key={ptIdx} className="point-item">
+                    <div className="point-header">
+                      <span className="point-num">{pt.num}.</span>
+                      {pt.title}
                     </div>
-                    <h3 className="sec-risk-title">{risk.title}</h3>
-                    <p className="sec-risk-pain">{risk.pain}</p>
+                    <p className="point-desc">{pt.desc}</p>
                   </div>
-                  <div className="sec-risk-cost-box">
-                    <div className="sec-cost-lbl">THE COST TO YOUR AGENCY:</div>
-                    <div className="sec-cost-val">{risk.cost}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            ))}
           </section>
 
-          {/* SECTION: 15-POINT PROTOCOL BENTO GRID */}
-          <section className="sec-block" id="protocol">
-            <div className="sec-block-header">
-              <div className="sec-block-tag">WHAT WE INSPECT // 15-POINT ARCHITECTURE &amp; SECURITY PROTOCOL</div>
-              <h2 className="sec-block-h2">
-                Every blind spot cheap devs miss. <span className="serif-italic">Checked by hand.</span>
-              </h2>
-              <p className="sec-block-desc">
-                Automated scanners only catch surface-level fluff. Our engineering leads manually stress-test your client’s live website, booking flows, and AI agents across 15 critical failure points—delivering a plain-English, white-label diagnostic report in 48 hours.
-              </p>
-            </div>
-
-            <div className="sec-15pt-grid">
-              {auditPillars.map((pillar, pIdx) => (
-                <div key={pIdx} className="sec-pillar-card">
-                  <div className="sec-pillar-head">
-                    <span className="sec-pillar-label">{pillar.pillarNum}</span>
-                    <h3 className="sec-pillar-title">{pillar.title}</h3>
-                    <p className="sec-pillar-sub">{pillar.subtitle}</p>
-                  </div>
-                  <div className="sec-pillar-items">
-                    {pillar.points.map((pt, ptIdx) => (
-                      <div key={ptIdx} className="sec-point-row">
-                        <span className="sec-point-num">{pt.num}</span>
-                        <div className="sec-point-content">
-                          <span className="sec-point-title">{pt.title}</span>
-                          <p className="sec-point-desc">{pt.desc}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Section 2: How We Protect Every Build */}
-          <section className="sec-block">
-            <div className="sec-block-header">
-              <div className="sec-block-tag">OUR ENGINEERING PROTOCOL</div>
-              <h2 className="sec-block-h2">How Sky Ignition Labs Protects Every Build</h2>
-              <p className="sec-block-desc">
-                Zero jargon. 100% peace of mind. We build websites, portals, and AI systems with the same security rigour used in enterprise web applications.
-              </p>
-            </div>
-
-            <div className="sec-standards-grid">
-              {standards.map((std, idx) => (
-                <div key={idx} className="sec-std-card">
-                  <div className="sec-std-header">
-                    <div className="sec-std-title-wrap">
-                      <svg className="sec-std-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg>
-                      <span className="sec-std-title">{std.title}</span>
-                    </div>
-                    <span className="sec-std-badge">{std.badge}</span>
-                  </div>
-                  <p className="sec-std-desc">{std.desc}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Section 3: Agency Trust Callout CTA */}
-          <section className="sec-cta-card">
-            <div className="sec-cta-inner">
-              <h2 className="sec-cta-h2">
-                You Focus on Winning Clients. We&apos;ll Make Sure the Tech{" "}
-                <span className="serif-italic">Never Lets You Down.</span>
-              </h2>
-              <p className="sec-cta-sub">
-                You shouldn&apos;t have to become a cybersecurity expert just to offer web development, custom portals, or AI agents. Partner with a technical pod that treats your clients&apos; data and uptime as seriously as you do.
-              </p>
-              <a href="mailto:hello@skyignitionlabs.com" className="sec-cta-btn">
-                <span>Book a 15-Minute Partner Call</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </a>
-            </div>
-            <div className="sec-cta-glow" />
+          {/* Section 4: Final CTA */}
+          <section id="partnership" className="editorial-cta-box">
+            <h3>
+              You Focus on Winning Clients. We&apos;ll Make Sure the Tech{" "}
+              <span className="serif-italic">Never Lets You Down.</span>
+            </h3>
+            <p>
+              You shouldn&apos;t have to become a cybersecurity expert just to offer web development, custom portals, or AI agents. Partner with a technical pod that treats your clients&apos; data and uptime as seriously as you do.
+            </p>
+            <a href="mailto:hello@skyignitionlabs.com" className="editorial-cta-btn">
+              <span>Book a 15-Minute Partner Call</span>
+              <span>→</span>
+            </a>
           </section>
         </div>
       </main>

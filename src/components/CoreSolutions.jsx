@@ -121,17 +121,85 @@ export default function CoreSolutions() {
       <style
         dangerouslySetInnerHTML={{
           __html: `
+        .solutions-section {
+          padding-bottom: 24px !important;
+        }
         .service-bento-grid {
           display: grid;
           grid-template-columns: repeat(2, 1fr);
           gap: 24px;
           max-width: 1100px;
-          margin: 0 auto 56px;
+          margin: 0 auto 0px;
         }
         @media (max-width: 860px) {
+          .solutions-section {
+            padding-top: 20px !important;
+            padding-bottom: 16px !important;
+          }
           .service-bento-grid {
             grid-template-columns: 1fr;
-            gap: 20px;
+            gap: 18px;
+            margin-bottom: 0px;
+          }
+        }
+        @media (max-width: 640px) {
+          .service-card-lux {
+            padding: 24px 20px 22px !important;
+            border-radius: 18px !important;
+          }
+          .card-top-row {
+            margin-bottom: 16px !important;
+          }
+          .card-icon-glass {
+            width: 54px !important;
+            height: 54px !important;
+            border-radius: 14px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+          }
+          .card-icon-glass > div {
+            width: 42px !important;
+            height: 42px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+          }
+          .card-icon-glass svg {
+            max-width: 100% !important;
+            max-height: 100% !important;
+          }
+          .card-tag-pill {
+            padding: 4px 10px !important;
+            font-size: 10px !important;
+          }
+          .card-body-block {
+            margin-bottom: 16px !important;
+          }
+          .card-main-title {
+            font-size: 18px !important;
+            line-height: 1.32 !important;
+            margin-bottom: 8px !important;
+          }
+          .card-pitch-copy {
+            font-size: 13.5px !important;
+            line-height: 1.55 !important;
+          }
+          .card-expand-bar {
+            padding: 8px 12px !important;
+            border-radius: 10px !important;
+          }
+          .card-expand-label {
+            font-size: 11.5px !important;
+          }
+          .card-expand-btn {
+            font-size: 10.5px !important;
+            padding: 3px 8px !important;
+          }
+          .card-deliverables-panel {
+            padding: 14px 14px !important;
+            gap: 10px !important;
+            border-radius: 14px !important;
           }
         }
         .service-card-lux {

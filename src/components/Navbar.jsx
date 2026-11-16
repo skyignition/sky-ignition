@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 
@@ -11,258 +11,433 @@ export default function Navbar() {
   const isHome = pathname === "/";
   const isSecurity = pathname === "/security";
 
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
   return (
     <>
       <header className="nav-wrap">
         <style
           dangerouslySetInnerHTML={{
             __html: `
-              .nav-custom {
-                max-width: 1180px !important;
-                width: 95% !important;
-                padding: 10px 16px !important;
-                background: rgba(10, 10, 12, 0.72) !important;
-                backdrop-filter: blur(36px) saturate(200%) !important;
-                -webkit-backdrop-filter: blur(36px) saturate(200%) !important;
-                border: 1px solid rgba(255, 255, 255, 0.12) !important;
-                border-radius: 9999px !important;
-                box-shadow: 0 16px 45px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+              .nav-capsule {
+                background: rgba(12, 12, 14, 0.28) !important;
+                backdrop-filter: blur(48px) saturate(220%) !important;
+                -webkit-backdrop-filter: blur(48px) saturate(220%) !important;
+                border: 1px solid rgba(255, 255, 255, 0.16) !important;
+                border-radius: 18px !important;
+                padding: 10px 14px 10px 18px !important;
                 display: flex !important;
                 align-items: center !important;
-                justify-content: space-between !important;
+                gap: 28px !important;
+                box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.18) !important;
                 font-family: var(--font-main), 'Satoshi', sans-serif !important;
+                width: max-content !important;
+                max-width: 96vw !important;
+                position: relative;
+                z-index: 1002;
               }
-              .nav-brand-group {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-                text-decoration: none;
-                white-space: nowrap;
-                margin-right: 48px;
-              }
-              .nav-brand-icon-box {
+              .nav-capsule-brand {
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                flex-shrink: 0;
-                color: #ff4533;
+                text-decoration: none;
+                margin-right: 6px;
+                transition: transform 0.2s ease;
               }
-              .nav-brand-name {
-                font-size: 15.5px;
-                font-weight: 700;
-                color: #ffffff;
-                letter-spacing: -0.02em;
-                white-space: nowrap;
+              .nav-capsule-brand:hover {
+                transform: scale(1.05);
               }
-              .nav-links-center {
+              .nav-capsule-links {
                 display: flex;
                 align-items: center;
-                gap: 28px;
+                gap: 26px;
               }
-              .nav-link-item {
-                font-size: 14.5px;
+              .nav-capsule-link {
+                font-size: 15px;
                 font-weight: 500;
-                color: rgba(255, 255, 255, 0.65);
+                color: rgba(255, 255, 255, 0.82);
                 text-decoration: none;
-                transition: color 0.18s ease, opacity 0.18s ease;
-                letter-spacing: -0.01em;
+                transition: color 0.18s ease;
                 white-space: nowrap;
-                opacity: 0.8;
-                position: relative;
-              }
-              .nav-link-item:hover {
-                color: #ffffff;
-                opacity: 1;
-              }
-              .nav-link-item.active {
-                color: #ffffff;
-                font-weight: 700;
-                opacity: 1;
-              }
-              .nav-link-item.active::after {
-                content: '';
-                position: absolute;
-                bottom: -6px;
-                left: 50%;
-                transform: translateX(-50%);
-                width: 14px;
-                height: 2px;
-                border-radius: 999px;
-                background: #ff4533;
-              }
-              .nav-audit-pill {
+                letter-spacing: -0.01em;
                 display: inline-flex;
                 align-items: center;
-                gap: 8px;
-                padding: 7px 16px;
-                border-radius: 9999px;
-                background: rgba(255, 69, 51, 0.08);
-                border: 1px solid rgba(255, 69, 51, 0.35);
+                gap: 5px;
+              }
+              .nav-capsule-link:hover {
                 color: #ffffff;
-                font-size: 13.5px;
+              }
+              .nav-capsule-link.active {
+                color: #ffffff;
                 font-weight: 600;
-                letter-spacing: -0.01em;
-                text-decoration: none;
-                transition: background 0.2s ease, border-color 0.2s ease;
-                white-space: nowrap;
               }
-              .nav-audit-pill:hover {
-                background: rgba(255, 69, 51, 0.16);
-                border-color: rgba(255, 69, 51, 0.6);
+              .nav-right-actions {
+                display: flex;
+                align-items: center;
+                gap: 10px;
               }
-              .nav-audit-dot {
-                width: 7px;
-                height: 7px;
-                border-radius: 50%;
-                background: #ff4533;
-              }
-              .nav-cta-btn {
+              .nav-capsule-btn {
                 display: inline-flex;
                 align-items: center;
-                gap: 8px;
+                justify-content: center;
                 background: #ff4533;
                 color: #ffffff;
-                font-size: 14px;
+                font-size: 14.5px;
                 font-weight: 600;
                 letter-spacing: -0.01em;
-                padding: 10px 20px;
-                border-radius: 9999px;
+                padding: 10px 22px;
+                border-radius: 12px;
                 text-decoration: none;
-                transition: background 0.2s ease;
+                transition: all 0.2s ease;
                 white-space: nowrap;
               }
-              .nav-cta-btn:hover {
+              .nav-capsule-btn:hover {
                 background: #ff5a4a;
               }
-              .nav-cta-btn svg {
-                transition: transform 0.18s ease;
+              .nav-menu-trigger {
+                display: none;
+                width: 38px;
+                height: 38px;
+                border-radius: 11px;
+                background: rgba(255, 255, 255, 0.06);
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                color: #ffffff;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                flex-shrink: 0;
               }
-              .nav-cta-btn:hover svg {
-                transform: translateX(2px);
+              .nav-menu-trigger:hover {
+                background: rgba(255, 255, 255, 0.12);
               }
-              @media (max-width: 980px) {
-                .nav-links-center, .nav-audit-pill, .nav-cta-btn {
+              .nav-fullscreen-overlay {
+                display: none;
+              }
+              @media (max-width: 860px) {
+                .nav-wrap {
+                  top: 14px !important;
+                  width: 92vw !important;
+                  max-width: 92vw !important;
+                }
+                .nav-capsule {
+                  width: 100% !important;
+                  max-width: 100% !important;
+                  justify-content: space-between !important;
+                  padding: 8px 10px 8px 14px !important;
+                  gap: 12px !important;
+                  border-radius: 16px !important;
+                }
+                .nav-capsule-links {
                   display: none !important;
+                }
+                .nav-capsule-btn {
+                  padding: 8px 15px !important;
+                  font-size: 13px !important;
+                  border-radius: 11px !important;
+                }
+                .nav-menu-trigger {
+                  display: inline-flex !important;
+                }
+                /* Fullscreen Mobile Menu Overlay */
+                .nav-fullscreen-overlay {
+                  display: flex;
+                  flex-direction: column;
+                  justify-content: space-between;
+                  position: fixed;
+                  inset: 0;
+                  width: 100vw;
+                  height: 100vh;
+                  height: 100dvh;
+                  z-index: 999;
+                  background:
+                    radial-gradient(380px 320px at 85% 15%, rgba(255, 69, 51, 0.16) 0%, transparent 70%),
+                    radial-gradient(380px 320px at 15% 85%, rgba(56, 189, 248, 0.12) 0%, transparent 70%),
+                    rgba(5, 5, 7, 0.94);
+                  backdrop-filter: blur(44px) saturate(200%);
+                  -webkit-backdrop-filter: blur(44px) saturate(200%);
+                  padding: 108px 28px 36px;
+                  box-sizing: border-box;
+                  opacity: 0;
+                  pointer-events: none;
+                  transform: translateY(-10px);
+                  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+                  font-family: var(--font-main), 'Satoshi', sans-serif;
+                }
+                .nav-fullscreen-overlay.open {
+                  opacity: 1;
+                  pointer-events: auto;
+                  transform: translateY(0);
+                }
+                .nav-fs-list {
+                  display: flex;
+                  flex-direction: column;
+                  gap: 6px;
+                }
+                .nav-fs-item {
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                  padding: 18px 8px;
+                  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+                  text-decoration: none;
+                  color: rgba(255, 255, 255, 0.72);
+                  transition: all 0.2s ease;
+                }
+                .nav-fs-item:hover,
+                .nav-fs-item.active {
+                  color: #ffffff;
+                }
+                .nav-fs-left {
+                  display: flex;
+                  align-items: baseline;
+                  gap: 14px;
+                }
+                .nav-fs-num {
+                  font-family: monospace;
+                  font-size: 12px;
+                  font-weight: 600;
+                  color: #ff4533;
+                  letter-spacing: 0.06em;
+                }
+                .nav-fs-title {
+                  font-size: 28px;
+                  font-weight: 500;
+                  letter-spacing: -0.03em;
+                  line-height: 1.15;
+                }
+                .nav-fs-title .serif-italic {
+                  font-family: var(--font-serif), 'Instrument Serif', serif;
+                  font-style: italic;
+                  font-weight: 400;
+                }
+                .nav-fs-badge {
+                  font-family: monospace;
+                  font-size: 10px;
+                  text-transform: uppercase;
+                  letter-spacing: 0.08em;
+                  padding: 4px 9px;
+                  border-radius: 6px;
+                  background: rgba(255, 69, 51, 0.14);
+                  border: 1px solid rgba(255, 69, 51, 0.35);
+                  color: #ff4533;
+                  font-weight: 600;
+                }
+                .nav-fs-arrow {
+                  color: rgba(255, 255, 255, 0.35);
+                  transition: transform 0.2s ease, color 0.2s ease;
+                }
+                .nav-fs-item.active .nav-fs-arrow,
+                .nav-fs-item:hover .nav-fs-arrow {
+                  color: #ff4533;
+                  transform: translate(2px, -2px);
+                }
+                .nav-fs-footer {
+                  background: rgba(255, 255, 255, 0.03);
+                  border: 1px solid rgba(255, 255, 255, 0.09);
+                  border-radius: 16px;
+                  padding: 18px 20px;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 10px;
+                }
+                .nav-fs-status {
+                  display: inline-flex;
+                  align-items: center;
+                  gap: 8px;
+                  font-family: monospace;
+                  font-size: 11px;
+                  letter-spacing: 0.06em;
+                  text-transform: uppercase;
+                  color: rgba(255, 255, 255, 0.65);
+                }
+                .nav-fs-dot {
+                  width: 7px;
+                  height: 7px;
+                  border-radius: 50%;
+                  background: #34d399;
+                  box-shadow: 0 0 8px #34d399;
+                }
+                .nav-fs-sub {
+                  font-size: 13.5px;
+                  color: rgba(255, 255, 255, 0.5);
+                  line-height: 1.45;
+                  margin: 0;
                 }
               }
             `,
           }}
         />
 
-        <nav className="nav nav-custom">
-          {/* Brand Logo & Title */}
-          <Link href="/" className="nav-brand-group" aria-label="Sky Ignition Labs Home">
-            <div className="nav-brand-icon-box">
-              <svg width="22" height="22" viewBox="0 0 24 24" style={{ stroke: "#ff4533", color: "#ff4533" }}>
-                <use href="#logo-icon" />
-              </svg>
-            </div>
-            <span className="nav-brand-name">Sky Ignition Labs</span>
+        <nav className="nav-capsule">
+          {/* Original Logo */}
+          <Link
+            href="/"
+            className="nav-capsule-brand"
+            aria-label="Sky Ignition Labs Home"
+            onClick={() => setIsOpen(false)}
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              style={{ stroke: "#ff4533", color: "#ff4533", filter: "drop-shadow(0 0 8px rgba(255,69,51,0.5))" }}
+            >
+              <use href="#logo-icon" />
+            </svg>
           </Link>
 
-          {/* Navigation Links with Accurate Active States */}
-          <div className="nav-links-center">
+          {/* Desktop Navigation Links */}
+          <div className="nav-capsule-links">
             <Link
               href="/"
-              className={`nav-link-item ${isHome ? "active" : ""}`}
+              className={`nav-capsule-link ${isHome ? "active" : ""}`}
             >
               Home
             </Link>
             <Link
               href="/security"
-              className={`nav-link-item ${isSecurity ? "active" : ""}`}
+              className={`nav-capsule-link ${isSecurity ? "active" : ""}`}
             >
               Security &amp; QA
             </Link>
             <Link
               href="/#projects"
-              className="nav-link-item"
+              className="nav-capsule-link"
             >
               Case Studies
             </Link>
             <Link
               href="/#audit"
-              className="nav-audit-pill"
+              className="nav-capsule-link"
             >
-              <span className="nav-audit-dot"></span>
-              <span>Free 15-Point Audit</span>
+              <span>Free Audit</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.7 }}>
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
             </Link>
           </div>
 
-          {/* Action CTA */}
-          <a href="#contact" className="nav-cta-btn">
-            <span>Book a call</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
-          </a>
-
-          {/* Mobile Hamburger Button */}
-          <button
-            type="button"
-            className="mobile-menu-btn"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle navigation menu"
-            aria-expanded={isOpen}
-          >
-            {isOpen ? (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-            ) : (
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-                <line x1="4" y1="7" x2="20" y2="7" />
-                <line x1="4" y1="12" x2="20" y2="12" />
-                <line x1="4" y1="17" x2="20" y2="17" />
-              </svg>
-            )}
-          </button>
-        </nav>
-
-        {/* Mobile Dropdown Panel */}
-        {isOpen && (
-          <div className="mobile-nav-menu">
-            <Link
-              href="/"
-              className={`nav-link-item ${isHome ? "active" : ""}`}
+          {/* Right Action Group: Book a call (Always Outside) + Mobile Menu Trigger */}
+          <div className="nav-right-actions">
+            <a
+              href="#contact"
+              className="nav-capsule-btn"
               onClick={() => setIsOpen(false)}
             >
-              Home
-            </Link>
-            <Link
-              href="/security"
-              className={`nav-link-item ${isSecurity ? "active" : ""}`}
-              onClick={() => setIsOpen(false)}
-            >
-              Security &amp; QA
-            </Link>
-            <Link
-              href="/#projects"
-              className="nav-link-item"
-              onClick={() => setIsOpen(false)}
-            >
-              Case Studies
-            </Link>
-            <Link
-              href="/#audit"
-              className="nav-audit-pill w-full justify-center my-1"
-              onClick={() => setIsOpen(false)}
-            >
-              <span className="nav-audit-dot"></span>
-              <span>Free 15-Point Audit</span>
-            </Link>
-            <a href="#contact" className="nav-cta-btn w-full justify-center mt-2" onClick={() => setIsOpen(false)}>
-              <span>Book a call</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12" />
-                <polyline points="12 5 19 12 12 19" />
-              </svg>
+              Book a call
             </a>
+
+            <button
+              type="button"
+              className="nav-menu-trigger"
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label="Toggle navigation menu"
+              aria-expanded={isOpen}
+            >
+              {isOpen ? (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              ) : (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                  <line x1="4" y1="7" x2="20" y2="7" />
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                  <line x1="4" y1="17" x2="20" y2="17" />
+                </svg>
+              )}
+            </button>
           </div>
-        )}
+        </nav>
       </header>
+
+      {/* Fullscreen Mobile Navigation Menu */}
+      <div className={`nav-fullscreen-overlay ${isOpen ? "open" : ""}`}>
+        <div className="nav-fs-list">
+          <Link
+            href="/"
+            className={`nav-fs-item ${isHome ? "active" : ""}`}
+            onClick={() => setIsOpen(false)}
+          >
+            <div className="nav-fs-left">
+              <span className="nav-fs-num">01</span>
+              <span className="nav-fs-title">Home</span>
+            </div>
+            <svg className="nav-fs-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
+            </svg>
+          </Link>
+
+          <Link
+            href="/security"
+            className={`nav-fs-item ${isSecurity ? "active" : ""}`}
+            onClick={() => setIsOpen(false)}
+          >
+            <div className="nav-fs-left">
+              <span className="nav-fs-num">02</span>
+              <span className="nav-fs-title">
+                Security &amp; <span className="serif-italic">QA</span>
+              </span>
+            </div>
+            <svg className="nav-fs-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
+            </svg>
+          </Link>
+
+          <Link
+            href="/#projects"
+            className="nav-fs-item"
+            onClick={() => setIsOpen(false)}
+          >
+            <div className="nav-fs-left">
+              <span className="nav-fs-num">03</span>
+              <span className="nav-fs-title">
+                Case <span className="serif-italic">Studies</span>
+              </span>
+            </div>
+            <svg className="nav-fs-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
+            </svg>
+          </Link>
+
+          <Link
+            href="/#audit"
+            className="nav-fs-item"
+            onClick={() => setIsOpen(false)}
+          >
+            <div className="nav-fs-left">
+              <span className="nav-fs-num">04</span>
+              <span className="nav-fs-title">
+                Free <span className="serif-italic">Audit</span>
+              </span>
+            </div>
+            <span className="nav-fs-badge">15-Point Check</span>
+          </Link>
+        </div>
+
+        <div className="nav-fs-footer">
+          <div className="nav-fs-status">
+            <span className="nav-fs-dot" />
+            <span>Sky Ignition Labs // White-Label Pod</span>
+          </div>
+          <p className="nav-fs-sub">
+            5-to-7 day turnarounds on high-converting web builds, custom portals, and AI agents.
+          </p>
+        </div>
+      </div>
     </>
   );
 }

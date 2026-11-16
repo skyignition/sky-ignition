@@ -303,7 +303,7 @@ export default function Marquee() {
               gap: 44px !important;
               width: max-content !important;
               white-space: nowrap !important;
-              animation: scrollX 65s linear infinite !important;
+              animation: scrollX 85s linear infinite !important;
             }
             .marquee-logo-item {
               display: inline-flex !important;
@@ -326,6 +326,29 @@ export default function Marquee() {
               letter-spacing: -0.02em;
               color: #ffffff;
               white-space: nowrap !important;
+            }
+            @media (max-width: 640px) {
+              .marquee-sec {
+                padding: 28px 0 84px !important;
+              }
+              .marquee-title {
+                font-size: 12.5px !important;
+                margin-bottom: 20px !important;
+              }
+              .marquee-track {
+                gap: 24px !important;
+                animation: scrollX 100s linear infinite !important;
+              }
+              .marquee-logo-item {
+                gap: 8px !important;
+              }
+              .marquee-logo-item svg {
+                width: 20px !important;
+                height: 20px !important;
+              }
+              .marquee-logo-label {
+                font-size: 15px !important;
+              }
             }
           `,
         }}

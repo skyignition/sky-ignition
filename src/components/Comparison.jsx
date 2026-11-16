@@ -62,9 +62,14 @@ export default function Comparison() {
         dangerouslySetInnerHTML={{
           __html: `
             .comp-section-v2 {
-              padding: 96px 0;
+              padding: 48px 0 96px;
               background: #000000;
               font-family: var(--font-main), 'Satoshi', sans-serif;
+            }
+            @media (max-width: 860px) {
+              .comp-section-v2 {
+                padding: 24px 0 64px;
+              }
             }
             .comp-v2-container {
               max-width: 1180px;
@@ -222,7 +227,6 @@ export default function Comparison() {
               font-size: 17.5px;
               color: rgba(255, 255, 255, 0.48);
               line-height: 1.5;
-              white-space: nowrap;
             }
             .comp-cell-new {
               display: flex;
@@ -231,7 +235,6 @@ export default function Comparison() {
               font-size: 17.5px;
               color: rgba(255, 255, 255, 0.82);
               line-height: 1.5;
-              white-space: nowrap;
             }
             .comp-mobile-stack {
               display: none;
@@ -243,7 +246,7 @@ export default function Comparison() {
               .comp-mobile-stack {
                 display: flex;
                 flex-direction: column;
-                gap: 24px;
+                gap: 20px;
                 width: 100%;
               }
               .comp-mobile-card {
@@ -253,8 +256,8 @@ export default function Comparison() {
                   rgba(255, 255, 255, 0.015) 100%
                 );
                 border: 1px solid rgba(255, 255, 255, 0.1);
-                border-radius: 20px;
-                padding: 24px 20px;
+                border-radius: 18px;
+                padding: 20px 18px;
                 backdrop-filter: blur(16px);
                 -webkit-backdrop-filter: blur(16px);
                 box-shadow:
@@ -262,7 +265,7 @@ export default function Comparison() {
                   inset 0 1px 0 rgba(255, 255, 255, 0.12);
                 display: flex;
                 flex-direction: column;
-                gap: 16px;
+                gap: 14px;
               }
               .comp-mobile-card.new-card-mobile {
                 border-color: rgba(56, 189, 248, 0.22);
@@ -273,10 +276,10 @@ export default function Comparison() {
                 );
               }
               .comp-mobile-card-title {
-                font-size: 19px;
+                font-size: 18px;
                 font-weight: 500;
                 letter-spacing: -0.02em;
-                padding-bottom: 14px;
+                padding-bottom: 12px;
                 border-bottom: 1px solid rgba(255, 255, 255, 0.1);
                 display: flex;
                 align-items: center;
@@ -292,14 +295,15 @@ export default function Comparison() {
                 font-family: var(--font-serif), 'Instrument Serif', serif;
                 font-style: italic;
                 font-weight: 400;
-                font-size: 22px;
+                font-size: 21px;
               }
               .comp-mobile-item {
                 display: flex;
                 align-items: flex-start;
                 gap: 12px;
-                font-size: 16px;
+                font-size: 14px;
                 line-height: 1.5;
+                word-break: break-word;
               }
               .comp-mobile-item.old-item {
                 color: rgba(255, 255, 255, 0.5);
@@ -309,6 +313,41 @@ export default function Comparison() {
               }
               .comp-mobile-item .comp-v2-icon {
                 margin-top: 3px;
+                flex-shrink: 0;
+              }
+            }
+            @media (max-width: 640px) {
+              .comp-v2-container {
+                padding: 0 16px;
+              }
+              .comp-v2-header {
+                margin-bottom: 32px;
+              }
+              .comp-v2-h2 {
+                font-size: 28px !important;
+                line-height: 1.2 !important;
+                margin-bottom: 12px !important;
+              }
+              .comp-v2-sub {
+                font-size: 14px !important;
+                line-height: 1.55 !important;
+              }
+              .comp-mobile-card {
+                padding: 18px 16px !important;
+                border-radius: 16px !important;
+              }
+              .comp-mobile-card-title {
+                font-size: 16.5px !important;
+              }
+              .comp-mobile-item {
+                font-size: 13.5px !important;
+                gap: 10px !important;
+              }
+              .hl-word {
+                display: inline-block;
+                padding: 1px 6px;
+                font-size: 13px;
+                line-height: 1.35;
               }
             }
             .hl-word {
