@@ -80,6 +80,13 @@ export default function Navbar() {
                 color: #ffffff;
                 font-weight: 600;
               }
+              .nav-capsule-link.audit-link {
+                color: #ff4533 !important;
+                font-weight: 600;
+              }
+              .nav-capsule-link.audit-link:hover {
+                color: #ff5f4e !important;
+              }
               .nav-right-actions {
                 display: flex;
                 align-items: center;
@@ -318,10 +325,10 @@ export default function Navbar() {
             </Link>
             <Link
               href="/#audit"
-              className="nav-capsule-link"
+              className="nav-capsule-link audit-link"
             >
               <span>Free Audit</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.7 }}>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.9 }}>
                 <polyline points="6 9 12 15 18 9" />
               </svg>
             </Link>

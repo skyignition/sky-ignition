@@ -1,6 +1,6 @@
 export default function CTA() {
   return (
-    <section className="cta-sec" id="contact">
+    <section className="cta-sec" id="scope">
       <div className="cta-box">
         <span className="badge">SCOPE-FLEX BRIDGE</span>
         <h2>

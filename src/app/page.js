@@ -2,17 +2,17 @@ import {
   SvgSprites,
   Navbar,
   Footer,
+  ChatWidget,
   Hero,
   Marquee,
   CoreSolutions,
+  LiveSandbox,
+  PortfolioCaseStudies,
   Comparison,
   FreeAuditBanner,
-  FeaturedProjects,
-  Clients,
   About,
-  Results,
-  Process,
   FAQ,
+  PartnerCallCTA,
   CTA,
 } from "@/components";
 
@@ -27,15 +27,15 @@ export default function Home() {
         <CoreSolutions />
         <Comparison />
         <FreeAuditBanner />
-        <FeaturedProjects />
-        <Clients />
+        <PortfolioCaseStudies />
+        <LiveSandbox />
         <About />
-        <Results />
-        <Process />
         <FAQ />
+        <PartnerCallCTA />
         <CTA />
       </main>
       <Footer />
+      <ChatWidget />
     </>
   );
 }

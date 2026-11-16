@@ -1,9 +1,9 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Conversion - Website Template for Agencies",
+  title: "Sky Ignition Labs | White-Label Web, AI & Fulfillment Partner",
   description:
-    "The Conversion template is perfect for digital marketing agencies and freelancers who want a clean, modern, and sleek website that will convert visitors into leads and clients.",
+    "Sky Ignition Labs is your invisible white-label engineering pod. High-converting websites, automated booking systems, and 24/7 AI agents built for agencies.",
   icons: {
     icon: "https://framerusercontent.com/images/wfjeNCcKkQnHNi2mVo5vNi6BQI.png",
   },

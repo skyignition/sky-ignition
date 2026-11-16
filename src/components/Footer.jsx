@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Footer() {
   return (
     <footer>
@@ -8,32 +10,42 @@ export default function Footer() {
               <svg width="22" height="22" viewBox="0 0 24 24" className="text-[#ff4533]">
                 <use href="#logo-icon" />
               </svg>
-              Conversion
+              Sky Ignition Labs
             </div>
             <p style={{ color: "var(--muted)", fontSize: "14px", lineHeight: 1.6 }}>
-              The performance marketing agency built for modern brands ready to scale profitably with paid advertising.
+              Your invisible white-label engineering pod. High-converting websites, automated booking systems, and AI agents built for agencies worldwide.
             </p>
+            <div style={{ marginTop: "14px", display: "flex", flexDirection: "column", gap: "6px", fontSize: "13px", color: "rgba(255,255,255,0.68)" }}>
+              <div>
+                <strong style={{ color: "#fff", fontWeight: 600 }}>Founders:</strong> Faizan &amp; Talha
+              </div>
+              <div>
+                <strong style={{ color: "#fff", fontWeight: 600 }}>Location:</strong> Karachi, Pakistan
+              </div>
+            </div>
           </div>
+
           <div className="footer-cols">
             <div className="footer-col">
               <h4>Navigation</h4>
-              <a href="#hero">Home</a>
-              <a href="#clients">Clients</a>
-              <a href="#results">Results</a>
-              <a href="#process">Process</a>
+              <Link href="/">Home</Link>
+              <Link href="/security">Security &amp; QA</Link>
+              <Link href="/#projects">Case Studies</Link>
+              <Link href="/#audit">Free Audit</Link>
             </div>
             <div className="footer-col">
-              <h4>Company</h4>
-              <a href="#about-us">About Us</a>
-              <a href="#comparison">Why Us</a>
-              <a href="#faq">FAQ</a>
-              <a href="#contact">Contact</a>
+              <h4>Partnerships</h4>
+              <Link href="/#solutions">Solutions</Link>
+              <Link href="/#comparison">Why Us</Link>
+              <Link href="/#faq">FAQ</Link>
+              <Link href="/#contact">Book a Call</Link>
             </div>
           </div>
         </div>
+
         <div className="footer-bottom">
-          <span>© 2026 Conversion Agency. All rights reserved.</span>
-          <span>Designed for high conversion.</span>
+          <span>© 2026 Sky Ignition Labs. All rights reserved.</span>
+          <span>Built in Karachi by Faizan &amp; Talha.</span>
         </div>
       </div>
     </footer>

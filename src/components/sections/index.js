@@ -1,6 +1,8 @@
 export { default as Hero } from "@/components/Hero";
 export { default as Marquee } from "@/components/Marquee";
 export { default as CoreSolutions } from "@/components/CoreSolutions";
+export { default as LiveSandbox } from "@/components/LiveSandbox";
+export { default as PortfolioCaseStudies } from "@/components/PortfolioCaseStudies";
 export { default as Comparison } from "@/components/Comparison";
 export { default as FreeAuditBanner } from "@/components/FreeAuditBanner";
 export { default as FeaturedProjects } from "@/components/FeaturedProjects";
@@ -8,5 +10,7 @@ export { default as Clients } from "@/components/Clients";
 export { default as About } from "@/components/About";
 export { default as Results } from "@/components/Results";
 export { default as Process } from "@/components/Process";
+export { default as PartnerModels } from "@/components/PartnerModels";
 export { default as FAQ } from "@/components/FAQ";
+export { default as PartnerCallCTA } from "@/components/PartnerCallCTA";
 export { default as CTA } from "@/components/CTA";

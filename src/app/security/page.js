@@ -369,12 +369,16 @@ export default function SecurityPage() {
               .editorial-cta-box {
                 margin-top: 80px;
                 padding: 56px 36px;
-                background: #09090b;
+                background: rgba(9, 9, 11, 0.72);
                 border: 1px solid rgba(255, 255, 255, 0.1);
                 border-radius: 20px;
                 text-align: center;
                 position: relative;
                 overflow: hidden;
+              }
+              .editorial-cta-inner {
+                position: relative;
+                z-index: 2;
               }
               .editorial-cta-box h3 {
                 font-size: clamp(26px, 3.2vw, 36px);
@@ -532,17 +536,22 @@ export default function SecurityPage() {
 
           {/* Section 4: Final CTA */}
           <section id="partnership" className="editorial-cta-box">
-            <h3>
-              You Focus on Winning Clients. We&apos;ll Make Sure the Tech{" "}
-              <span className="serif-italic">Never Lets You Down.</span>
-            </h3>
-            <p>
-              You shouldn&apos;t have to become a cybersecurity expert just to offer web development, custom portals, or AI agents. Partner with a technical pod that treats your clients&apos; data and uptime as seriously as you do.
-            </p>
-            <a href="mailto:hello@skyignitionlabs.com" className="editorial-cta-btn">
-              <span>Book a 15-Minute Partner Call</span>
-              <span>→</span>
-            </a>
+            <div className="editorial-cta-inner">
+              <h3>
+                You Focus on Winning Clients. We&apos;ll Make Sure the Tech{" "}
+                <span className="serif-italic">Never Lets You Down.</span>
+              </h3>
+              <p>
+                You shouldn&apos;t have to become a cybersecurity expert just to offer web development, custom portals, or AI agents. Partner with a technical pod that treats your clients&apos; data and uptime as seriously as you do.
+              </p>
+              <a href="mailto:hello@skyignitionlabs.com" className="editorial-cta-btn">
+                <span>Book a 15-Minute Partner Call</span>
+                <span>→</span>
+              </a>
+            </div>
+            <div className="glow-box">
+              <div className="glow-layer glow-1"></div>
+            </div>
           </section>
         </div>
       </main>
