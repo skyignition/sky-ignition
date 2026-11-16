@@ -1,9 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
+
+  const isHome = pathname === "/";
+  const isSecurity = pathname === "/security";
 
   return (
     <>
@@ -56,12 +62,13 @@ export default function Navbar() {
               .nav-link-item {
                 font-size: 14.5px;
                 font-weight: 500;
-                color: rgba(255, 255, 255, 0.7);
+                color: rgba(255, 255, 255, 0.65);
                 text-decoration: none;
-                transition: color 0.18s ease;
+                transition: color 0.18s ease, opacity 0.18s ease;
                 letter-spacing: -0.01em;
                 white-space: nowrap;
-                opacity: 0.85;
+                opacity: 0.8;
+                position: relative;
               }
               .nav-link-item:hover {
                 color: #ffffff;
@@ -71,6 +78,17 @@ export default function Navbar() {
                 color: #ffffff;
                 font-weight: 700;
                 opacity: 1;
+              }
+              .nav-link-item.active::after {
+                content: '';
+                position: absolute;
+                bottom: -6px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 14px;
+                height: 2px;
+                border-radius: 999px;
+                background: #ff4533;
               }
               .nav-audit-pill {
                 display: inline-flex;
@@ -132,28 +150,46 @@ export default function Navbar() {
         />
 
         <nav className="nav nav-custom">
-          {/* Original Brand Logo & Text */}
-          <a href="#hero" className="nav-brand-group" aria-label="Sky Ignition Labs Home">
+          {/* Brand Logo & Title */}
+          <Link href="/" className="nav-brand-group" aria-label="Sky Ignition Labs Home">
             <div className="nav-brand-icon-box">
               <svg width="22" height="22" viewBox="0 0 24 24" style={{ stroke: "#ff4533", color: "#ff4533" }}>
                 <use href="#logo-icon" />
               </svg>
             </div>
             <span className="nav-brand-name">Sky Ignition Labs</span>
-          </a>
+          </Link>
 
-          {/* Navigation Links */}
+          {/* Navigation Links with Accurate Active States */}
           <div className="nav-links-center">
-            <a href="/" className="nav-link-item">Home</a>
-            <a href="/security" className="nav-link-item">Security &amp; QA</a>
-            <a href="/#projects" className="nav-link-item">Case Studies</a>
-            <a href="/#audit" className="nav-audit-pill">
+            <Link
+              href="/"
+              className={`nav-link-item ${isHome ? "active" : ""}`}
+            >
+              Home
+            </Link>
+            <Link
+              href="/security"
+              className={`nav-link-item ${isSecurity ? "active" : ""}`}
+            >
+              Security &amp; QA
+            </Link>
+            <Link
+              href="/#projects"
+              className="nav-link-item"
+            >
+              Case Studies
+            </Link>
+            <Link
+              href="/#audit"
+              className="nav-audit-pill"
+            >
               <span className="nav-audit-dot"></span>
               <span>Free 15-Point Audit</span>
-            </a>
+            </Link>
           </div>
 
-          {/* Clean CTA Button */}
+          {/* Action CTA */}
           <a href="#contact" className="nav-cta-btn">
             <span>Book a call</span>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
@@ -188,13 +224,35 @@ export default function Navbar() {
         {/* Mobile Dropdown Panel */}
         {isOpen && (
           <div className="mobile-nav-menu">
-            <a href="/" onClick={() => setIsOpen(false)}>Home</a>
-            <a href="/security" onClick={() => setIsOpen(false)}>Security &amp; QA</a>
-            <a href="/#projects" onClick={() => setIsOpen(false)}>Case Studies</a>
-            <a href="/#audit" className="nav-audit-pill w-full justify-center my-1" onClick={() => setIsOpen(false)}>
+            <Link
+              href="/"
+              className={`nav-link-item ${isHome ? "active" : ""}`}
+              onClick={() => setIsOpen(false)}
+            >
+              Home
+            </Link>
+            <Link
+              href="/security"
+              className={`nav-link-item ${isSecurity ? "active" : ""}`}
+              onClick={() => setIsOpen(false)}
+            >
+              Security &amp; QA
+            </Link>
+            <Link
+              href="/#projects"
+              className="nav-link-item"
+              onClick={() => setIsOpen(false)}
+            >
+              Case Studies
+            </Link>
+            <Link
+              href="/#audit"
+              className="nav-audit-pill w-full justify-center my-1"
+              onClick={() => setIsOpen(false)}
+            >
               <span className="nav-audit-dot"></span>
               <span>Free 15-Point Audit</span>
-            </a>
+            </Link>
             <a href="#contact" className="nav-cta-btn w-full justify-center mt-2" onClick={() => setIsOpen(false)}>
               <span>Book a call</span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">

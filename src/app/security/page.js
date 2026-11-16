@@ -1,7 +1,4 @@
-import SvgSprites from "@/components/SvgSprites";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import Link from "next/link";
+import { SvgSprites, Navbar, Footer } from "@/components";
 
 export const metadata = {
   title: "Engineering Standards & 15-Point Security Audit | Sky Ignition Labs",
