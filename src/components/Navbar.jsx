@@ -10,6 +10,7 @@ export default function Navbar() {
 
   const isHome = pathname === "/";
   const isSecurity = pathname === "/security";
+  const isCaseStudies = pathname === "/case-studies";
 
   useEffect(() => {
     if (isOpen) {
@@ -318,8 +319,8 @@ export default function Navbar() {
               Security &amp; QA
             </Link>
             <Link
-              href="/#projects"
-              className="nav-capsule-link"
+              href="/case-studies"
+              className={`nav-capsule-link ${isCaseStudies ? "active" : ""}`}
             >
               Case Studies
             </Link>
@@ -404,8 +405,8 @@ export default function Navbar() {
           </Link>
 
           <Link
-            href="/#projects"
-            className="nav-fs-item"
+            href="/case-studies"
+            className={`nav-fs-item ${isCaseStudies ? "active" : ""}`}
             onClick={() => setIsOpen(false)}
           >
             <div className="nav-fs-left">

@@ -12,109 +12,67 @@ const PORTFOLIO_SLIDES = [
     image: "/images/dlux1.png",
   },
   {
-    id: "dlux-2",
-    count: "02",
-    project: "Dlux Hand Car Wash — Service & Protect Menus",
-    category: "Booking & Package UI • 2025",
-    image: "/images/dlux2.png",
-  },
-  {
     id: "faizanbanks",
-    count: "03",
+    count: "02",
     project: "FaizanBanks — Trading Mentorship & Execution Archive",
     category: "Full-Stack Web Platform • 2026",
     image: "/images/faizanbanks.png",
   },
   {
     id: "almass-1",
-    count: "04",
-    project: "Almass — Guaranteed Rent Intake (Step 1)",
+    count: "03",
+    project: "Almass — Guaranteed Rent Intake",
     category: "AI Qualification Funnel • 2026",
     image: "/images/almass1.png",
   },
   {
-    id: "almass-2",
-    count: "05",
-    project: "Almass — Property Assessment Engine (Step 2)",
-    category: "Multi-Step Lead Capture • 2026",
-    image: "/images/almass2.png",
-  },
-  {
-    id: "almass-3",
-    count: "06",
-    project: "Almass — Verified Landlord References",
-    category: "Conversion Social Proof • 2026",
-    image: "/images/almass3.png",
-  },
-  {
     id: "dejob-1",
-    count: "07",
+    count: "04",
     project: "Dejob — German Talent & Career Platform",
     category: "SaaS Job Marketplace • 2025",
     image: "/images/dejob1.png",
   },
   {
-    id: "dejob-2",
-    count: "08",
-    project: "Dejob — Job Search Filters & Mission",
-    category: "Search & Filtering UI • 2025",
-    image: "/images/dejob2.png",
+    id: "revenue-1",
+    count: "05",
+    project: "Revenue Room — 24/7 Growth & Marketing Agency",
+    category: "Agency Platform & Funnel • 2026",
+    image: "/images/revenue1.png",
   },
   {
     id: "mindcare-1",
-    count: "09",
+    count: "06",
     project: "MindCare — Personalized Therapy Platform",
     category: "Healthcare & Booking • 2025",
     image: "/images/mindcare1.png",
   },
   {
+    id: "chronos-1",
+    count: "07",
+    project: "Chronos — Luxury Timepiece Inventory",
+    category: "E-Commerce & Consignment • 2025",
+    image: "/images/chronos1.png",
+  },
+  {
     id: "olympus-1",
-    count: "10",
+    count: "08",
     project: "Olympus — Elite Performance & Strength Club",
     category: "Editorial Brand & Membership • 2025",
     image: "/images/olympus1.png",
   },
   {
     id: "luxe-1",
-    count: "11",
+    count: "09",
     project: "Luxe Studio — Interior Architecture",
     category: "Luxury Portfolio • 2026",
     image: "/images/luxe1.png",
   },
   {
-    id: "luxe-2",
-    count: "12",
-    project: "Luxe Studio — Selected Works Archive",
-    category: "Editorial Gallery • 2026",
-    image: "/images/luxe2.png",
-  },
-  {
-    id: "luxe-3",
-    count: "13",
-    project: "Luxe Studio — Global Presence & Contact",
-    category: "Studio Experience • 2026",
-    image: "/images/luxe3.png",
-  },
-  {
-    id: "surface-1",
-    count: "14",
-    project: "Surface One Auto Care — Precision Preservation",
-    category: "Automotive Detailing • 2025",
-    image: "/images/surface1.png",
-  },
-  {
-    id: "surface-2",
-    count: "15",
-    project: "Surface One Auto Care — Services & Philosophy",
-    category: "Conversion Funnel • 2025",
-    image: "/images/surface2.png",
-  },
-  {
-    id: "chronos-1",
-    count: "16",
-    project: "Chronos — Luxury Timepiece Inventory",
-    category: "E-Commerce & Consignment • 2025",
-    image: "/images/chronos1.png",
+    id: "furniro-1",
+    count: "10",
+    project: "Furniro — Modern Furniture E-Commerce",
+    category: "Figma to Tailwind CSS • 2025",
+    image: "/images/furniro.png",
   },
 ];
 
@@ -298,7 +256,7 @@ export default function PortfolioCaseStudies() {
               background: #ff4533;
             }
 
-            /* Bottom Editorial Bar: Text + View All Case Studies */
+            /* Bottom Editorial Bar */
             .pcs-bottom-bar {
               margin-top: 22px;
               display: flex;
@@ -434,7 +392,7 @@ export default function PortfolioCaseStudies() {
         </div>
       </div>
 
-      {/* Compact Full-Visible Horizontal Swiper Stage */}
+      {/* Full-Visible Horizontal Swiper Stage */}
       <div className="pcs-full-stage">
         <div className="pcs-swiper-viewport">
           <div
@@ -526,26 +484,99 @@ export default function PortfolioCaseStudies() {
               {current.project}
             </h3>
             <p className="pcs-bottom-desc">
-              {current.category} — Built from scratch with integrated booking flows, conversion architecture, and clean responsive engineering.
+              {current.category} - Built from scratch with integrated booking flows, conversion architecture, and clean responsive engineering.
             </p>
           </div>
 
-          <Link href="/case-studies" className="pcs-view-all-btn">
-            <span>View All Case Studies</span>
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
-          </Link>
+          <div style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
+            {(current.id === "dlux-1" ||
+              current.id === "faizanbanks" ||
+              current.id === "almass-1" ||
+              current.id === "revenue-1" ||
+              current.id === "mindcare-1" ||
+              current.id === "chronos-1" ||
+              current.id === "olympus-1" ||
+              current.id === "luxe-1" ||
+              current.id === "furniro-1") && (
+              <Link
+                href={
+                  current.id === "dlux-1"
+                    ? "/case-studies/dlux-car-wash"
+                    : current.id === "faizanbanks"
+                    ? "/case-studies/faizanbanks"
+                    : current.id === "almass-1"
+                    ? "/case-studies/guranted-rent"
+                    : current.id === "revenue-1"
+                    ? "/case-studies/revenue-room"
+                    : current.id === "mindcare-1"
+                    ? "/case-studies/mind-care-counselling"
+                    : current.id === "chronos-1"
+                    ? "/case-studies/chronos"
+                    : current.id === "olympus-1"
+                    ? "/case-studies/olympus"
+                    : current.id === "luxe-1"
+                    ? "/case-studies/luxe"
+                    : "/case-studies/furniro"
+                }
+                className="pcs-view-all-btn"
+                style={{
+                  background: "#ff4533",
+                  color: "#ffffff",
+                  borderColor: "#ff4533",
+                }}
+              >
+                <span>
+                  {current.id === "dlux-1"
+                    ? "Read Dlux Case Study"
+                    : current.id === "faizanbanks"
+                    ? "Read FaizanBanks Case Study"
+                    : current.id === "almass-1"
+                    ? "Read Guaranteed Rent Case Study"
+                    : current.id === "revenue-1"
+                    ? "Read Revenue Room Case Study"
+                    : current.id === "mindcare-1"
+                    ? "Read MindCare Case Study"
+                    : current.id === "chronos-1"
+                    ? "Read Chronos Case Study"
+                    : current.id === "olympus-1"
+                    ? "Read Olympus Case Study"
+                    : current.id === "luxe-1"
+                    ? "Read Luxe Studio Case Study"
+                    : "Read Furniro Case Study"}
+                </span>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </Link>
+            )}
+
+            <Link href="/case-studies" className="pcs-view-all-btn">
+              <span>View All Case Studies</span>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </Link>
+          </div>
         </div>
       </div>
     </section>
