@@ -721,6 +721,8 @@ export default function FaizanBanksCaseStudyPage() {
                   loop
                   muted
                   playsInline
+                  controls
+                  controlsList="nodownload"
                   onError={() => setVideoError(true)}
                 />
               ) : (

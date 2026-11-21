@@ -6,11 +6,36 @@ import Link from "next/link";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [projectsOffsetTop, setProjectsOffsetTop] = useState(null);
   const pathname = usePathname();
 
   const isHome = pathname === "/";
   const isSecurity = pathname === "/security";
   const isCaseStudies = pathname === "/case-studies";
+  const isIndividualCaseStudy = pathname?.startsWith("/case-studies/");
+  const isDemo = pathname?.startsWith("/demos/");
+
+  useEffect(() => {
+    if (!isHome) {
+      setProjectsOffsetTop(null);
+      return;
+    }
+    const handleScroll = () => {
+      const el = document.getElementById("projects");
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      // When user reaches #projects (PORTFOLIO & CASE STUDIES), stick navbar to the section top
+      // so it scrolls away with the section; once user scrolls past #projects, return to normal fixed top: 18px.
+      if (rect.top <= 76 && rect.bottom > 76) {
+        setProjectsOffsetTop(Math.max(rect.top - 58, -96));
+      } else {
+        setProjectsOffsetTop(null);
+      }
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [isHome]);
 
   useEffect(() => {
     if (isOpen) {
@@ -25,7 +50,22 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="nav-wrap">
+      <header
+        className="nav-wrap"
+        style={
+          isIndividualCaseStudy || isDemo
+            ? { position: "relative", top: 0, paddingTop: "24px", marginBottom: "-70px" }
+            : projectsOffsetTop !== null
+            ? {
+                top: `${projectsOffsetTop}px`,
+                transition: "none",
+              }
+            : {
+                top: "18px",
+                transition: "top 0.25s cubic-bezier(0.16, 1, 0.3, 1)",
+              }
+        }
+      >
         <style
           dangerouslySetInnerHTML={{
             __html: `

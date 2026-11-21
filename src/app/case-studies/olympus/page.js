@@ -551,6 +551,8 @@ export default function OlympusCaseStudyPage() {
                   loop
                   muted
                   playsInline
+                  controls
+                  controlsList="nodownload"
                   onError={() => setVideoError(true)}
                 />
               ) : (

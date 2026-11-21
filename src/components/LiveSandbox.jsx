@@ -1,38 +1,40 @@
 "use client";
 
+import Link from "next/link";
+
 export default function LiveSandbox() {
   const demos = [
     {
-      title: "Apex Roofing & Exteriors",
-      vertical: "Home Services Build",
+      title: "Apex Solar & Remodeling",
+      vertical: "Dynamic Estimator + Paid Hold",
       tag: "Live Demo 01",
-      link: "https://roofing-demo.skyignitionlabs.com",
+      link: "/demos/apex-estimator",
       accent: "#ff4533",
       gradient:
         "radial-gradient(380px 240px at 0% 0%, rgba(255, 69, 51, 0.16) 0%, rgba(20, 20, 24, 0.4) 60%, transparent 100%), #0c0c0e",
       features: [
-        "Instant interactive quote calculator",
-        "Automated missed-call text-back trigger",
-        "98/100 verified mobile speed score",
+        "Interactive multi-step quote calculator",
+        "Mock $50 Stripe card-on-file deposit hold",
+        "Live React Admin Dashboard & automated SMS logs",
       ],
-      score: "98/100 Speed",
-      btnText: "Launch Live Demo",
+      score: "Custom React App",
+      btnText: "Launch Interactive Demo",
     },
     {
-      title: "Aura Medspa & Aesthetics",
-      vertical: "Clinic Booking Build",
+      title: "Aura Aesthetics & Clinic",
+      vertical: "Zero-Click Triage & Booking",
       tag: "Live Demo 02",
-      link: "https://medspa-demo.skyignitionlabs.com",
+      link: "/demos/aura-aesthetics",
       accent: "#38bdf8",
       gradient:
         "radial-gradient(380px 240px at 0% 0%, rgba(56, 189, 248, 0.15) 0%, rgba(20, 20, 24, 0.4) 60%, transparent 100%), #0c0c0e",
       features: [
-        "AI treatment recommender chat agent",
-        "Direct 2-way calendar booking sync",
-        "Automated SMS & email reminder workflows",
+        "Conversational triage & qualification flow",
+        "Direct calendar time-slot chips in chat",
+        "Split-screen live CRM telemetry & GHL sync",
       ],
-      score: "Live 2-Way Sync",
-      btnText: "Launch Live Demo",
+      score: "Live CRM Telemetry",
+      btnText: "Launch Interactive Demo",
     },
   ];
 
@@ -298,8 +300,8 @@ export default function LiveSandbox() {
 
               <a
                 href={d.link}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={d.link.startsWith("http") ? "_blank" : undefined}
+                rel={d.link.startsWith("http") ? "noopener noreferrer" : undefined}
                 className="sandbox-btn-action"
               >
                 <span>{d.btnText}</span>
@@ -320,36 +322,49 @@ export default function LiveSandbox() {
             </div>
           ))}
 
-          {/* Demo 3: Live AI Agent Callout Card */}
+          {/* Demo 3: Hardened B2B Scope Architect */}
           <div className="sandbox-card sandbox-callout-card">
             <div className="sandbox-top-row">
-              <span className="sandbox-tag">Demo 03</span>
+              <span className="sandbox-tag">Live Demo 03</span>
               <span className="sandbox-pulse-indicator">
-                <span className="pulse-circle" /> Live Agent Active
+                <span className="pulse-circle" /> Anti-Vibe-Coding Guardrails
               </span>
             </div>
 
-            <h3 className="sandbox-card-title">Test Our AI Agent Right Now</h3>
-            <div className="sandbox-card-sub">(Interactive Conversational Bot)</div>
+            <h3 className="sandbox-card-title">Hardened B2B Agency Concierge</h3>
+            <div className="sandbox-card-sub">(Interactive Scope Architect + Red-Team Attacks)</div>
 
-            <div className="sandbox-ai-box">
-              <div className="ai-bubble-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                </svg>
-              </div>
-              <div className="ai-bubble-copy">
-                Click the chat bubble in the bottom right corner of this page. Ask it about our white-label turnaround times or try booking a test call to see how smooth the experience is for your clients.
-              </div>
-            </div>
+            <ul className="sandbox-features-list">
+              <li className="sandbox-feature-item">
+                <div className="sandbox-dot" style={{ backgroundColor: "#22c55e" }} />
+                <span>Generates live structured tech stack briefs</span>
+              </li>
+              <li className="sandbox-feature-item">
+                <div className="sandbox-dot" style={{ backgroundColor: "#22c55e" }} />
+                <span>Threshold calendar gating (filters sub-$500 leads)</span>
+              </li>
+              <li className="sandbox-feature-item">
+                <div className="sandbox-dot" style={{ backgroundColor: "#22c55e" }} />
+                <span>3 one-click "Try to Break This Bot" red-team exploits</span>
+              </li>
+            </ul>
 
-            <div className="bottom-right-pointer">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff4533" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <Link href="/demos/agency-concierge" className="sandbox-btn-action">
+              <span>Launch Hardened Demo</span>
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <line x1="7" y1="17" x2="17" y2="7" />
                 <polyline points="7 7 17 7 17 17" />
-                <line x1="7" y1="7" x2="17" y2="17" />
               </svg>
-              <span>Look at the bottom right corner of this screen ↘️</span>
-            </div>
+            </Link>
           </div>
         </div>
       </div>

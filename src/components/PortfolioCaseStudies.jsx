@@ -72,7 +72,14 @@ const PORTFOLIO_SLIDES = [
     count: "10",
     project: "Furniro — Modern Furniture E-Commerce",
     category: "Figma to Tailwind CSS • 2025",
-    image: "/images/furniro.png",
+    image: "/images/furniro1.png",
+  },
+  {
+    id: "surface-1",
+    count: "11",
+    project: "Surface One Auto Care — Detailing & Ceramic Coating",
+    category: "Automotive Detailing Funnel • 2025",
+    image: "/images/surface1.png",
   },
 ];
 
@@ -108,19 +115,51 @@ export default function PortfolioCaseStudies() {
             .pcs-full-stage {
               position: relative;
               width: 100%;
-              max-width: 960px;
+              max-width: 1140px;
               margin: 0 auto;
-              padding: 0 24px;
+              padding: 12px 24px;
+            }
+            /* One Consistent Big Hero Orb Spanning Left & Right Behind The Swiper Card Only */
+            .pcs-big-orb {
+              position: absolute;
+              top: 275px;
+              left: 50%;
+              transform: translate(-50%, -50%);
+              width: 1360px;
+              height: 540px;
+              pointer-events: none;
+              z-index: 0;
+            }
+            .pcs-big-orb .glow-1 {
+              width: 1160px !important;
+              height: 450px !important;
+              filter: blur(88px) !important;
+              opacity: 0.62;
+            }
+            .pcs-big-orb .glow-2 {
+              width: 940px !important;
+              height: 360px !important;
+              filter: blur(52px) !important;
+              opacity: 0.54;
+            }
+            .pcs-big-orb .glow-1::before,
+            .pcs-big-orb .glow-2::before {
+              animation: none !important;
             }
             .pcs-swiper-viewport {
               position: relative;
+              z-index: 2;
               width: 100%;
-              height: 460px;
-              border-radius: 20px;
+              height: 530px;
+              border-radius: 22px;
               overflow: hidden;
-              background: #060608;
-              border: 1px solid rgba(255, 255, 255, 0.12);
-              box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+              background: rgba(8, 8, 12, 0.46);
+              backdrop-filter: blur(22px);
+              -webkit-backdrop-filter: blur(22px);
+              border: 1px solid rgba(255, 255, 255, 0.22);
+              box-shadow:
+                0 28px 68px rgba(0, 0, 0, 0.75),
+                inset 0 1px 0 rgba(255, 255, 255, 0.22);
             }
             .pcs-swiper-track {
               display: flex;
@@ -135,8 +174,8 @@ export default function PortfolioCaseStudies() {
               display: flex;
               align-items: center;
               justify-content: center;
-              padding: 12px;
-              background: #060608;
+              padding: 18px 56px;
+              background: transparent;
             }
             .pcs-slide-img {
               width: 100%;
@@ -144,7 +183,8 @@ export default function PortfolioCaseStudies() {
               object-fit: contain;
               object-position: center;
               display: block;
-              border-radius: 10px;
+              border-radius: 12px;
+              filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.85));
             }
             .pcs-slide-badge-bar {
               position: absolute;
@@ -258,6 +298,8 @@ export default function PortfolioCaseStudies() {
 
             /* Bottom Editorial Bar */
             .pcs-bottom-bar {
+              position: relative;
+              z-index: 10;
               margin-top: 22px;
               display: flex;
               align-items: center;
@@ -379,7 +421,7 @@ export default function PortfolioCaseStudies() {
         }}
       />
 
-      <div className="container">
+      <div className="container" style={{ position: "relative", zIndex: 2 }}>
         <div className="section-header">
           <span className="badge">PORTFOLIO &amp; CASE STUDIES</span>
           <h2>
@@ -393,7 +435,12 @@ export default function PortfolioCaseStudies() {
       </div>
 
       {/* Full-Visible Horizontal Swiper Stage */}
-      <div className="pcs-full-stage">
+      <div className="pcs-full-stage" style={{ position: "relative", zIndex: 2 }}>
+        {/* One Consistent Big Hero Orb Behind Card (Inside & Outside Left/Right) */}
+        <div className="pcs-big-orb">
+          <div className="glow-layer glow-1"></div>
+          <div className="glow-layer glow-2"></div>
+        </div>
         <div className="pcs-swiper-viewport">
           <div
             className="pcs-swiper-track"
@@ -489,76 +536,74 @@ export default function PortfolioCaseStudies() {
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
-            {(current.id === "dlux-1" ||
-              current.id === "faizanbanks" ||
-              current.id === "almass-1" ||
-              current.id === "revenue-1" ||
-              current.id === "mindcare-1" ||
-              current.id === "chronos-1" ||
-              current.id === "olympus-1" ||
-              current.id === "luxe-1" ||
-              current.id === "furniro-1") && (
-              <Link
-                href={
-                  current.id === "dlux-1"
-                    ? "/case-studies/dlux-car-wash"
-                    : current.id === "faizanbanks"
+            <Link
+              href={
+                current.id === "dlux-1"
+                  ? "/case-studies/dlux-car-wash"
+                  : current.id === "faizanbanks"
                     ? "/case-studies/faizanbanks"
                     : current.id === "almass-1"
-                    ? "/case-studies/guranted-rent"
-                    : current.id === "revenue-1"
-                    ? "/case-studies/revenue-room"
-                    : current.id === "mindcare-1"
-                    ? "/case-studies/mind-care-counselling"
-                    : current.id === "chronos-1"
-                    ? "/case-studies/chronos"
-                    : current.id === "olympus-1"
-                    ? "/case-studies/olympus"
-                    : current.id === "luxe-1"
-                    ? "/case-studies/luxe"
-                    : "/case-studies/furniro"
-                }
-                className="pcs-view-all-btn"
-                style={{
-                  background: "#ff4533",
-                  color: "#ffffff",
-                  borderColor: "#ff4533",
-                }}
-              >
-                <span>
-                  {current.id === "dlux-1"
-                    ? "Read Dlux Case Study"
-                    : current.id === "faizanbanks"
+                      ? "/case-studies/guranted-rent"
+                      : current.id === "dejob-1"
+                        ? "/case-studies/dejob"
+                        : current.id === "revenue-1"
+                        ? "/case-studies/revenue-room"
+                        : current.id === "mindcare-1"
+                          ? "/case-studies/mind-care-counselling"
+                          : current.id === "chronos-1"
+                            ? "/case-studies/chronos"
+                            : current.id === "olympus-1"
+                              ? "/case-studies/olympus"
+                              : current.id === "surface-1"
+                                ? "/case-studies/surface-one-auto-care"
+                                : current.id === "luxe-1"
+                                  ? "/case-studies/luxe"
+                                  : "/case-studies/furniro"
+              }
+              className="pcs-view-all-btn"
+              style={{
+                background: "#ff4533",
+                color: "#ffffff",
+                borderColor: "#ff4533",
+              }}
+            >
+              <span>
+                {current.id === "dlux-1"
+                  ? "Read Dlux Case Study"
+                  : current.id === "faizanbanks"
                     ? "Read FaizanBanks Case Study"
                     : current.id === "almass-1"
-                    ? "Read Guaranteed Rent Case Study"
-                    : current.id === "revenue-1"
-                    ? "Read Revenue Room Case Study"
-                    : current.id === "mindcare-1"
-                    ? "Read MindCare Case Study"
-                    : current.id === "chronos-1"
-                    ? "Read Chronos Case Study"
-                    : current.id === "olympus-1"
-                    ? "Read Olympus Case Study"
-                    : current.id === "luxe-1"
-                    ? "Read Luxe Studio Case Study"
-                    : "Read Furniro Case Study"}
-                </span>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </Link>
-            )}
+                      ? "Read Guaranteed Rent Case Study"
+                      : current.id === "dejob-1"
+                        ? "Read Dejob Case Study"
+                        : current.id === "revenue-1"
+                        ? "Read Revenue Room Case Study"
+                        : current.id === "mindcare-1"
+                          ? "Read MindCare Case Study"
+                          : current.id === "chronos-1"
+                            ? "Read Chronos Case Study"
+                            : current.id === "olympus-1"
+                              ? "Read Olympus Case Study"
+                              : current.id === "surface-1"
+                                ? "Read Surface One Case Study"
+                                : current.id === "luxe-1"
+                                  ? "Read Luxe Studio Case Study"
+                                  : "Read Furniro Case Study"}
+              </span>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </Link>
 
             <Link href="/case-studies" className="pcs-view-all-btn">
               <span>View All Case Studies</span>

@@ -11,7 +11,7 @@ export default function FurniroCaseStudyPage() {
 
   const galleryImages = [
     {
-      src: "/images/furniro.png",
+      src: "/images/furniro1.png",
       title: "Furniro — Modern Furniture E-Commerce Storefront",
       caption:
         "Pixel-accurate Figma-to-Tailwind CSS e-commerce storefront featuring #b88f30 gold accents and #faf3eb soft ivory product cards.",
@@ -551,11 +551,13 @@ export default function FurniroCaseStudyPage() {
                   loop
                   muted
                   playsInline
+                  controls
+                  controlsList="nodownload"
                   onError={() => setVideoError(true)}
                 />
               ) : (
                 <img
-                  src="/images/furniro.png"
+                  src="/images/furniro1.png"
                   alt="Furniro E-Commerce Storefront"
                 />
               )}

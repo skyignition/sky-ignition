@@ -138,12 +138,12 @@ export default function FreeAuditBanner() {
               border-radius: 12px;
               text-decoration: none;
               transition: all 0.22s ease;
-              box-shadow: 0 8px 24px rgba(255, 69, 51, 0.35);
+              box-shadow: none;
             }
             .audit-btn:hover {
               background: #e03a29;
               transform: translateY(-2px);
-              box-shadow: 0 12px 28px rgba(255, 69, 51, 0.48);
+              box-shadow: none;
             }
             .audit-btn svg {
               transition: transform 0.2s ease;

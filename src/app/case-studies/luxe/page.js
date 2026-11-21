@@ -563,6 +563,8 @@ export default function LuxeCaseStudyPage() {
                   loop
                   muted
                   playsInline
+                  controls
+                  controlsList="nodownload"
                   onError={() => setVideoError(true)}
                 />
               ) : (

@@ -720,6 +720,8 @@ export default function MindCareCaseStudyPage() {
                   loop
                   muted
                   playsInline
+                  controls
+                  controlsList="nodownload"
                   onError={() => setVideoError(true)}
                 />
               ) : (

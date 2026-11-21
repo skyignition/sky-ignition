@@ -1036,6 +1036,8 @@ export default function DluxCaseStudyPage() {
                   loop
                   muted
                   playsInline
+                  controls
+                  controlsList="nodownload"
                   className="dlux-hero-video-player"
                   onError={() => setVideoError(true)}
                 />
@@ -1171,6 +1173,8 @@ export default function DluxCaseStudyPage() {
                       loop
                       muted
                       playsInline
+                      controls
+                      controlsList="nodownload"
                       onError={() => setBeforeVideoError(true)}
                     />
                   ) : (
@@ -1234,6 +1238,8 @@ export default function DluxCaseStudyPage() {
                       loop
                       muted
                       playsInline
+                      controls
+                      controlsList="nodownload"
                       onError={() => setVideoError(true)}
                     />
                   ) : (

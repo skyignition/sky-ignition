@@ -141,7 +141,7 @@ const CASE_STUDIES = [
     description:
       "Pixel-accurate Figma-to-Tailwind CSS furniture e-commerce storefront engineered line by line with warm ivory product cards and gold CTA accents.",
     tags: ["Tailwind CSS", "Figma to Code", "Responsive UI"],
-    images: ["/images/furniro.png"],
+    images: ["/images/furniro1.png"],
     embedUrl: "",
   },
 ];
@@ -150,10 +150,13 @@ const CASE_STUDY_ROUTES = {
   dlux: "/case-studies/dlux-car-wash",
   faizanbanks: "/case-studies/faizanbanks",
   almass: "/case-studies/guranted-rent",
+  dejob: "/case-studies/dejob",
   revenue: "/case-studies/revenue-room",
   mindcare: "/case-studies/mind-care-counselling",
   chronos: "/case-studies/chronos",
   olympus: "/case-studies/olympus",
+  surface: "/case-studies/surface-one-auto-care",
+  "surface-one": "/case-studies/surface-one-auto-care",
   luxe: "/case-studies/luxe",
   furniro: "/case-studies/furniro",
 };
@@ -308,6 +311,8 @@ export default function CaseStudiesPage() {
                 min-height: 100vh;
                 padding-top: 140px;
                 padding-bottom: 100px;
+                position: relative;
+                overflow: hidden;
               }
               .cs-container {
                 max-width: 1180px;
@@ -717,7 +722,23 @@ export default function CaseStudiesPage() {
           }}
         />
 
-        <div className="cs-container">
+        {/* Hero-Style Spinning Orb Behind Top Header */}
+        <div
+          className="glow-box"
+          style={{
+            top: "-220px",
+            bottom: "auto",
+            left: "50%",
+            transform: "translateX(-50%) scale(0.95)",
+            opacity: 0.78,
+            zIndex: 0,
+          }}
+        >
+          <div className="glow-layer glow-1"></div>
+          <div className="glow-layer glow-2"></div>
+        </div>
+
+        <div className="cs-container" style={{ position: "relative", zIndex: 2 }}>
           {/* Header */}
           <div className="cs-hero">
             <span className="badge">SELECTED CASE STUDIES</span>
@@ -772,6 +793,7 @@ export default function CaseStudiesPage() {
             </div>
             <div className="glow-box">
               <div className="glow-layer glow-1"></div>
+              <div className="glow-layer glow-2"></div>
             </div>
           </section>
         </div>
