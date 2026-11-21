@@ -344,13 +344,13 @@ export default function PortfolioCaseStudies() {
               text-decoration: none;
               white-space: nowrap;
               flex-shrink: 0;
-              box-shadow: 0 8px 24px rgba(255, 69, 51, 0.35);
-              transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+              box-shadow: none;
+              transition: background 0.2s ease, transform 0.2s ease;
             }
             .pcs-view-all-btn:hover {
               background: #ff5b4a;
               transform: translateY(-2px);
-              box-shadow: 0 12px 28px rgba(255, 69, 51, 0.48);
+              box-shadow: none;
             }
 
             @media (max-width: 860px) {

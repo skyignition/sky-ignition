@@ -27,7 +27,7 @@ export default function AuraAestheticsDemoPage() {
   // Live CRM State for Split-Screen Debugger
   const [crmData, setCrmData] = useState({
     lead_id: "lead_aura_9482x",
-    created_at: new Date().toISOString(),
+    created_at: "2026-03-24T10:14:00.000Z",
     status: "QUALIFYING_IN_PROGRESS",
     lead_name: null,
     phone: null,
@@ -59,6 +59,13 @@ export default function AuraAestheticsDemoPage() {
   useEffect(() => {
     scrollToBottom();
   }, [messages, isTyping]);
+
+  useEffect(() => {
+    setCrmData((prev) => ({
+      ...prev,
+      created_at: new Date().toISOString(),
+    }));
+  }, []);
 
   // Handle Option selection
   const handleSelectOption = (option) => {
