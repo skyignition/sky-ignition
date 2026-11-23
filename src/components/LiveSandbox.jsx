@@ -5,9 +5,25 @@ import Link from "next/link";
 export default function LiveSandbox() {
   const demos = [
     {
+      title: "Veloce E-Commerce CRM & Voice AI",
+      vertical: "Order Tracking, Refunds & Manager Escalation",
+      tag: "Live Demo 01 • Voice + CRM",
+      link: "/demos/ecommerce-crm-ai",
+      accent: "#34d399",
+      gradient:
+        "radial-gradient(380px 240px at 0% 0%, rgba(52, 211, 153, 0.16) 0%, rgba(20, 20, 24, 0.4) 60%, transparent 100%), #0c0c0e",
+      features: [
+        "Real-time AI Voice Agent + Chat order dispatch lookup",
+        "Automated 30-day RMA refund approval & live CRM mutation",
+        "Escalates urgent cases & shares Person-in-Charge phone number",
+      ],
+      score: "Voice AI + Live CRM",
+      btnText: "Launch Voice & CRM Demo",
+    },
+    {
       title: "Apex Solar & Remodeling",
       vertical: "Dynamic Estimator + Paid Hold",
-      tag: "Live Demo 01",
+      tag: "Live Demo 02",
       link: "/demos/apex-estimator",
       accent: "#ff4533",
       gradient:
@@ -23,7 +39,7 @@ export default function LiveSandbox() {
     {
       title: "Aura Aesthetics & Clinic",
       vertical: "Zero-Click Triage & Booking",
-      tag: "Live Demo 02",
+      tag: "Live Demo 03",
       link: "/demos/aura-aesthetics",
       accent: "#38bdf8",
       gradient:
@@ -51,12 +67,12 @@ export default function LiveSandbox() {
         }
         .sandbox-grid {
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
+          grid-template-columns: repeat(2, 1fr);
           gap: 22px;
-          max-width: 1240px;
+          max-width: 1120px;
           margin: 0 auto;
         }
-        @media (max-width: 1060px) {
+        @media (max-width: 920px) {
           .sandbox-grid {
             grid-template-columns: 1fr;
             max-width: 680px;
@@ -322,10 +338,10 @@ export default function LiveSandbox() {
             </div>
           ))}
 
-          {/* Demo 3: Hardened B2B Scope Architect */}
+          {/* Demo 4: Hardened B2B Scope Architect */}
           <div className="sandbox-card sandbox-callout-card">
             <div className="sandbox-top-row">
-              <span className="sandbox-tag">Live Demo 03</span>
+              <span className="sandbox-tag">Live Demo 04</span>
               <span className="sandbox-pulse-indicator">
                 <span className="pulse-circle" /> Anti-Vibe-Coding Guardrails
               </span>

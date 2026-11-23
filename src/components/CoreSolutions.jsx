@@ -1,21 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import {
-  CustomSoftwareIcon,
-} from "./FramerIcons";
-import {
-  WebExperiencesIcon,
-  AiBotIcon,
-  SecurityShieldIcon,
-} from "./AnimatedFramerSvgs";
+import Link from "next/link";
 
 export default function CoreSolutions() {
-  const [expandedCard, setExpandedCard] = useState(null);
-
-  const toggleCard = (idx) => {
-    setExpandedCard(expandedCard === idx ? null : idx);
-  };
 
   const sharedGradient =
     "radial-gradient(440px 260px at 0% 0%, rgba(255, 69, 51, 0.14) 0%, rgba(20, 20, 24, 0.4) 60%, transparent 100%), #0c0c0e";
@@ -26,7 +13,21 @@ export default function CoreSolutions() {
       title: "High-Converting Web Experiences & UI/UX",
       pitch:
         "Precision-engineered interfaces with tactile micro-interactions that guide visitors straight to action.",
-      icon: <WebExperiencesIcon className="w-16 h-16" />,
+      icon: (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          {/* Outer Browser Frame in Crisp White */}
+          <rect x="2.5" y="3.5" width="19" height="15" rx="3" stroke="#ffffff" strokeOpacity="0.9" strokeWidth="1.5" fill="rgba(255,255,255,0.03)" />
+          <line x1="2.5" y1="8" x2="21.5" y2="8" stroke="rgba(255,255,255,0.22)" strokeWidth="1.2" />
+          <circle cx="5.5" cy="5.75" r="0.85" fill="#ff4533" />
+          <circle cx="8" cy="5.75" r="0.85" fill="rgba(255,255,255,0.55)" />
+          {/* Inner UI Bento Layout */}
+          <rect x="5.5" y="10.5" width="6.5" height="5" rx="1.2" fill="rgba(255,69,51,0.16)" stroke="#ff4533" strokeWidth="1.3" />
+          <line x1="14.5" y1="11.5" x2="18.5" y2="11.5" stroke="#ffffff" strokeOpacity="0.85" strokeWidth="1.4" strokeLinecap="round" />
+          <line x1="14.5" y1="14.5" x2="17" y2="14.5" stroke="rgba(255,255,255,0.45)" strokeWidth="1.4" strokeLinecap="round" />
+          {/* Precision Conversion Cursor Overlapping Corner */}
+          <path d="M16.5 15.5L21 17.3L18.8 18.4L17.9 20.8L16.5 15.5Z" fill="#ff4533" stroke="#ffffff" strokeWidth="1.1" strokeLinejoin="round" />
+        </svg>
+      ),
       items: [
         {
           bold: "Custom Next.js & React Builds:",
@@ -49,7 +50,22 @@ export default function CoreSolutions() {
       title: "AI Agents, Voice Systems & CRM Automation",
       pitch:
         "Help your clients capture, qualify, and close leads 24/7 without lifting a finger, your highest-margin upsell.",
-      icon: <AiBotIcon className="w-16 h-16" />,
+      icon: (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          {/* Outer Neural Routing Nodes in White */}
+          <path d="M12 2.5V5.5M12 18.5V21.5M2.5 12H5.5M18.5 12H21.5" stroke="rgba(255,255,255,0.45)" strokeWidth="1.4" strokeLinecap="round" />
+          <circle cx="12" cy="2.5" r="1.2" fill="#ffffff" />
+          <circle cx="12" cy="21.5" r="1.2" fill="#ffffff" />
+          <circle cx="2.5" cy="12" r="1.2" fill="#ff4533" />
+          <circle cx="21.5" cy="12" r="1.2" fill="#ff4533" />
+          {/* Central Intelligence Core */}
+          <rect x="5.5" y="5.5" width="13" height="13" rx="3.5" fill="rgba(255,255,255,0.04)" stroke="#ffffff" strokeOpacity="0.92" strokeWidth="1.5" />
+          {/* Inner Voice & Signal Waveform in Red + White */}
+          <line x1="9" y1="10.5" x2="9" y2="13.5" stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" />
+          <line x1="12" y1="8.5" x2="12" y2="15.5" stroke="#ff4533" strokeWidth="1.8" strokeLinecap="round" />
+          <line x1="15" y1="10.5" x2="15" y2="13.5" stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      ),
       items: [
         {
           bold: "Intelligent Chat & Voice Agents:",
@@ -72,7 +88,19 @@ export default function CoreSolutions() {
       title: "Custom Software, Portals & Mobile Frontends",
       pitch:
         "When off-the-shelf tools aren't enough, we build tailored applications fitted to your client’s exact operational workflow.",
-      icon: <CustomSoftwareIcon className="w-16 h-16" />,
+      icon: (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          {/* Primary Portal Dashboard Pane */}
+          <rect x="2.5" y="3.5" width="14.5" height="13" rx="2.5" fill="rgba(255,255,255,0.03)" stroke="#ffffff" strokeOpacity="0.9" strokeWidth="1.5" />
+          <line x1="6" y1="7.5" x2="10" y2="7.5" stroke="#ff4533" strokeWidth="1.6" strokeLinecap="round" />
+          <line x1="6" y1="10.5" x2="12.5" y2="10.5" stroke="rgba(255,255,255,0.6)" strokeWidth="1.4" strokeLinecap="round" />
+          <line x1="6" y1="13" x2="9.5" y2="13" stroke="rgba(255,255,255,0.35)" strokeWidth="1.4" strokeLinecap="round" />
+          {/* Overlapping Mobile / Client Module Card */}
+          <rect x="13.5" y="10" width="8" height="10.5" rx="2.2" fill="#0e0e12" stroke="#ff4533" strokeWidth="1.5" />
+          <line x1="16" y1="13.2" x2="19" y2="13.2" stroke="#ffffff" strokeWidth="1.4" strokeLinecap="round" />
+          <circle cx="17.5" cy="17.5" r="1" fill="#ff4533" />
+        </svg>
+      ),
       items: [
         {
           bold: "Bespoke CRMs & Client Portals:",
@@ -95,7 +123,16 @@ export default function CoreSolutions() {
       title: "Audits, Security & White-Glove Deployment",
       pitch:
         "Ensure every project you hand over to a client is bulletproof, secure, and ready to scale from day one.",
-      icon: <SecurityShieldIcon className="w-16 h-16" />,
+      icon: (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          {/* Outer Bastion Shield in Crisp White */}
+          <path d="M12 2.75L19.5 5.75V11.75C19.5 16.75 16.25 20.35 12 21.75C7.75 20.35 4.5 16.75 4.5 11.75V5.75L12 2.75Z" fill="rgba(255,255,255,0.03)" stroke="#ffffff" strokeOpacity="0.92" strokeWidth="1.5" strokeLinejoin="round" />
+          {/* Inner Red Security Core Ring */}
+          <circle cx="12" cy="11.75" r="4.2" fill="rgba(255,69,51,0.14)" stroke="#ff4533" strokeWidth="1.4" />
+          {/* Crisp White Verification Check */}
+          <path d="M10.2 11.8L11.45 13.05L14 10.5" stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      ),
       items: [
         {
           bold: "Codebase & Security Audits:",
@@ -113,6 +150,74 @@ export default function CoreSolutions() {
       accentColor: "#ff4533",
       tag: "Zero-Risk Delivery",
     },
+    {
+      number: "05",
+      title: "Vibe Code Clean Up & Refactoring",
+      pitch:
+        "Rescuing messy, fragile AI-generated prototypes into clean, modular, production-grade software.",
+      icon: (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          {/* Crisp White Code Brackets */}
+          <path d="M7.5 7.5L3 12L7.5 16.5" stroke="#ffffff" strokeOpacity="0.92" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M16.5 7.5L21 12L16.5 16.5" stroke="#ffffff" strokeOpacity="0.92" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          {/* Red Diagnostic Refactor Slash + Precision Nodes */}
+          <line x1="14" y1="4.5" x2="10" y2="19.5" stroke="#ff4533" strokeWidth="1.7" strokeLinecap="round" />
+          <circle cx="14" cy="4.5" r="1.4" fill="#ffffff" stroke="#ff4533" strokeWidth="1.2" />
+          <circle cx="10" cy="19.5" r="1.4" fill="#ff4533" />
+        </svg>
+      ),
+      items: [
+        {
+          bold: "Anti-'Vibe-Code' Diagnostics:",
+          text: "Eliminating unhandled edge-cases, memory leaks, and fragile AI blocks that break in production.",
+        },
+        {
+          bold: "Modular Component Architecture:",
+          text: "Breaking apart monolithic files into atomic, reusable components with clear state boundaries.",
+        },
+        {
+          bold: "Type Safety & Schema Hardening:",
+          text: "Adding strict TypeScript types, Zod API validation, and sanitized inputs to stop crashes.",
+        },
+      ],
+      accentColor: "#ff4533",
+      tag: "Codebase Rescue",
+    },
+    {
+      number: "06",
+      title: "Legacy to Modern Migrations",
+      pitch:
+        "Modernizing slow, plugin-bloated WordPress, Shopify, and legacy sites into fast Next.js & headless stacks.",
+      icon: (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          {/* Legacy Ghost Block (Top-Left) */}
+          <rect x="2.5" y="3.5" width="7.5" height="7.5" rx="2" stroke="rgba(255,255,255,0.42)" strokeWidth="1.4" strokeDasharray="2.2 2.2" />
+          {/* Modern Target Architecture Node (Bottom-Right) in White + Red */}
+          <rect x="12.5" y="11.5" width="9" height="9" rx="2.4" fill="rgba(255,69,51,0.14)" stroke="#ffffff" strokeOpacity="0.95" strokeWidth="1.5" />
+          <rect x="15.2" y="14.2" width="3.6" height="3.6" rx="0.9" fill="#ff4533" />
+          {/* High-Speed Migration Vector Arrow */}
+          <path d="M7.5 14.5C7.5 16.5 8.8 17.5 11.2 17.5" stroke="#ff4533" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M13 5.5H17.5C18.6 5.5 19.5 6.4 19.5 7.5V9" stroke="#ff4533" strokeWidth="1.5" strokeLinecap="round" />
+          <polyline points="17.5 7.5 19.5 9.5 21.5 7.5" stroke="#ffffff" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      ),
+      items: [
+        {
+          bold: "WordPress & PHP to Next.js:",
+          text: "Migrating slow, plugin-heavy sites to sub-second static/SSR builds with 99+ mobile PageSpeed.",
+        },
+        {
+          bold: "Headless E-Commerce & Shopify:",
+          text: "Custom high-converting storefronts via Storefront API with instant carts and custom checkouts.",
+        },
+        {
+          bold: "Zero-Downtime Data & SEO Transfer:",
+          text: "Preserving 100% of search rankings, 301 redirects, customer records, and product databases.",
+        },
+      ],
+      accentColor: "#ff4533",
+      tag: "Tech Modernization",
+    },
   ];
 
   return (
@@ -124,21 +229,30 @@ export default function CoreSolutions() {
         .solutions-section {
           padding-bottom: 24px !important;
         }
+        .solutions-section .container {
+          max-width: 1280px !important;
+        }
         .service-bento-grid {
           display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 24px;
-          max-width: 1100px;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 22px;
+          max-width: 1240px;
           margin: 0 auto 0px;
         }
-        @media (max-width: 860px) {
+        @media (max-width: 1040px) {
+          .service-bento-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+          }
+        }
+        @media (max-width: 640px) {
           .solutions-section {
             padding-top: 20px !important;
             padding-bottom: 16px !important;
           }
           .service-bento-grid {
             grid-template-columns: 1fr;
-            gap: 18px;
+            gap: 16px;
             margin-bottom: 0px;
           }
         }
@@ -206,8 +320,8 @@ export default function CoreSolutions() {
           position: relative;
           background: ${sharedGradient};
           border: 1px solid rgba(255, 255, 255, 0.08);
-          border-radius: 22px;
-          padding: 34px 30px;
+          border-radius: 20px;
+          padding: 26px 26px 24px;
           display: flex;
           flex-direction: column;
           overflow: hidden;
@@ -220,7 +334,7 @@ export default function CoreSolutions() {
           content: '';
           position: absolute;
           inset: 0;
-          border-radius: 22px;
+          border-radius: 20px;
           padding: 1px;
           background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(255, 255, 255, 0.08) 100%);
           -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -241,31 +355,39 @@ export default function CoreSolutions() {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          margin-bottom: 22px;
+          margin-bottom: 18px;
           position: relative;
           z-index: 2;
         }
         .card-icon-glass {
-          width: 64px;
-          height: 64px;
-          border-radius: 16px;
-          background: rgba(255, 255, 255, 0.03);
-          border: 1px solid rgba(255, 255, 255, 0.08);
+          width: 48px;
+          height: 48px;
+          border-radius: 13px;
+          background: linear-gradient(145deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
+          border: 1px solid rgba(255, 255, 255, 0.13);
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 12px rgba(0, 0, 0, 0.35);
           display: flex;
           align-items: center;
           justify-content: center;
-          transition: transform 0.3s ease;
+          flex-shrink: 0;
+          transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .card-icon-glass svg {
+          width: 24px;
+          height: 24px;
+          flex-shrink: 0;
         }
         .service-card-lux:hover .card-icon-glass {
           transform: scale(1.05);
+          border-color: rgba(255, 69, 51, 0.4);
         }
         .card-tag-pill {
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          padding: 5px 12px;
+          padding: 4px 11px;
           border-radius: 9999px;
-          font-size: 11px;
+          font-size: 10.5px;
           font-weight: 600;
           letter-spacing: 0.04em;
           text-transform: uppercase;
@@ -274,128 +396,64 @@ export default function CoreSolutions() {
           color: rgba(255, 255, 255, 0.85);
         }
         .card-body-block {
-          margin-bottom: 20px;
+          margin-bottom: 18px;
           position: relative;
           z-index: 2;
         }
         .card-main-title {
-          font-size: 20px;
+          font-size: 18.5px;
           font-weight: 600;
           letter-spacing: -0.02em;
-          line-height: 1.3;
+          line-height: 1.32;
           color: #ffffff;
-          margin-bottom: 10px;
+          margin-bottom: 8px;
         }
         .card-pitch-copy {
-          font-size: 14.5px;
+          font-size: 13.8px;
           color: rgba(255, 255, 255, 0.65);
-          line-height: 1.6;
+          line-height: 1.58;
           font-weight: 400;
         }
-        .card-expand-bar {
+        .card-action-bar {
           margin-top: auto;
+          padding-top: 14px;
           display: flex;
           align-items: center;
-          justify-content: space-between;
-          padding: 10px 14px;
-          border-radius: 12px;
-          background: rgba(255, 255, 255, 0.03);
-          border: 1px solid rgba(255, 255, 255, 0.06);
           position: relative;
           z-index: 2;
-          transition: all 0.25s ease;
         }
-        .service-card-lux:hover .card-expand-bar {
-          background: rgba(255, 255, 255, 0.06);
-          border-color: rgba(255, 255, 255, 0.12);
-        }
-        .card-expand-label {
-          font-size: 12.5px;
-          font-weight: 500;
-          color: rgba(255, 255, 255, 0.75);
-        }
-        .card-expand-btn {
+        .card-action-link {
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          font-size: 11.5px;
+          font-size: 13.5px;
           font-weight: 600;
-          padding: 4px 10px;
-          border-radius: 8px;
-          background: rgba(255, 255, 255, 0.06);
-          border: 1px solid rgba(255, 255, 255, 0.1);
-          color: #fff;
-          transition: all 0.25s ease;
+          letter-spacing: -0.01em;
+          color: #ff4533;
+          text-decoration: none;
+          background: transparent;
+          border: none;
+          padding: 0;
+          transition: all 0.2s ease;
         }
-        .service-card-lux.expanded .card-expand-btn {
-          background: #ff4533;
-          border-color: #ff4533;
-          color: #ffffff;
-          box-shadow: 0 4px 12px rgba(255, 69, 51, 0.35);
-        }
-        .card-chevron {
-          transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .service-card-lux.expanded .card-chevron {
-          transform: rotate(180deg);
-        }
-        .card-drawer-collapse {
-          display: grid;
-          grid-template-rows: 0fr;
-          transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        .card-action-link .action-text {
           position: relative;
-          z-index: 2;
+          padding-bottom: 2px;
+          border-bottom: 1.5px solid rgba(255, 69, 51, 0.65);
+          transition: border-color 0.2s ease, color 0.2s ease;
         }
-        .card-drawer-collapse.open {
-          grid-template-rows: 1fr;
+        .card-action-link .action-arrow {
+          font-size: 14px;
+          transition: transform 0.2s ease;
         }
-        .card-drawer-inner {
-          min-height: 0;
-          overflow: hidden;
-          padding-top: 16px;
+        .card-action-link:hover {
+          color: #ff6756;
         }
-        .card-deliverables-panel {
-          background: rgba(0, 0, 0, 0.45);
-          border: 1px solid rgba(255, 255, 255, 0.06);
-          border-radius: 16px;
-          padding: 16px 18px;
-          display: flex;
-          flex-direction: column;
-          gap: 12px;
-          backdrop-filter: blur(10px);
+        .card-action-link:hover .action-text {
+          border-color: #ff6756;
         }
-        .drawer-header {
-          font-size: 10px;
-          font-weight: 700;
-          letter-spacing: 0.08em;
-          color: rgba(255, 255, 255, 0.4);
-          text-transform: uppercase;
-          padding-bottom: 6px;
-          border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-        .drawer-row {
-          display: flex;
-          align-items: flex-start;
-          gap: 10px;
-        }
-        .drawer-dot {
-          width: 6px;
-          height: 6px;
-          border-radius: 50%;
-          margin-top: 5px;
-          flex-shrink: 0;
-        }
-        .drawer-title {
-          font-size: 13px;
-          font-weight: 600;
-          color: #ffffff;
-          line-height: 1.35;
-          margin-bottom: 2px;
-        }
-        .drawer-desc {
-          font-size: 12px;
-          color: rgba(255, 255, 255, 0.55);
-          line-height: 1.45;
+        .card-action-link:hover .action-arrow {
+          transform: translateX(4px);
         }
       `,
         }}
@@ -414,25 +472,15 @@ export default function CoreSolutions() {
           </p>
         </div>
 
-        {/* 4 Clean Luxury Bento Service Cards */}
+        {/* 6 Clean Luxury Bento Service Cards */}
         <div className="service-bento-grid">
           {pillars.map((pillar, idx) => {
-            const isExpanded = expandedCard === idx;
             return (
               <div
                 key={idx}
-                onClick={() => toggleCard(idx)}
-                className={`service-card-lux ${isExpanded ? "expanded" : ""}`}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    toggleCard(idx);
-                  }
-                }}
+                className="service-card-lux"
               >
-                {/* Top Row: Animated Framer SVG Icon + Metadata Tag */}
+                {/* Top Row: Duo-tone SVG Icon + Metadata Tag */}
                 <div className="card-top-row">
                   <div className="card-icon-glass">
                     {pillar.icon}
@@ -448,48 +496,12 @@ export default function CoreSolutions() {
                   <p className="card-pitch-copy">{pillar.pitch}</p>
                 </div>
 
-                {/* Interactive Click-to-Expand Bar */}
-                <div className="card-expand-bar">
-                  <span className="card-expand-label">
-                    {isExpanded ? "Hide deliverable details" : "View deliverables & capabilities"}
-                  </span>
-                  <div className="card-expand-btn">
-                    <span>{isExpanded ? "Close" : "Expand"}</span>
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="card-chevron"
-                    >
-                      <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                  </div>
-                </div>
-
-                {/* Smooth Animated Accordion Drawer */}
-                <div className={`card-drawer-collapse ${isExpanded ? "open" : ""}`}>
-                  <div className="card-drawer-inner">
-                    <div className="card-deliverables-panel">
-                      <div className="drawer-header">WHAT WE DELIVER &amp; ENGINEER</div>
-                      {pillar.items.map((item, i) => (
-                        <div key={i} className="drawer-row">
-                          <div
-                            className="drawer-dot"
-                            style={{ backgroundColor: pillar.accentColor }}
-                          />
-                          <div>
-                            <div className="drawer-title">{item.bold.replace(/:$/, "")}</div>
-                            <div className="drawer-desc">{item.text}</div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+                {/* Direct Redirection Link */}
+                <div className="card-action-bar">
+                  <Link href="/services" className="card-action-link">
+                    <span className="action-text">Explore service</span>
+                    <span className="action-arrow">→</span>
+                  </Link>
                 </div>
               </div>
             );

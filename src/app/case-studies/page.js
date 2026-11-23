@@ -144,6 +144,18 @@ const CASE_STUDIES = [
     images: ["/images/furniro1.png"],
     embedUrl: "",
   },
+  {
+    id: "ecom-voice-ai",
+    num: "12",
+    category: "SaaS & Platforms",
+    kicker: "LIVE VOICE AI & E-COMMERCE CRM • 2026",
+    title: "VELOCE E-COMMERCE CRM & VOICE AI AGENT",
+    description:
+      "Autonomous e-commerce customer support agent connected live to an order management CRM—handling real-time delivery dispatch lookups, automated 30-day refunds, spoken voice queries, and manager escalation with direct phone handoff.",
+    tags: ["Voice AI Agent", "Live CRM Lookup", "Automated Refunds"],
+    images: ["/images/chronos1.png"],
+    embedUrl: "",
+  },
 ];
 
 const CASE_STUDY_ROUTES = {
@@ -159,6 +171,7 @@ const CASE_STUDY_ROUTES = {
   "surface-one": "/case-studies/surface-one-auto-care",
   luxe: "/case-studies/luxe",
   furniro: "/case-studies/furniro",
+  "ecom-voice-ai": "/demos/ecommerce-crm-ai",
 };
 
 function CaseStudyCard({ study, onOpenPreview }) {
@@ -726,11 +739,11 @@ export default function CaseStudiesPage() {
         <div
           className="glow-box"
           style={{
-            top: "-220px",
+            top: "-270px",
             bottom: "auto",
             left: "50%",
-            transform: "translateX(-50%) scale(0.95)",
-            opacity: 0.78,
+            transform: "translateX(-50%) scale(0.82)",
+            opacity: 0.36,
             zIndex: 0,
           }}
         >

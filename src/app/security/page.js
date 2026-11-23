@@ -166,11 +166,15 @@ export default function SecurityPage() {
                 min-height: 100vh;
                 padding-top: 140px;
                 padding-bottom: 120px;
+                position: relative;
+                overflow: hidden;
               }
               .editorial-container {
                 max-width: 780px;
                 margin: 0 auto;
                 padding: 0 24px;
+                position: relative;
+                z-index: 2;
               }
 
               /* Typography Styles */
@@ -444,6 +448,22 @@ export default function SecurityPage() {
             `,
           }}
         />
+
+        {/* Hero-Style Spinning Orb Behind Top Header */}
+        <div
+          className="glow-box"
+          style={{
+            top: "-270px",
+            bottom: "auto",
+            left: "50%",
+            transform: "translateX(-50%) scale(0.82)",
+            opacity: 0.36,
+            zIndex: 0,
+          }}
+        >
+          <div className="glow-layer glow-1"></div>
+          <div className="glow-layer glow-2"></div>
+        </div>
 
         <div className="editorial-container">
           {/* Main Title & Lead */}

@@ -10,6 +10,7 @@ export default function Navbar() {
   const pathname = usePathname();
 
   const isHome = pathname === "/";
+  const isServices = pathname === "/services";
   const isSecurity = pathname === "/security";
   const isCaseStudies = pathname === "/case-studies";
   const isIndividualCaseStudy = pathname?.startsWith("/case-studies/");
@@ -353,6 +354,12 @@ export default function Navbar() {
               Home
             </Link>
             <Link
+              href="/services"
+              className={`nav-capsule-link ${isServices ? "active" : ""}`}
+            >
+              Services
+            </Link>
+            <Link
               href="/security"
               className={`nav-capsule-link ${isSecurity ? "active" : ""}`}
             >
@@ -428,12 +435,29 @@ export default function Navbar() {
           </Link>
 
           <Link
+            href="/services"
+            className={`nav-fs-item ${isServices ? "active" : ""}`}
+            onClick={() => setIsOpen(false)}
+          >
+            <div className="nav-fs-left">
+              <span className="nav-fs-num">02</span>
+              <span className="nav-fs-title">
+                Services &amp; <span className="serif-italic">Capabilities</span>
+              </span>
+            </div>
+            <svg className="nav-fs-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
+            </svg>
+          </Link>
+
+          <Link
             href="/security"
             className={`nav-fs-item ${isSecurity ? "active" : ""}`}
             onClick={() => setIsOpen(false)}
           >
             <div className="nav-fs-left">
-              <span className="nav-fs-num">02</span>
+              <span className="nav-fs-num">03</span>
               <span className="nav-fs-title">
                 Security &amp; <span className="serif-italic">QA</span>
               </span>
@@ -450,7 +474,7 @@ export default function Navbar() {
             onClick={() => setIsOpen(false)}
           >
             <div className="nav-fs-left">
-              <span className="nav-fs-num">03</span>
+              <span className="nav-fs-num">04</span>
               <span className="nav-fs-title">
                 Case <span className="serif-italic">Studies</span>
               </span>
@@ -467,7 +491,7 @@ export default function Navbar() {
             onClick={() => setIsOpen(false)}
           >
             <div className="nav-fs-left">
-              <span className="nav-fs-num">04</span>
+              <span className="nav-fs-num">05</span>
               <span className="nav-fs-title">
                 Free <span className="serif-italic">Audit</span>
               </span>
