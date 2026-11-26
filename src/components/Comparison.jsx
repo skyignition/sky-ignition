@@ -6,7 +6,7 @@ export default function Comparison() {
           Unpredictable <span className="hl-problem">hourly billing that eats your margin</span>
         </>
       ),
-      highlight: "Flat wholesale pricing",
+      highlight: "Flat  pricing",
       rest: " so you know your exact profit before you sell",
     },
     {

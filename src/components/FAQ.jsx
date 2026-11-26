@@ -1,22 +1,35 @@
+import Link from "next/link";
+
 const faqs = [
   {
-    question: "How quickly can we expect to see results?",
-    answer: "Most clients see measurable improvements in ROAS and acquisition cost within the first 14 to 30 days of launching our initial testing phase.",
+    question: "Will my clients ever know you built the project?",
+    answer:
+      "Never. We sign a strict NDA, strip our name from all code and files, and never contact your clients unless you specifically invite us onto a call. To your client, we are simply your in-house team.",
     open: true,
   },
   {
-    question: "What platforms do you advertise on?",
-    answer: "We specialize in Meta (Facebook & Instagram), Google Ads, TikTok, and YouTube, focusing wherever your highest-intent customers spend their time.",
+    question:
+      "What profit margins can our agency make by white-labeling your builds and retainers?",
+    answer:
+      "Partner agencies typically achieve 50% to 70% gross margins on web platforms, AI agents, and monthly upkeep plans without carrying full-time developer payroll. You pay our flat wholesale partner rates and package the deliverables under your agency's brand at whatever markup fits your market.",
     open: false,
   },
   {
-    question: "Do you handle ad creatives as well?",
-    answer: "Yes! Creative is the biggest lever in modern paid advertising. We script, design, and edit high-converting static and video ads in-house.",
+    question: "Can we start with just one small project to test you out?",
+    answer:
+      "Yes. Most of our agency partners start with a single landing page, an AI booking bot, or a site audit. Once you see how smoothly we deliver, you can scale up to bigger builds or ongoing monthly work.",
     open: false,
   },
   {
-    question: "Is there a minimum ad spend requirement?",
-    answer: "We typically partner with brands spending at least $10,000/month on paid ads or those with the capital ready to scale to that level immediately.",
+    question: "How fast do you scope quotes and start development?",
+    answer:
+      "We deliver white-labeled technical scopes, timelines, and fixed partner quotes within 24 to 48 hours of receiving your brief so you can pitch your client fast. Once approved, our engineers plug directly into your workflow and start sprint execution within 48 to 72 hours.",
+    open: false,
+  },
+  {
+    question: "Who owns the website and code when it's done?",
+    answer:
+      "You do (or your client, depending on your agreement). Once final payment is made, we transfer 100% of the code, accounts, and documentation straight to you with zero strings attached.",
     open: false,
   },
 ];
@@ -39,6 +52,32 @@ export default function FAQ() {
               <p>{faq.answer}</p>
             </details>
           ))}
+        </div>
+
+        <div style={{ display: "flex", justifyContent: "center", marginTop: "28px" }}>
+          <Link
+            href="/faq"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "8px",
+              padding: "11px 22px",
+              borderRadius: "7px",
+              background: "rgba(255, 255, 255, 0.04)",
+              border: "1px solid rgba(255, 255, 255, 0.14)",
+              color: "#ffffff",
+              fontSize: "14px",
+              fontWeight: 600,
+              textDecoration: "none",
+              transition: "all 0.2s ease",
+            }}
+          >
+            <span>View all 14 FAQs</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </Link>
         </div>
       </div>
     </section>

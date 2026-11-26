@@ -12,7 +12,7 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
   const galleryImages = [
     {
       src: "/images/surface1.png",
-      title: "Surface One Auto Care — Hero & Detailing Showcase",
+      title: "Surface One Auto Care - Hero & Detailing Showcase",
       caption:
         "High-contrast visual storefront designed to transition automotive clients from Instagram directly into structured detailing packages and ceramic coating tiers.",
     },

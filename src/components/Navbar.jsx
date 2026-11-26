@@ -75,7 +75,7 @@ export default function Navbar() {
                 backdrop-filter: blur(48px) saturate(220%) !important;
                 -webkit-backdrop-filter: blur(48px) saturate(220%) !important;
                 border: 1px solid rgba(255, 255, 255, 0.16) !important;
-                border-radius: 18px !important;
+                border-radius: 12px !important;
                 padding: 10px 14px 10px 18px !important;
                 display: flex !important;
                 align-items: center !important;
@@ -114,6 +114,8 @@ export default function Navbar() {
                 display: inline-flex;
                 align-items: center;
                 gap: 5px;
+                position: relative;
+                padding-bottom: 3px;
               }
               .nav-capsule-link:hover {
                 color: #ffffff;
@@ -121,6 +123,20 @@ export default function Navbar() {
               .nav-capsule-link.active {
                 color: #ffffff;
                 font-weight: 600;
+              }
+              .nav-capsule-link.active::after {
+                content: "";
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 65%;
+                height: 1.5px;
+                background: rgba(255, 255, 255, 0.7);
+                border-radius: 2px;
+              }
+              .nav-capsule-link.active.audit-link::after {
+                background: #ff4533;
               }
               .nav-capsule-link.audit-link {
                 color: #ff4533 !important;
@@ -140,11 +156,11 @@ export default function Navbar() {
                 justify-content: center;
                 background: #ff4533;
                 color: #ffffff;
-                font-size: 14.5px;
+                font-size: 13.5px;
                 font-weight: 600;
                 letter-spacing: -0.01em;
-                padding: 10px 22px;
-                border-radius: 12px;
+                padding: 7px 16px;
+                border-radius: 6px;
                 text-decoration: none;
                 transition: all 0.2s ease;
                 white-space: nowrap;
@@ -156,7 +172,7 @@ export default function Navbar() {
                 display: none;
                 width: 38px;
                 height: 38px;
-                border-radius: 11px;
+                border-radius: 6px;
                 background: rgba(255, 255, 255, 0.06);
                 border: 1px solid rgba(255, 255, 255, 0.12);
                 color: #ffffff;
@@ -184,15 +200,15 @@ export default function Navbar() {
                   justify-content: space-between !important;
                   padding: 8px 10px 8px 14px !important;
                   gap: 12px !important;
-                  border-radius: 16px !important;
+                  border-radius: 12px !important;
                 }
                 .nav-capsule-links {
                   display: none !important;
                 }
                 .nav-capsule-btn {
-                  padding: 8px 15px !important;
-                  font-size: 13px !important;
-                  border-radius: 11px !important;
+                  padding: 6px 13px !important;
+                  font-size: 12.5px !important;
+                  border-radius: 6px !important;
                 }
                 .nav-menu-trigger {
                   display: inline-flex !important;

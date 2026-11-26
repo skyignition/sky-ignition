@@ -50,7 +50,7 @@ function normalizeForSpeech(raw) {
     .replace(/\bDHL\b/g, "D H L")
     .replace(/\bUPS\b/g, "U P S")
     .replace(/•/g, ", ")
-    .replace(/—/g, ", ")
+    .replace(/, /g, ", ")
     .replace(/\s+/g, " ")
     .trim();
 }

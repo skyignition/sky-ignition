@@ -31,7 +31,7 @@ const steps = [
     title: "Push Live & Profit",
     badge: "Client Launch",
     description:
-      "We launch on your client's domain. You look like a rockstar, collect your $2,000–$4,000 client fee, and pay our flat wholesale invoice.",
+      "We launch on your client's domain. You look like a rockstar, collect your $2,000–$4,000 client fee, and pay our flat  invoice.",
   },
 ];
 

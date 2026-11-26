@@ -263,9 +263,9 @@ export default function PartnerModels() {
 
       <div className="container">
         <div className="section-header">
-          <span className="badge">WHOLESALE PARTNER MODELS</span>
+          <span className="badge"> PARTNER MODELS</span>
           <h2>
-            Transparent Wholesale Models Built for{" "}
+            Transparent  Models Built for{" "}
             <span className="serif">60%+ Agency Margins.</span>
           </h2>
         </div>
@@ -278,7 +278,7 @@ export default function PartnerModels() {
               <span className="pm-tag-muted">Pay As You Go</span>
             </div>
 
-            <h3 className="pm-title">Per-Project Wholesale</h3>
+            <h3 className="pm-title">Per-Project </h3>
             <p className="pm-ideal">
               Ideal for agencies with 1 to 3 builds per month.
             </p>
@@ -289,7 +289,7 @@ export default function PartnerModels() {
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
                 <span>
-                  <strong>High-Converting Landing Page:</strong> Flat wholesale rate
+                  <strong>High-Converting Landing Page:</strong> Flat  rate
                 </span>
               </li>
               <li className="pm-list-item">
@@ -297,7 +297,7 @@ export default function PartnerModels() {
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
                 <span>
-                  <strong>Full 5-Page Local Business Website:</strong> Flat wholesale rate
+                  <strong>Full 5-Page Local Business Website:</strong> Flat  rate
                 </span>
               </li>
               <li className="pm-list-item">
@@ -305,7 +305,7 @@ export default function PartnerModels() {
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
                 <span>
-                  <strong>AI Chat Agent + Booking Setup:</strong> Flat wholesale rate
+                  <strong>AI Chat Agent + Booking Setup:</strong> Flat  rate
                 </span>
               </li>
               <li className="pm-list-item">
@@ -313,13 +313,13 @@ export default function PartnerModels() {
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
                 <span>
-                  <strong>No monthly commitment</strong>—only pay when you close a client.
+                  <strong>No monthly commitment</strong>, only pay when you close a client.
                 </span>
               </li>
             </ul>
 
             <a href="#contact" className="pm-btn pm-btn-outline">
-              <span>Request Full Wholesale Price Sheet</span>
+              <span>Request Full  Price Sheet</span>
               <span>→</span>
             </a>
           </div>

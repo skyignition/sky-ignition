@@ -167,7 +167,7 @@ export async function POST(request) {
       const amountRef = targetOrder ? targetOrder.amount : "$340.00";
 
       return NextResponse.json({
-        reply: `I checked our CRM for order ${orderRef} (${productRef} — ${amountRef}). Because it is within our 30-day protection window, I have automatically approved and initiated your refund in the CRM. A prepaid DHL return label has been sent to your email, and ${amountRef} will credit back to your original payment method within 2 to 3 business days. If you need supervisor assistance, our person in charge ${manager.name} is reachable at ${manager.phone}.`,
+        reply: `I checked our CRM for order ${orderRef} (${productRef} - ${amountRef}). Because it is within our 30-day protection window, I have automatically approved and initiated your refund in the CRM. A prepaid DHL return label has been sent to your email, and ${amountRef} will credit back to your original payment method within 2 to 3 business days. If you need supervisor assistance, our person in charge ${manager.name} is reachable at ${manager.phone}.`,
         toolCalled: `crm.initiateRefund({ orderId: "${orderRef}", amount: "${amountRef}", rmaIssued: true })`,
         crmMutation: {
           type: "REFUND_ORDER",

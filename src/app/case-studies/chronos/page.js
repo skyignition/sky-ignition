@@ -16,6 +16,12 @@ export default function ChronosCaseStudyPage() {
       caption:
         "High-net-worth luxury watch e-commerce experience featuring #e84135 signature red CTAs on a #0d0c0c deep obsidian canvas.",
     },
+    {
+      src: "/images/chronos-main.png",
+      title: "Curated Watch Inventory, Consignment & Valuation Intake",
+      caption:
+        "Full-screen vault layout showcasing certified luxury timepieces, editorial framing, and direct appraisal booking.",
+    },
   ];
 
   const handlePrevGallery = () => {

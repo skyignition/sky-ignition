@@ -12,7 +12,7 @@ export default function LuxeCaseStudyPage() {
   const galleryImages = [
     {
       src: "/images/luxe1.png",
-      title: "Luxe Studio — Interior Architecture Showcase",
+      title: "Luxe Studio - Interior Architecture Showcase",
       caption:
         "Bespoke architectural portfolio pairing #d4af37 premium gold accents with #0f0f0f obsidian dark surfaces.",
     },

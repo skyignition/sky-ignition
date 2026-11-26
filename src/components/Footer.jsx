@@ -141,7 +141,7 @@ export default function Footer() {
               <h4>Partnerships</h4>
               <Link href="/#solutions">Solutions</Link>
               <Link href="/#comparison">Why Us</Link>
-              <Link href="/#faq">FAQ</Link>
+              <Link href="/faq">FAQ</Link>
               <Link href="/#contact">Book a Call</Link>
             </div>
           </div>

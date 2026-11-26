@@ -16,6 +16,12 @@ export default function OlympusCaseStudyPage() {
       caption:
         "High-impact athletic club web experience pairing brutalist typography, tiered membership pricing, and kinetic neon green accents.",
     },
+    {
+      src: "/images/olympus-main.png",
+      title: "Membership Tiers, Coach Roster & Training Programs",
+      caption:
+        "Conversion-focused fitness club showcase with bold contrast, program breakdowns, and instant trial pass booking.",
+    },
   ];
 
   const handlePrevGallery = () => {

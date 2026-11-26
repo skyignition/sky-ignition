@@ -4,20 +4,20 @@ import { useState } from "react";
 import Link from "next/link";
 import { SvgSprites, Navbar, Footer, ChatWidget } from "@/components";
 
-export default function DejobCaseStudyPage() {
+export default function JobVentureCaseStudyPage() {
   const [videoSrc, setVideoSrc] = useState("/videos/dejob.mp4");
   const [videoError, setVideoError] = useState(false);
   const [activeGalleryIdx, setActiveGalleryIdx] = useState(0);
 
   const galleryImages = [
     {
-      src: "/images/dejob1.png",
-      title: "Dejob — Full Stack Student Job Marketplace in Germany",
+      src: "/images/Job-Venture1.png",
+      title: "Job-Venture - Full Stack Student Job Marketplace in Germany",
       caption:
         "Engineered for students across Germany to discover verified student jobs, login with Google, and apply with instant application tracking.",
     },
     {
-      src: "/images/dejob2.png",
+      src: "/images/Job-Venture2.png",
       title: "Real-Time Admin & Inquiries Management Portal",
       caption:
         "Comprehensive administrative dashboard to receive, triage, and manage student inquiries that automatically reflect on each student's personal account.",
@@ -477,8 +477,8 @@ export default function DejobCaseStudyPage() {
                 />
               ) : (
                 <img
-                  src="/images/dejob1.png"
-                  alt="Dejob German Talent & Career Platform"
+                  src="/images/Job-Venture1.png"
+                  alt="Job-Venture German Talent & Career Platform"
                 />
               )}
             </div>

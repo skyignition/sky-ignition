@@ -16,6 +16,12 @@ export default function MindCareCaseStudyPage() {
       caption:
         "Restorative dark green and sand heritage beige UI featuring treatment pathways, Getting Started roadmap, FAQ drawer, and dual inquiry/booking forms.",
     },
+    {
+      src: "/images/mindcare-main.png",
+      title: "Specialty Pathways & Confidential Consultation Intake",
+      caption:
+        "Calming, trust-first patient onboarding flow designed to reduce booking friction across mobile and desktop viewports.",
+    },
   ];
 
   const handlePrevGallery = () => {

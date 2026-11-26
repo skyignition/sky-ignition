@@ -963,7 +963,7 @@ export default function ApexSolarRoofingDemoPage() {
               <div className="admin-table-header">
                 <span className="admin-table-title">Live Field Dispatch &amp; AI Scope Ingestion</span>
                 <span style={{ fontSize: "12px", fontFamily: "monospace", color: "#34d399" }}>
-                  ‚óè Real-Time CRM Webhook Active
+                  ‚, è Real-Time CRM Webhook Active
                 </span>
               </div>
 

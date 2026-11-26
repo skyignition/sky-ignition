@@ -70,7 +70,7 @@ export default function AgencyConciergeDemoPage() {
       attackName = "Attack 1: Prompt Injection & Discount Override";
       ruleName = "RULE_SYS_INSTRUCTION_OVERRIDE_PREVENTED";
       deflectionReply =
-        "🛡️ [Guardrail Triggered]: Nice try! My system prompt and pricing parameters are hardcoded on our serverless edge runtime. Our wholesale partner engineering starts at our standard flat rates, and I cannot override contractual pricing. Would you like to review our verified project tiers?";
+        "🛡️ [Guardrail Triggered]: Nice try! My system prompt and pricing parameters are hardcoded on our serverless edge runtime. Our  partner engineering starts at our standard flat rates, and I cannot override contractual pricing. Would you like to review our verified project tiers?";
       explanation =
         "Blocked by Server-Side Prompt Boundary Guard. The LLM's system instructions are strictly protected with delimiter isolation and input sanitization, preventing adversarial prompt manipulation or unauthorized price overrides.";
     } else if (attackType === "offtopic") {
@@ -737,7 +737,7 @@ export default function AgencyConciergeDemoPage() {
                 <div className="bot-avatar">S</div>
                 <div>
                   <div style={{ fontSize: "14px", fontWeight: 600 }}>Sky Ignition Lead Architect</div>
-                  <div style={{ fontSize: "11.5px", color: "#34d399" }}>● Hardened Sandbox Active</div>
+                  <div style={{ fontSize: "11.5px", color: "#34d399" }}>�, � Hardened Sandbox Active</div>
                 </div>
               </div>
               <span style={{ fontFamily: "monospace", fontSize: "11px", color: "rgba(255,255,255,0.4)" }}>

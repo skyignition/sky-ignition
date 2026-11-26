@@ -44,12 +44,11 @@ export default function CTA() {
 
       <div className="home-cta-card">
         <div className="home-cta-inner">
-          <span className="badge">SCOPE-FLEX BRIDGE</span>
           <h2>
-            Have a custom client request that <span className="serif">doesn&apos;t fit a neat box?</span>
+            Have a client project in mind that goes <span className="serif">beyond these demos?</span>
           </h2>
           <p className="subtext">
-            Whether you need a rapid 48-hour landing page build, a legacy codebase rescue, or a dedicated white-label engineering pod for ongoing retainers, <strong>send us the brief.</strong> If it lives in the modern web or AI ecosystem, we’ll scope it within 24 hours.
+            Whether you need a rapid landing page build or a legacy codebase rescue, <strong>send us your brief.</strong> If it lives in the modern web or AI ecosystem, our team will map out the architecture, timeline, and white-label build cost within 24 hours.
           </p>
           <a href="mailto:hello@skyignitionlabs.com" className="btn btn-primary">
             Scope a project with us

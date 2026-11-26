@@ -31,6 +31,23 @@ export default function Hero() {
       <style
         dangerouslySetInnerHTML={{
           __html: `
+            .hero h1 {
+              font-size: clamp(28px, 3.8vw, 54px) !important;
+              line-height: 1.15 !important;
+              max-width: 860px !important;
+            }
+            .hero .subtext {
+              font-size: clamp(15px, 1.3vw, 17.5px) !important;
+              line-height: 1.55 !important;
+              max-width: 760px !important;
+            }
+            .hero-btns .btn {
+              border-radius: 6px !important;
+            }
+              .hero-headline-break,
+            .hero-subtext-break {
+              display: block;
+            }
             @media (max-width: 860px) {
               .hero {
                 min-height: calc(100vh - 130px) !important;
@@ -46,8 +63,12 @@ export default function Hero() {
                 margin: auto 0 !important;
               }
               .hero h1 {
-                font-size: clamp(32px, 8vw, 42px) !important;
-                line-height: 1.12 !important;
+                font-size: clamp(25px, 6.2vw, 36px) !important;
+                line-height: 1.18 !important;
+              }
+              .hero-headline-break,
+              .hero-subtext-break {
+                display: inline;
               }
               .hero .subtext {
                 font-size: 15px !important;
@@ -75,18 +96,22 @@ export default function Hero() {
 
       <div className="hero-content animate-in">
         <h1>
-          Ready to <span className="serif">ignite</span> your brand with hyper-speed tech?
+          Ready to <span className="serif">Ignite</span> Your Agency&apos;s Growth{" "}
+          <span className="hero-headline-break">with On-Demand Engineering</span>
         </h1>
         <p className="subtext">
-          If you want to achieve ground-breaking growth with increased sales and profitability with paid ads, then you&apos;re in the right place.
+          Your dedicated white-label engineering partner for scalable web platforms,{" "}
+          <span className="hero-subtext-break">
+            24/7 AI booking systems, and secure software built seamlessly under your brand.
+          </span>
         </p>
 
         <div className="hero-btns">
           <a href="#contact" className="btn btn-primary">
             Book a call
           </a>
-          <a href="#clients" className="btn btn-secondary">
-            Learn More
+          <a href="#sandbox" className="btn btn-secondary">
+            Try Our Builds
           </a>
         </div>
       </div>

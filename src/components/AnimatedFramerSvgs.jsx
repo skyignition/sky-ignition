@@ -40,7 +40,7 @@ const FramerSvgStyles = () => (
 );
 
 /**
- * High-Converting Web Experiences & UI/UX (Variant 01 — Click & Convert with Precision Cursor & CTA Burst)
+ * High-Converting Web Experiences & UI/UX (Variant 01 - Click & Convert with Precision Cursor & CTA Burst)
  */
 export function WebExperiencesIcon({ className = "w-20 h-20" }) {
   return (

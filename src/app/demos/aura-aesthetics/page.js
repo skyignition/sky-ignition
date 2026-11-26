@@ -136,7 +136,7 @@ export default function AuraAestheticsDemoPage() {
             id: `b-${Date.now()}`,
             sender: "bot",
             time: "Just now",
-            text: "Perfect. I just queried Dr. Aris's live clinical calendar. Here are the 3 priority evaluation slots available this week—pick whichever works best for you:",
+            text: "Perfect. I just queried Dr. Aris's live clinical calendar. Here are the 3 priority evaluation slots available this week, pick whichever works best for you:",
             isSlots: true,
             slots: [
               { id: "slot-1", day: "Tomorrow (Tuesday)", time: "10:30 AM EST", provider: "Dr. Aris (Suite 3)" },

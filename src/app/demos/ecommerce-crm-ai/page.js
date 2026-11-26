@@ -351,10 +351,10 @@ export default function EcommerceCrmAiDemoPage() {
             prev.map((o) =>
               o.id.toLowerCase() === mut.orderId.toLowerCase()
                 ? {
-                    ...o,
-                    status: mut.newStatus || o.status,
-                    eta: mut.newEta || o.eta,
-                  }
+                  ...o,
+                  status: mut.newStatus || o.status,
+                  eta: mut.newEta || o.eta,
+                }
                 : o
             )
           );
@@ -1089,7 +1089,7 @@ export default function EcommerceCrmAiDemoPage() {
             </div>
             <div className="ecom-bar-right">
               <span className="ecom-upsell-chip">
-                Your Wholesale: $950 • Client Retail: $3,500+
+                Your : $950 • Client Retail: $3,500+
               </span>
             </div>
           </div>
@@ -1137,7 +1137,7 @@ export default function EcommerceCrmAiDemoPage() {
                       Veloce Storefront AI Concierge
                     </div>
                     <div className="ecom-agent-status">
-                      ● Connected to Order CRM &amp; Fulfillment DB
+                      �, � Connected to Order CRM &amp; Fulfillment DB
                     </div>
                   </div>
                 </div>
@@ -1162,9 +1162,8 @@ export default function EcommerceCrmAiDemoPage() {
                   <button
                     type="button"
                     onClick={toggleVoiceListening}
-                    className={`voice-orb-btn ${
-                      isListening ? "listening" : isSpeaking ? "speaking" : ""
-                    }`}
+                    className={`voice-orb-btn ${isListening ? "listening" : isSpeaking ? "speaking" : ""
+                      }`}
                     title="Click to speak to the AI Voice Agent"
                     aria-label="Toggle AI Voice Agent Microphone"
                   >
@@ -1186,16 +1185,16 @@ export default function EcommerceCrmAiDemoPage() {
                         {isListening
                           ? "Listening to your voice..."
                           : isSpeaking
-                          ? "AI Voice Agent Speaking..."
-                          : "Live AI Voice Agent Ready"}
+                            ? "AI Voice Agent Speaking..."
+                            : "Live AI Voice Agent Ready"}
                       </span>
                     </div>
                     <div className="voice-info-sub">
                       {interimTranscript
                         ? `"${interimTranscript}"`
                         : voiceSupported
-                        ? "Tap the glowing mic orb to ask about your order out loud"
-                        : "Tap any prompt below to hear the AI Voice Agent respond out loud"}
+                          ? "Tap the glowing mic orb to ask about your order out loud"
+                          : "Tap any prompt below to hear the AI Voice Agent respond out loud"}
                     </div>
                   </div>
                 </div>
@@ -1263,9 +1262,8 @@ export default function EcommerceCrmAiDemoPage() {
                       if (voiceOutputEnabled) stopSpeaking();
                       setVoiceOutputEnabled(!voiceOutputEnabled);
                     }}
-                    className={`voice-toggle-pill ${
-                      voiceOutputEnabled ? "active" : ""
-                    }`}
+                    className={`voice-toggle-pill ${voiceOutputEnabled ? "active" : ""
+                      }`}
                   >
                     {voiceOutputEnabled ? `🔊 ${activeVoiceEngine}` : "🔇 Muted"}
                   </button>
@@ -1403,7 +1401,7 @@ export default function EcommerceCrmAiDemoPage() {
                       ) : (
                         <>
                           <div className="manager-name">
-                            {manager.name} —{" "}
+                            {manager.name} , {" "}
                             <span style={{ color: "rgba(255,255,255,0.6)", fontWeight: 400 }}>
                               {manager.role}
                             </span>
@@ -1470,9 +1468,8 @@ export default function EcommerceCrmAiDemoPage() {
                               }
                             }}
                             style={{ cursor: isEditingCrm ? "default" : "pointer" }}
-                            className={`crm-order-card ${
-                              isHighlighted ? "highlighted" : ""
-                            }`}
+                            className={`crm-order-card ${isHighlighted ? "highlighted" : ""
+                              }`}
                           >
                             <div className="ord-top">
                               <span className="ord-id">
@@ -1526,7 +1523,7 @@ export default function EcommerceCrmAiDemoPage() {
                               </div>
                             ) : (
                               <div className="ord-sub">
-                                {ord.carrier} ({ord.tracking}) — {ord.eta}
+                                {ord.carrier} ({ord.tracking}) - {ord.eta}
                               </div>
                             )}
                           </div>
@@ -1558,7 +1555,7 @@ export default function EcommerceCrmAiDemoPage() {
                 <div className="crm-body">
                   <div className="upsell-card-grid">
                     <div className="upsell-stat-box">
-                      <div className="upsell-lbl">YOUR WHOLESALE COST</div>
+                      <div className="upsell-lbl">YOUR  COST</div>
                       <div className="upsell-val">$950 Flat</div>
                       <div style={{ fontSize: "12px", color: "rgba(255,255,255,0.5)", marginTop: "4px" }}>
                         Turnkey build + CRM &amp; Voice hookup

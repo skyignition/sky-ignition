@@ -303,7 +303,7 @@ export default function Marquee() {
               gap: 44px !important;
               width: max-content !important;
               white-space: nowrap !important;
-              animation: scrollX 85s linear infinite !important;
+              animation: scrollX 95s linear infinite !important;
             }
             .marquee-logo-item {
               display: inline-flex !important;

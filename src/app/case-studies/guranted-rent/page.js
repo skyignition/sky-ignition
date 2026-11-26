@@ -5,14 +5,14 @@ import Link from "next/link";
 import { SvgSprites, Navbar, Footer, ChatWidget } from "@/components";
 
 export default function GuaranteedRentCaseStudyPage() {
-  const [videoSrc, setVideoSrc] = useState("/videos/almassestates.mp4");
+  const [videoSrc, setVideoSrc] = useState("/videos/guranted-rent.mp4");
   const [videoError, setVideoError] = useState(false);
   const [activeGalleryIdx, setActiveGalleryIdx] = useState(0);
 
   const galleryImages = [
     {
       src: "/images/almass1.png",
-      title: "PropertyLead AI — Live Rent & Qualification Funnel",
+      title: "PropertyLead AI - Live Rent & Qualification Funnel",
       caption:
         "Captures landlord/tenant requirements, compares against live database inventory, and returns instant rent estimates.",
     },
@@ -639,7 +639,7 @@ export default function GuaranteedRentCaseStudyPage() {
               ) : (
                 <img
                   src="/images/almass1.png"
-                  alt="PropertyLead AI — Guaranteed Rent Platform"
+                  alt="PropertyLead AI - Guaranteed Rent Platform"
                 />
               )}
             </div>
@@ -657,7 +657,7 @@ export default function GuaranteedRentCaseStudyPage() {
             </h1>
             <p className="gr-sec-sub">
               A white-label AI property qualification and automated lead
-              matching engine engineered for real estate agencies — comparing
+              matching engine engineered for real estate agencies - comparing
               user requirements against live database inventory in real time.
             </p>
 
@@ -711,13 +711,13 @@ export default function GuaranteedRentCaseStudyPage() {
                     agency&apos;s structured pipeline.
                   </li>
                   <li>
-                    <strong>Scenario 1 — Instant Match Email:</strong> When a
+                    <strong>Scenario 1 - Instant Match Email:</strong> When a
                     user&apos;s requirements match an existing property in the
                     database, the AI automatically emails them with the matching
                     property details.
                   </li>
                   <li>
-                    <strong>Scenario 2 — Continuous Auto-Scan:</strong> If no
+                    <strong>Scenario 2 - Continuous Auto-Scan:</strong> If no
                     match exists yet, the AI keeps their contact in the pipeline
                     and automatically scans newly added properties, emailing
                     them the moment a match is found.

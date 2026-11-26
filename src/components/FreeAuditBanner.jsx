@@ -39,6 +39,186 @@ export default function FreeAuditBanner() {
               margin: 0 auto;
               position: relative;
             }
+            /* Variant Toggle Switcher */
+            .audit-variant-wrap {
+              display: flex;
+              justify-content: center;
+              margin: 0 auto 20px;
+            }
+            .audit-variant-bar {
+              display: inline-flex;
+              flex-wrap: wrap;
+              align-items: center;
+              justify-content: center;
+              gap: 4px;
+              padding: 5px;
+              background: rgba(255, 255, 255, 0.03);
+              border: 1px solid rgba(255, 255, 255, 0.09);
+              border-radius: 10px;
+              backdrop-filter: blur(12px);
+            }
+            .audit-variant-btn {
+              background: transparent;
+              border: 1px solid transparent;
+              color: rgba(255, 255, 255, 0.56);
+              font-family: var(--font-main), 'Satoshi', sans-serif;
+              font-size: 12.5px;
+              font-weight: 500;
+              letter-spacing: -0.01em;
+              padding: 7px 14px;
+              border-radius: 7px;
+              cursor: pointer;
+              transition: all 0.2s ease;
+              white-space: nowrap;
+            }
+            .audit-variant-btn:hover {
+              color: rgba(255, 255, 255, 0.92);
+              background: rgba(255, 255, 255, 0.04);
+            }
+            .audit-variant-btn.active {
+              background: rgba(255, 69, 51, 0.14);
+              border-color: rgba(255, 69, 51, 0.45);
+              color: #ffffff;
+              font-weight: 600;
+              box-shadow: 0 2px 12px rgba(255, 69, 51, 0.16);
+            }
+
+            /* VARIATION 02: Split Diagnostic Console */
+            .audit-split-card {
+              position: relative;
+              background: linear-gradient(135deg, rgba(16, 17, 22, 0.95) 0%, #090a0d 100%);
+              border: 1px solid rgba(255, 255, 255, 0.09);
+              border-radius: 22px;
+              padding: 44px 40px;
+              display: grid;
+              grid-template-columns: 1.15fr 0.85fr;
+              gap: 36px;
+              align-items: center;
+              overflow: hidden;
+              box-shadow: 0 28px 70px rgba(0, 0, 0, 0.7);
+            }
+            .audit-split-left {
+              display: flex;
+              flex-direction: column;
+              align-items: flex-start;
+              text-align: left;
+              position: relative;
+              z-index: 2;
+            }
+            .audit-split-left .audit-h2 {
+              font-size: clamp(28px, 3.3vw, 42px);
+              margin-bottom: 14px;
+            }
+            .audit-split-left .audit-sub {
+              margin: 0 0 26px 0;
+              font-size: 15.5px;
+            }
+            .audit-split-left .audit-actions {
+              justify-content: flex-start;
+            }
+            .audit-split-left .audit-trust-notes {
+              justify-content: flex-start;
+              margin-top: 20px;
+            }
+            .audit-console-box {
+              position: relative;
+              z-index: 2;
+              background: #060709;
+              border: 1px solid rgba(255, 255, 255, 0.1);
+              border-radius: 14px;
+              padding: 18px;
+              display: flex;
+              flex-direction: column;
+              gap: 12px;
+              box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            }
+            .audit-console-head {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              padding-bottom: 10px;
+              border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+              font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+              font-size: 11px;
+              color: rgba(255, 255, 255, 0.55);
+            }
+            .audit-console-badge {
+              color: #34d399;
+              background: rgba(52, 211, 153, 0.1);
+              border: 1px solid rgba(52, 211, 153, 0.25);
+              padding: 3px 8px;
+              border-radius: 999px;
+              font-weight: 600;
+            }
+            .audit-console-row {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 10px;
+              padding: 10px 12px;
+              border-radius: 9px;
+              background: rgba(255, 255, 255, 0.025);
+              border: 1px solid rgba(255, 255, 255, 0.06);
+              font-size: 12.5px;
+              color: rgba(255, 255, 255, 0.84);
+            }
+            .audit-console-status {
+              font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+              font-size: 11px;
+              font-weight: 600;
+              flex-shrink: 0;
+            }
+
+            /* VARIATION 03: Architectural Frame */
+            .audit-framed-card {
+              position: relative;
+              background: #08090c;
+              border: 1px solid rgba(255, 255, 255, 0.09);
+              border-radius: 14px;
+              padding: 58px 36px 52px;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              text-align: center;
+              overflow: hidden;
+            }
+            .audit-framed-card::before {
+              content: "";
+              position: absolute;
+              top: 0;
+              left: 0;
+              right: 0;
+              height: 2px;
+              background: linear-gradient(90deg, transparent 0%, #ff4533 50%, transparent 100%);
+              opacity: 0.75;
+            }
+            .audit-corner {
+              position: absolute;
+              width: 12px;
+              height: 12px;
+              pointer-events: none;
+            }
+            .audit-corner.tl {
+              top: -1px;
+              left: -1px;
+              border-top: 1.5px solid #ff4533;
+              border-left: 1.5px solid #ff4533;
+              border-top-left-radius: 14px;
+            }
+            .audit-corner.br {
+              bottom: -1px;
+              right: -1px;
+              border-bottom: 1.5px solid #38bdf8;
+              border-right: 1.5px solid #38bdf8;
+              border-bottom-right-radius: 14px;
+            }
+            @media (max-width: 860px) {
+              .audit-split-card {
+                grid-template-columns: 1fr;
+                padding: 32px 24px;
+                gap: 24px;
+              }
+            }
             .audit-cta-card {
               position: relative;
               background: #0d0d0d;
@@ -194,17 +374,67 @@ export default function FreeAuditBanner() {
               stroke: #38bdf8;
             }
             @media (max-width: 640px) {
-              .audit-cta-card {
-                padding: 48px 20px 44px;
-                border-radius: 22px;
+              .audit-cta-section {
+                padding: 28px 16px 52px;
+              }
+              .audit-variant-btn {
+                font-size: 11.5px;
+                padding: 6px 10px;
+              }
+              .audit-cta-card,
+              .audit-framed-card {
+                padding: 36px 18px 34px;
+                border-radius: 18px;
+              }
+              .audit-split-card {
+                padding: 26px 16px;
+                border-radius: 18px;
+              }
+              .audit-split-left {
+                align-items: center;
+                text-align: center;
+              }
+              .audit-split-left .audit-actions,
+              .audit-split-left .audit-trust-notes {
+                justify-content: center;
+              }
+              .audit-badge {
+                padding: 6px 14px;
+                font-size: 11.5px;
+                margin-bottom: 18px;
+              }
+              .audit-h2 {
+                font-size: clamp(26px, 7.2vw, 34px);
+                line-height: 1.18;
+                margin-bottom: 14px;
+              }
+              .audit-sub {
+                font-size: 14px;
+                line-height: 1.58;
+                margin-bottom: 24px;
               }
               .audit-actions {
                 width: 100%;
                 flex-direction: column;
-                gap: 12px;
+                gap: 10px;
               }
               .audit-btn, .audit-btn-secondary {
                 width: 100%;
+                padding: 13px 18px;
+                font-size: 14.5px;
+                border-radius: 10px;
+              }
+              .audit-trust-notes {
+                display: grid;
+                grid-template-columns: repeat(2, auto);
+                justify-content: center;
+                gap: 10px 18px;
+                margin-top: 22px;
+                width: 100%;
+              }
+              .audit-trust-item {
+                font-size: 12px;
+                justify-content: flex-start;
               }
             }
             .audit-modal-backdrop {
@@ -241,6 +471,13 @@ export default function FreeAuditBanner() {
               align-items: center;
               justify-content: space-between;
               gap: 16px;
+            }
+            .audit-modal-header-left {
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              flex-wrap: wrap;
+              min-width: 0;
             }
             .audit-modal-badge {
               display: inline-flex;
@@ -303,6 +540,8 @@ export default function FreeAuditBanner() {
               font-size: 14px;
               font-weight: 500;
               color: #ffffff;
+              overflow-wrap: anywhere;
+              word-break: break-word;
             }
             .audit-meta-score {
               display: inline-flex;
@@ -356,7 +595,8 @@ export default function FreeAuditBanner() {
             .audit-finding-header {
               display: flex;
               align-items: center;
-              gap: 10px;
+              flex-wrap: wrap;
+              gap: 8px 10px;
               margin-bottom: 6px;
             }
             .risk-pill {
@@ -463,25 +703,86 @@ export default function FreeAuditBanner() {
               transform: translateY(-1px);
             }
             @media (max-width: 720px) {
+              .audit-modal-backdrop {
+                padding: 12px;
+              }
+              .audit-modal-card {
+                max-height: 92dvh;
+                border-radius: 16px;
+              }
+              .audit-modal-header {
+                padding: 14px 16px;
+                align-items: flex-start;
+                gap: 10px;
+              }
+              .audit-modal-header-left {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+              }
+              .audit-modal-title {
+                font-size: 14.5px;
+                line-height: 1.3;
+              }
+              .audit-modal-body {
+                padding: 16px;
+                gap: 14px;
+              }
               .audit-meta-grid {
                 grid-template-columns: 1fr;
                 gap: 12px;
+                padding: 14px;
+              }
+              .audit-meta-val {
+                font-size: 13px;
               }
               .audit-finding-card {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 12px;
+                gap: 10px;
+                padding: 14px;
+              }
+              .audit-finding-name {
+                font-size: 13.5px;
+                line-height: 1.35;
+              }
+              .audit-finding-desc {
+                font-size: 12.5px;
               }
               .audit-finding-fix {
                 text-align: left;
+                padding-top: 8px;
+                border-top: 1px solid rgba(255, 255, 255, 0.06);
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+              }
+              .audit-fix-lbl {
+                margin-bottom: 0;
+              }
+              .audit-upsell-callout {
+                padding: 14px;
+                gap: 10px;
+              }
+              .audit-upsell-text {
+                font-size: 12.5px;
+                line-height: 1.55;
               }
               .audit-modal-footer {
+                padding: 14px 16px;
                 flex-direction: column;
                 align-items: stretch;
                 text-align: center;
+                gap: 10px;
+              }
+              .audit-modal-footer-meta {
+                font-size: 11px;
               }
               .audit-modal-cta {
                 justify-content: center;
+                font-size: 13px;
+                padding: 11px 14px;
               }
             }
           `,
@@ -564,7 +865,7 @@ export default function FreeAuditBanner() {
           >
             {/* Modal Header */}
             <div className="audit-modal-header">
-              <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+              <div className="audit-modal-header-left">
                 <span className="audit-modal-badge">
                   WHITE-LABEL READY PDF
                 </span>
@@ -626,7 +927,7 @@ export default function FreeAuditBanner() {
                     </p>
                   </div>
                   <div className="audit-finding-fix">
-                    <div className="audit-fix-lbl">Est. Wholesale Fix</div>
+                    <div className="audit-fix-lbl">Est.  Fix</div>
                     <div className="audit-fix-val">2.5 Hrs ($150 Flat)</div>
                   </div>
                 </div>
@@ -645,7 +946,7 @@ export default function FreeAuditBanner() {
                     </p>
                   </div>
                   <div className="audit-finding-fix">
-                    <div className="audit-fix-lbl">Est. Wholesale Fix</div>
+                    <div className="audit-fix-lbl">Est.  Fix</div>
                     <div className="audit-fix-val">3.0 Hrs ($180 Flat)</div>
                   </div>
                 </div>
@@ -664,7 +965,7 @@ export default function FreeAuditBanner() {
                     </p>
                   </div>
                   <div className="audit-finding-fix">
-                    <div className="audit-fix-lbl">Est. Wholesale Fix</div>
+                    <div className="audit-fix-lbl">Est.  Fix</div>
                     <div className="audit-fix-val">1.5 Hrs ($90 Flat)</div>
                   </div>
                 </div>
@@ -678,7 +979,7 @@ export default function FreeAuditBanner() {
                   <line x1="12" y1="8" x2="12.01" y2="8" />
                 </svg>
                 <p className="audit-upsell-text">
-                  <strong>Why Agency Owners Love This Deliverable:</strong> We deliver this PDF with neutral, unbranded styling so you can forward it directly to your client, charge them $1,200+ for a &quot;Security &amp; Speed Optimization Sprint,&quot; and have Sky Ignition Labs execute all fixes at a $420 flat wholesale rate.
+                  <strong>Why Agency Owners Love This Deliverable:</strong> We deliver this PDF with neutral, unbranded styling so you can forward it directly to your client, charge them $1,200+ for a &quot;Security &amp; Speed Optimization Sprint,&quot; and have Sky Ignition Labs execute all fixes at a $420 flat  rate.
                 </p>
               </div>
             </div>

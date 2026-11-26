@@ -7,7 +7,7 @@ export default function ChatWidget() {
   const [messages, setMessages] = useState([
     {
       sender: "bot",
-      text: "Hey! I'm the Sky Ignition AI agent. Ask me about our 3–5 day wholesale turnarounds, white-label pricing, or try booking a test call right here.",
+      text: "Hey! I'm the Sky Ignition AI agent. Ask me about our 3–5 day  turnarounds, white-label pricing, or try booking a test call right here.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -26,7 +26,7 @@ export default function ChatWidget() {
         ...prev,
         {
           sender: "bot",
-          text: "We deliver full funnels and AI workflows in 3 to 5 business days with flat wholesale rates. Would you like to schedule a 15-minute partner call to test our booking integration?",
+          text: "We deliver full funnels and AI workflows in 3 to 5 business days with flat  rates. Would you like to schedule a 15-minute partner call to test our booking integration?",
         },
       ]);
     }, 600);
@@ -216,6 +216,12 @@ export default function ChatWidget() {
         }
         .chat-submit-btn:hover {
           background: #ff5f4e;
+        }
+        @media (max-width: 640px) {
+          .chat-widget-trigger,
+          .chat-widget-panel {
+            display: none !important;
+          }
         }
       `}</style>
 

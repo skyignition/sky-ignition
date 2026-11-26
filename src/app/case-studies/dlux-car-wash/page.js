@@ -1112,7 +1112,7 @@ export default function DluxCaseStudyPage() {
               </h2>
               <p className="dlux-col-body">
                 I re-architected the entire digital presence from the ground up using
-                React/Next.js to eliminate all WordPress lag and deliver an
+                React to eliminate all WordPress lag and deliver an
                 instantaneous Single Page Application (SPA) experience with
                 ultra-smooth transition animations. I established a premium visual
                 system utilizing his signature brand red (
@@ -1146,6 +1146,33 @@ export default function DluxCaseStudyPage() {
                 WhatsApp live chat support, and dedicated individual service packages
                 with frictionless &apos;Book Now&apos; CTAs.
               </p>
+
+              <div
+                style={{
+                  marginTop: "18px",
+                  padding: "14px 16px",
+                  borderRadius: "10px",
+                  background: "rgba(255, 255, 255, 0.03)",
+                  border: "1px solid rgba(255, 255, 255, 0.1)",
+                  fontSize: "13.5px",
+                  lineHeight: 1.6,
+                  color: "rgba(255, 255, 255, 0.72)",
+                }}
+              >
+                <strong style={{ color: "#ffffff" }}>Live Build Note:</strong> The previous detailing business owner sold the business to a new owner, so the original domain now points to a different site. You can still explore our live React build here:{" "}
+                <a
+                  href="https://dluxcarwash.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    color: "#ff4533",
+                    fontWeight: 600,
+                    textDecoration: "underline",
+                  }}
+                >
+                  https://dluxcarwash.vercel.app/
+                </a>
+              </div>
             </div>
           </section>
 
@@ -1611,7 +1638,7 @@ export default function DluxCaseStudyPage() {
 
               <div className="dlux-outcome-pills">
                 <span className="dlux-outcome-pill">BRAND COLOR ARCHITECTURE</span>
-                <span className="dlux-outcome-pill">REACT/NEXT.JS ARCHITECTURE</span>
+                <span className="dlux-outcome-pill">REACT ARCHITECTURE</span>
                 <span className="dlux-outcome-pill">SERVICE-SPECIFIC DIVISION UI</span>
                 <span className="dlux-outcome-pill">HIGH-CONVERTING BOOKING CTA FLOW</span>
                 <span className="dlux-outcome-pill">ONSITE LUXURY CAFE MARKETING</span>

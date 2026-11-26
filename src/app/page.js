@@ -10,7 +10,6 @@ import {
   PortfolioCaseStudies,
   Comparison,
   FreeAuditBanner,
-  About,
   FAQ,
   PartnerCallCTA,
   CTA,
@@ -29,10 +28,9 @@ export default function Home() {
         <FreeAuditBanner />
         <PortfolioCaseStudies />
         <LiveSandbox />
-        <About />
+        <CTA />
         <FAQ />
         <PartnerCallCTA />
-        <CTA />
       </main>
       <Footer />
       <ChatWidget />

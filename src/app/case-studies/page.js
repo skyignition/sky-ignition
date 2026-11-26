@@ -21,7 +21,7 @@ const CASE_STUDIES = [
     description:
       "Built a complete modern automotive detailing website from scratch with integrated booking systems, dynamic package menus, premium animations, and a custom operations dashboard.",
     tags: ["Next.js", "Booking Flow", "Service Menus"],
-    images: ["/images/dlux1.png", "/images/dlux2.png"],
+    images: ["/images/dlux1.png", "/images/dlux2.png", "/images/dlux-main.png"],
     embedUrl: "",
   },
   {
@@ -32,33 +32,33 @@ const CASE_STUDIES = [
     title: "FAIZANBANKS MENTORSHIP",
     description:
       "Engineered a high-authority trading mentorship platform featuring session intake booking, an interactive execution chart archive, and conversion-focused video testimonial layouts.",
-    tags: ["Full-Stack", "Intake Funnel", "Execution Archive"],
-    images: ["/images/faizanbanks.png"],
-    embedUrl: "",
+    tags: ["HTML / Custom UI", "Intake Funnel", "Branded Email Alerts"],
+    images: ["/images/faizanbanks.png", "/images/faizanbanks-main.png"],
+    embedUrl: "https://www.faizanbanks.com/",
   },
   {
-    id: "almass",
+    id: "guaranteed-rent",
     num: "03",
     category: "Booking & Funnels",
     kicker: "AI QUALIFICATION FUNNEL • 2026",
-    title: "ALMASS GUARANTEED RENT",
+    title: "GUARANTEED RENT",
     description:
-      "Multi-step AI property qualification funnel built for London landlords—capturing unit specifications, verifying rent eligibility, and showcasing audited landlord payout references.",
+      "Multi-step AI property qualification funnel built for London landlords, capturing unit specifications, verifying rent eligibility, and showcasing audited landlord payout references.",
     tags: ["Multi-Step Funnel", "AI Lead Scoring", "Lead Capture"],
-    images: ["/images/almass1.png", "/images/almass2.png", "/images/almass3.png"],
+    images: ["/images/almass1.png", "/images/almass2.png", "/images/almass3.png", "/images/almass-valuation-result.png"],
     embedUrl: "",
   },
   {
-    id: "dejob",
+    id: "job-venture",
     num: "04",
     category: "SaaS & Platforms",
-    kicker: "SAAS JOB MARKETPLACE • 2025",
-    title: "DEJOB CAREER PLATFORM",
+    kicker: "NEXT.JS + SUPABASE • 2025",
+    title: "JOB-VENTURE FULLSTACK",
     description:
-      "Architected a high-speed German talent marketplace with real-time faceted job filtering, candidate profile sprints, and instant employer matching workflows.",
-    tags: ["Faceted Search", "Marketplace UI", "Performance"],
-    images: ["/images/dejob1.png", "/images/dejob2.png"],
-    embedUrl: "",
+      "Architected a full-stack talent marketplace on Next.js and Supabase with real-time faceted job filtering, candidate profile sprints, and a dedicated Admin Dashboard.",
+    tags: ["Next.js", "Supabase", "Admin Dashboard"],
+    images: ["/images/dejob1.png", "/images/dejob2.png", "/images/dejob-main.png"],
+    embedUrl: "https://job-venture-fullstack.vercel.app/",
   },
   {
     id: "revenue",
@@ -81,7 +81,7 @@ const CASE_STUDIES = [
     description:
       "Designed and built a HIPAA-conscious clinical therapy platform with structured specialty pathways, confidential session booking, and trust-first social proof.",
     tags: ["Healthcare UI", "Session Booking", "Conversion Copy"],
-    images: ["/images/mindcare1.png"],
+    images: ["/images/mindcare1.png", "/images/mindcare-main.png"],
     embedUrl: "",
   },
   {
@@ -93,7 +93,7 @@ const CASE_STUDIES = [
     description:
       "High-net-worth watch vault and consignment storefront with curated inventory filtering, bespoke dark editorial framing, and instant valuation intake.",
     tags: ["Luxury Commerce", "Inventory UI", "Consignment Flow"],
-    images: ["/images/chronos1.png"],
+    images: ["/images/chronos1.png", "/images/chronos-main.png"],
     embedUrl: "",
   },
   {
@@ -105,7 +105,7 @@ const CASE_STUDIES = [
     description:
       "High-impact athletic club web experience pairing brutalist typography, tiered membership pricing, trainer showcases, and kinetic marquee accents.",
     tags: ["Editorial Motion", "Membership Tiers", "Brand Identity"],
-    images: ["/images/olympus1.png"],
+    images: ["/images/olympus1.png", "/images/olympus-main.png"],
     embedUrl: "",
   },
   {
@@ -117,7 +117,7 @@ const CASE_STUDIES = [
     description:
       "Bespoke architectural studio showcase featuring interactive before/after renovation comparisons, filterable project archives, and multi-office global inquiry flows.",
     tags: ["Luxury Editorial", "Before/After UI", "Filterable Archive"],
-    images: ["/images/luxe1.png", "/images/luxe2.png", "/images/luxe3.png"],
+    images: ["/images/luxe1.png", "/images/luxe2.png", "/images/luxe3.png", "/images/luxe-main.png"],
     embedUrl: "",
   },
   {
@@ -129,7 +129,7 @@ const CASE_STUDIES = [
     description:
       "Conversion-engineered detailing and ceramic coating site built for high-ticket service bookings with clear process breakdowns and instant consultation triggers.",
     tags: ["Local Lead Gen", "Service Funnel", "Mobile-First"],
-    images: ["/images/surface1.png", "/images/surface2.png"],
+    images: ["/images/surface1.png", "/images/surface2.png", "/images/surface-main.png"],
     embedUrl: "",
   },
   {
@@ -141,7 +141,7 @@ const CASE_STUDIES = [
     description:
       "Pixel-accurate Figma-to-Tailwind CSS furniture e-commerce storefront engineered line by line with warm ivory product cards and gold CTA accents.",
     tags: ["Tailwind CSS", "Figma to Code", "Responsive UI"],
-    images: ["/images/furniro1.png"],
+    images: ["/images/furniro1.png", "/images/furniro-main.png"],
     embedUrl: "",
   },
   {
@@ -151,7 +151,7 @@ const CASE_STUDIES = [
     kicker: "LIVE VOICE AI & E-COMMERCE CRM • 2026",
     title: "VELOCE E-COMMERCE CRM & VOICE AI AGENT",
     description:
-      "Autonomous e-commerce customer support agent connected live to an order management CRM—handling real-time delivery dispatch lookups, automated 30-day refunds, spoken voice queries, and manager escalation with direct phone handoff.",
+      "Autonomous e-commerce customer support agent connected live to an order management CRM, handling real-time delivery dispatch lookups, automated 30-day refunds, spoken voice queries, and manager escalation with direct phone handoff.",
     tags: ["Voice AI Agent", "Live CRM Lookup", "Automated Refunds"],
     images: ["/images/chronos1.png"],
     embedUrl: "",
@@ -161,8 +161,8 @@ const CASE_STUDIES = [
 const CASE_STUDY_ROUTES = {
   dlux: "/case-studies/dlux-car-wash",
   faizanbanks: "/case-studies/faizanbanks",
-  almass: "/case-studies/guranted-rent",
-  dejob: "/case-studies/dejob",
+  "guaranteed-rent": "/case-studies/guranted-rent",
+  "job-venture": "/case-studies/dejob",
   revenue: "/case-studies/revenue-room",
   mindcare: "/case-studies/mind-care-counselling",
   chronos: "/case-studies/chronos",
@@ -797,7 +797,7 @@ export default function CaseStudiesPage() {
                 <span className="serif-italic">Your Agency Brand?</span>
               </h3>
               <p>
-                Book a quick 15-minute partner intro with Faizan &amp; Talha. We&apos;ll share our flat wholesale rate sheet and scope your first risk-free staging build.
+                Book a quick 15-minute partner intro with Faizan &amp; Talha. We&apos;ll share our flat  rate sheet and scope your first risk-free staging build.
               </p>
               <Link href="/#contact" className="cs-cta-btn">
                 <span>Book a 15-Minute Partner Call</span>
@@ -823,7 +823,7 @@ export default function CaseStudiesPage() {
             >
               <div className="cs-modal-top">
                 <div style={{ fontSize: "14px", fontWeight: 600 }}>
-                  {previewStudy.title} — Live Preview
+                  {previewStudy.title} - Live Preview
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
                   <a
@@ -832,7 +832,7 @@ export default function CaseStudiesPage() {
                     rel="noopener noreferrer"
                     style={{ fontSize: "12.5px", fontWeight: 600, color: "#ff4533", textDecoration: "none" }}
                   >
-                    Open in new tab ↗
+                    Open in new tab �, 
                   </a>
                   <button
                     type="button"

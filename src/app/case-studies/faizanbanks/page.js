@@ -16,6 +16,12 @@ export default function FaizanBanksCaseStudyPage() {
       caption:
         "Glassmorphic trading workstation UI featuring live Pips telemetry, Google Sheets lead capture, and student video testimonials.",
     },
+    {
+      src: "/images/faizanbanks-main.png",
+      title: "Session Intake Funnel & Execution Chart Showcase",
+      caption:
+        "Responsive HTML mentorship landing experience with instant branded email notifications and verified trade log archives.",
+    },
   ];
 
   const handlePrevGallery = () => {
@@ -1083,12 +1089,14 @@ export default function FaizanBanksCaseStudyPage() {
               <span className="fb-outcome-kicker">RESULTS &amp; IMPACT</span>
               <h3 className="fb-outcome-title">THE STRATEGIC OUTCOME</h3>
               <p className="fb-outcome-desc">
-                By transforming a blank slate into a premier digital platform,
-                Faizan established direct authority in the gold trading market.
-                The integration of frictionless glassmorphic lead capture forms
-                directly linked to Google Sheets resulted in hundreds of
-                qualified student sign-ups, while student video testimonials
-                established a high-trust conversion loop.
+                By transforming a blank slate into a premier digital platform built
+                with clean, lightweight HTML, Faizan established direct authority in
+                the gold trading market. The integration of frictionless glassmorphic
+                lead capture forms directly linked to Google Sheets resulted in
+                hundreds of qualified student sign-ups, while also sending Faizan an
+                instant notification email formatted in his own branded email
+                template, and student video testimonials established a high-trust
+                conversion loop.
               </p>
 
               <div className="fb-outcome-pills">
@@ -1100,9 +1108,33 @@ export default function FaizanBanksCaseStudyPage() {
                   GOOGLE SHEETS API INTEGRATION
                 </span>
                 <span className="fb-outcome-pill">
-                  INTERACTIVE TRADE LOG DISPLAYS
+                  BRANDED INSTANT EMAIL ALERTS
                 </span>
+                <span className="fb-outcome-pill">CLEAN HTML ARCHITECTURE</span>
                 <span className="fb-outcome-pill">VIDEO SOCIAL PROOF HUB</span>
+              </div>
+
+              <div style={{ marginTop: "22px" }}>
+                <a
+                  href="https://www.faizanbanks.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "8px",
+                    padding: "10px 18px",
+                    borderRadius: "7px",
+                    background: "#ff4533",
+                    color: "#ffffff",
+                    fontSize: "13.5px",
+                    fontWeight: 600,
+                    textDecoration: "none",
+                  }}
+                >
+                  <span>Visit Live Site (faizanbanks.com)</span>
+                  <span>→</span>
+                </a>
               </div>
             </div>
           </section>

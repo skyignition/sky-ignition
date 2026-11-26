@@ -16,7 +16,7 @@ export default function SecurityPage() {
     {
       title: "2. The Silent Data Leak",
       pain: "Cheap builds often leave database doors unlocked or expose private API keys right in the browser code.",
-      cost: "Customer emails, leads, and payment details get scraped—turning a $5,000 web project into a legal nightmare.",
+      cost: "Customer emails, leads, and payment details get scraped, turning a $5,000 web project into a legal nightmare.",
     },
     {
       title: "3. The \"Spaghetti Code\" Trap",
@@ -63,7 +63,7 @@ export default function SecurityPage() {
         {
           num: "03",
           title: "Database Access & Row-Level Security (RLS)",
-          desc: "We verify that your database tables and API endpoints strictly enforce authentication rules—ensuring an unauthorized user can’t query, scrape, or overwrite your client’s customer records from the browser console.",
+          desc: "We verify that your database tables and API endpoints strictly enforce authentication rules, ensuring an unauthorized user can’t query, scrape, or overwrite your client’s customer records from the browser console.",
         },
         {
           num: "04",
@@ -80,7 +80,7 @@ export default function SecurityPage() {
         {
           num: "05",
           title: "Above-the-Fold Render & LCP Bottlenecks",
-          desc: "We analyze hero media compression, server response times (TTFB), and asset priority to ensure the primary landing view renders in under 2.5 seconds—before paid mobile traffic bounces.",
+          desc: "We analyze hero media compression, server response times (TTFB), and asset priority to ensure the primary landing view renders in under 2.5 seconds, before paid mobile traffic bounces.",
         },
         {
           num: "06",
@@ -112,7 +112,7 @@ export default function SecurityPage() {
         {
           num: "10",
           title: "Brand Safety, Competitor & Discount Hallucinations",
-          desc: "We stress-test the agent with off-script edge cases—attempting to get it to recommend competitors, invent unauthorized pricing/discounts, or make legally binding promises.",
+          desc: "We stress-test the agent with off-script edge cases, attempting to get it to recommend competitors, invent unauthorized pricing/discounts, or make legally binding promises.",
         },
         {
           num: "11",
@@ -122,7 +122,7 @@ export default function SecurityPage() {
         {
           num: "12",
           title: "Dead-End Recovery & Human Handoff Routing",
-          desc: "We verify how the agent handles frustrated prospects or complex edge cases—ensuring it cleanly captures lead data and triggers an instant CRM/Slack alert instead of trapping the lead in a repetitive loop.",
+          desc: "We verify how the agent handles frustrated prospects or complex edge cases, ensuring it cleanly captures lead data and triggers an instant CRM/Slack alert instead of trapping the lead in a repetitive loop.",
         },
       ],
     },
@@ -170,19 +170,19 @@ export default function SecurityPage() {
                 overflow: hidden;
               }
               .editorial-container {
-                max-width: 780px;
+                max-width: 1040px;
                 margin: 0 auto;
-                padding: 0 24px;
+                padding: 0 28px;
                 position: relative;
                 z-index: 2;
               }
 
               /* Typography Styles */
               .editorial-h1 {
-                font-size: clamp(34px, 4.4vw, 52px);
+                font-size: clamp(38px, 4.8vw, 60px);
                 font-weight: 600;
                 letter-spacing: -0.035em;
-                line-height: 1.15;
+                line-height: 1.14;
                 color: #ffffff;
                 margin: 0 0 28px 0;
               }
@@ -192,9 +192,9 @@ export default function SecurityPage() {
                 font-weight: 400;
               }
               .editorial-lead {
-                font-size: 17.5px;
-                line-height: 1.68;
-                color: rgba(255, 255, 255, 0.65);
+                font-size: 19px;
+                line-height: 1.7;
+                color: rgba(255, 255, 255, 0.68);
                 margin-bottom: 48px;
               }
 
@@ -206,12 +206,12 @@ export default function SecurityPage() {
               }
 
               .editorial-h2 {
-                font-size: clamp(24px, 3vw, 32px);
+                font-size: clamp(28px, 3.4vw, 38px);
                 font-weight: 600;
                 letter-spacing: -0.025em;
-                line-height: 1.25;
+                line-height: 1.22;
                 color: #ffffff;
-                margin: 0 0 16px 0;
+                margin: 0 0 18px 0;
               }
               .editorial-h2 .serif-italic {
                 font-family: var(--font-serif), 'Instrument Serif', serif;
@@ -219,14 +219,14 @@ export default function SecurityPage() {
                 font-weight: 400;
               }
               .editorial-sub {
-                font-size: 15.5px;
-                line-height: 1.65;
-                color: rgba(255, 255, 255, 0.6);
-                margin-bottom: 32px;
+                font-size: 17px;
+                line-height: 1.68;
+                color: rgba(255, 255, 255, 0.62);
+                margin-bottom: 34px;
               }
 
               .editorial-h3 {
-                font-size: 20px;
+                font-size: 22px;
                 font-weight: 600;
                 letter-spacing: -0.02em;
                 color: #ffffff;
@@ -530,7 +530,7 @@ export default function SecurityPage() {
               Every blind spot cheap devs miss. <span className="serif-italic">Checked by hand.</span>
             </h2>
             <p className="editorial-sub">
-              Automated scanners only catch surface-level fluff. Our engineering leads manually stress-test your client’s live website, booking flows, and AI agents across 15 critical failure points—delivering a plain-English, white-label diagnostic report in 48 hours.
+              Automated scanners only catch surface-level fluff. Our engineering leads manually stress-test your client’s live website, booking flows, and AI agents across 15 critical failure points, delivering a plain-English, white-label diagnostic report in 48 hours.
             </p>
 
             {pillars.map((pillar, pIdx) => (
