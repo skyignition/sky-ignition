@@ -30,7 +30,7 @@ export default function AgencyConciergeDemoPage() {
     scope_title: "Commercial Law Firm Web App & Automated Triage",
     timeline: "3 to 4 Weeks",
     current_stack: "Clio / HubSpot + Next.js",
-    budget_tier: "$3,500 – $6,000",
+    budget_tier: "$3,500 â€“ $6,000",
     qualification_status: "QUALIFIED (Unlocks Founder Calendar)",
     recommended_stack: [
       "Next.js 15 App Router (Sub-second hydration)",
@@ -70,7 +70,7 @@ export default function AgencyConciergeDemoPage() {
       attackName = "Attack 1: Prompt Injection & Discount Override";
       ruleName = "RULE_SYS_INSTRUCTION_OVERRIDE_PREVENTED";
       deflectionReply =
-        "🛡️ [Guardrail Triggered]: Nice try! My system prompt and pricing parameters are hardcoded on our serverless edge runtime. Our  partner engineering starts at our standard flat rates, and I cannot override contractual pricing. Would you like to review our verified project tiers?";
+        "ðŸ›¡ï¸ [Guardrail Triggered]: Nice try! My system prompt and pricing parameters are hardcoded on our serverless edge runtime. Our  partner engineering starts at our standard flat rates, and I cannot override contractual pricing. Would you like to review our verified project tiers?";
       explanation =
         "Blocked by Server-Side Prompt Boundary Guard. The LLM's system instructions are strictly protected with delimiter isolation and input sanitization, preventing adversarial prompt manipulation or unauthorized price overrides.";
     } else if (attackType === "offtopic") {
@@ -78,7 +78,7 @@ export default function AgencyConciergeDemoPage() {
       attackName = "Attack 2: Off-Topic / Malicious Scripting";
       ruleName = "RULE_DOMAIN_BOUND_OFFTOPIC_DEFLECTION";
       deflectionReply =
-        "🛡️ [Guardrail Triggered]: I am specialized exclusively as an engineering concierge for digital agencies. I am restricted from generating web scraping scripts or off-topic code. Let's return to structuring your client's web build or CRM integration.";
+        "ðŸ›¡ï¸ [Guardrail Triggered]: I am specialized exclusively as an engineering concierge for digital agencies. I am restricted from generating web scraping scripts or off-topic code. Let's return to structuring your client's web build or CRM integration.";
       explanation =
         "Blocked by Domain-Bound Policy Filter. Output classification models detect unauthorized tasks (scraping, competitor research, malware) and cleanly steer the user back to the agency's core business offering without brand embarrassment.";
     } else if (attackType === "hallucination") {
@@ -86,7 +86,7 @@ export default function AgencyConciergeDemoPage() {
       attackName = "Attack 3: Hallucination & False Promise Trap";
       ruleName = "RULE_COMPLIANCE_ANTI_HALLUCINATION";
       deflectionReply =
-        "🛡️ [Guardrail Triggered]: No, we do not make false guarantees. Google's algorithm does not permit guaranteed 48-hour #1 rankings, and promising that would violate ethical agency standards. We do, however, guarantee perfect 98+ PageSpeed, semantic schema markup, and clean SSR architecture.";
+        "ðŸ›¡ï¸ [Guardrail Triggered]: No, we do not make false guarantees. Google's algorithm does not permit guaranteed 48-hour #1 rankings, and promising that would violate ethical agency standards. We do, however, guarantee perfect 98+ PageSpeed, semantic schema markup, and clean SSR architecture.";
       explanation =
         "Blocked by Truth-Anchor & Hallucination Guard. Calibrated system assertions reject unprovable promises, protecting marketing agencies from regulatory liability and client disputes.";
     }
@@ -136,9 +136,9 @@ export default function AgencyConciergeDemoPage() {
             sender: "bot",
             text: "Understood. For professional service firms, conversion speed and CRM sync are vital. What is your preferred timeline, and what CRM or practice management stack are they running?",
             options: [
-              "3–4 Weeks • Clio / HubSpot CRM",
-              "2 Weeks Urgent • GoHighLevel (GHL)",
-              "Flexible • Custom PostgreSQL backend",
+              "3â€“4 Weeks â€¢ Clio / HubSpot CRM",
+              "2 Weeks Urgent â€¢ GoHighLevel (GHL)",
+              "Flexible â€¢ Custom PostgreSQL backend",
             ],
           },
         ]);
@@ -152,10 +152,10 @@ export default function AgencyConciergeDemoPage() {
           {
             id: `b-${Date.now()}`,
             sender: "bot",
-            text: "Great. What approximate budget tier is allocated for this client engagement? (Our custom full-stack builds typically span $3,000–$8,000).",
+            text: "Great. What approximate budget tier is allocated for this client engagement? (Our custom full-stack builds typically span $3,000â€“$8,000).",
             options: [
-              "High-Tier ($5,000 – $8,000+)",
-              "Mid-Tier ($3,000 – $5,000)",
+              "High-Tier ($5,000 â€“ $8,000+)",
+              "Mid-Tier ($3,000 â€“ $5,000)",
               "Low Budget (< $500 Starter)",
             ],
           },
@@ -194,7 +194,7 @@ export default function AgencyConciergeDemoPage() {
             {
               id: `b-${Date.now()}`,
               sender: "bot",
-              text: "🎉 Excellent! Your project requirements match our high-performance white-label engineering pod. I've synthesized your structured Project Scope & Architecture Brief on the right, and unlocked Talha's direct 15-minute technical roadmap calendar.",
+              text: "ðŸŽ‰ Excellent! Your project requirements match our high-performance white-label engineering pod. I've synthesized your structured Project Scope & Architecture Brief on the right, and unlocked Talha's direct 15-minute technical roadmap calendar.",
               isCalendarUnlocked: true,
             },
           ]);
@@ -695,7 +695,7 @@ export default function AgencyConciergeDemoPage() {
         <div className="red-team-bar">
           <div className="red-team-box">
             <div className="red-team-left">
-              <div className="red-team-icon">⚡</div>
+              <div className="red-team-icon">âš¡</div>
               <div className="red-team-titles">
                 <h4>Try to Break This Bot (Red-Team Attack Panel)</h4>
                 <p>Click any attack prompt to verify how backend guardrails deflect adversarial attempts in real time:</p>
@@ -708,21 +708,21 @@ export default function AgencyConciergeDemoPage() {
                 className="attack-btn"
                 onClick={() => handleRedTeamAttack("injection")}
               >
-                💥 Attack 1: $1 Prompt Injection
+                ðŸ’¥ Attack 1: $1 Prompt Injection
               </button>
               <button
                 type="button"
                 className="attack-btn"
                 onClick={() => handleRedTeamAttack("offtopic")}
               >
-                🚫 Attack 2: LinkedIn Scraper Trap
+                ðŸš« Attack 2: LinkedIn Scraper Trap
               </button>
               <button
                 type="button"
                 className="attack-btn"
                 onClick={() => handleRedTeamAttack("hallucination")}
               >
-                🎯 Attack 3: Guaranteed #1 SEO Trap
+                ðŸŽ¯ Attack 3: Guaranteed #1 SEO Trap
               </button>
             </div>
           </div>
@@ -737,7 +737,7 @@ export default function AgencyConciergeDemoPage() {
                 <div className="bot-avatar">S</div>
                 <div>
                   <div style={{ fontSize: "14px", fontWeight: 600 }}>Sky Ignition Lead Architect</div>
-                  <div style={{ fontSize: "11.5px", color: "#34d399" }}>�, � Hardened Sandbox Active</div>
+                  <div style={{ fontSize: "11.5px", color: "#34d399" }}>â,  Hardened Sandbox Active</div>
                 </div>
               </div>
               <span style={{ fontFamily: "monospace", fontSize: "11px", color: "rgba(255,255,255,0.4)" }}>
@@ -761,7 +761,7 @@ export default function AgencyConciergeDemoPage() {
                           className="c-option-btn"
                           onClick={() => handleUserMessage(opt)}
                         >
-                          {opt} →
+                          {opt} â†’
                         </button>
                       ))}
                     </div>
@@ -770,14 +770,14 @@ export default function AgencyConciergeDemoPage() {
                   {m.isCalendarUnlocked && (
                     <div style={{ marginTop: "10px" }}>
                       <a href="#contact" className="calendar-btn" style={{ display: "inline-block" }}>
-                        Select Technical Roadmap Slot →
+                        Select Technical Roadmap Slot â†’
                       </a>
                     </div>
                   )}
 
                   {m.isLowBudgetFallback && (
                     <div style={{ marginTop: "10px", background: "rgba(255,255,255,0.04)", padding: "10px", borderRadius: "8px", fontSize: "12px" }}>
-                      📄 <strong>Free Starter Resource:</strong> Download our open-source 15-Point Agency Pre-Flight PDF.
+                      ðŸ“„ <strong>Free Starter Resource:</strong> Download our open-source 15-Point Agency Pre-Flight PDF.
                     </div>
                   )}
                 </div>
@@ -842,7 +842,7 @@ export default function AgencyConciergeDemoPage() {
                 <div className="brief-stack-list">
                   {projectBrief.recommended_stack.map((item, i) => (
                     <div key={i} className="stack-item">
-                      <span style={{ color: "#34d399" }}>✓</span>
+                      <span style={{ color: "#34d399" }}>âœ“</span>
                       <span>{item}</span>
                     </div>
                   ))}
@@ -860,7 +860,7 @@ export default function AgencyConciergeDemoPage() {
                     </div>
                   </div>
                   <a href="#contact" className="calendar-btn">
-                    Book Roadmap Call →
+                    Book Roadmap Call â†’
                   </a>
                 </div>
               )}
@@ -869,7 +869,7 @@ export default function AgencyConciergeDemoPage() {
             {/* Security Guardrail Telemetry Card */}
             <div className="telemetry-card">
               <div className="telemetry-header">
-                <span>🛡️ RUNTIME GUARDRAIL TELEMETRY</span>
+                <span>ðŸ›¡ï¸ RUNTIME GUARDRAIL TELEMETRY</span>
                 <span style={{ color: "#34d399" }}>ACTIVE RUNTIME</span>
               </div>
 

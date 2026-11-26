@@ -23,7 +23,7 @@ export default function ApexSolarRoofingDemoPage() {
   const [ownerName, setOwnerName] = useState("Marcus Sterling");
   const [ownerPhone, setOwnerPhone] = useState("+1 (555) 382-9941");
   const [ownerAddress, setOwnerAddress] = useState("742 Evergreen Terrace, Austin, TX");
-  const [cardNumber, setCardNumber] = useState("•••• •••• •••• 4242");
+  const [cardNumber, setCardNumber] = useState("â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ 4242");
   const [isDepositProcessing, setIsDepositProcessing] = useState(false);
   const [bookingConfirmed, setBookingConfirmed] = useState(false);
 
@@ -65,7 +65,7 @@ export default function ApexSolarRoofingDemoPage() {
       min: minEst.toLocaleString(),
       max: maxEst.toLocaleString(),
       deposit: 50,
-      turnaround: urgency === "emergency" ? "24–48 Hours" : urgency === "priority" ? "3–5 Days" : "1–2 Weeks",
+      turnaround: urgency === "emergency" ? "24â€“48 Hours" : urgency === "priority" ? "3â€“5 Days" : "1â€“2 Weeks",
     };
   };
 
@@ -109,7 +109,7 @@ export default function ApexSolarRoofingDemoPage() {
       setUrgency("priority");
     }
 
-    setAiParsedNotice(`Auto-configured: ${detectedSqFt} sq ft • ${detectedService.replace(/_/g, " ")} • ${detectedUrgency} dispatch`);
+    setAiParsedNotice(`Auto-configured: ${detectedSqFt} sq ft â€¢ ${detectedService.replace(/_/g, " ")} â€¢ ${detectedUrgency} dispatch`);
     setAiPrompt("");
   };
 
@@ -696,20 +696,20 @@ export default function ApexSolarRoofingDemoPage() {
               className={`view-switch-btn ${activeTab === "portal" ? "active" : ""}`}
               onClick={() => setActiveTab("portal")}
             >
-              <span>🖥️ Customer Interactive Portal</span>
+              <span>ðŸ–¥ï¸ Customer Interactive Portal</span>
             </button>
             <button
               type="button"
               className={`view-switch-btn ${activeTab === "admin" ? "active" : ""}`}
               onClick={() => setActiveTab("admin")}
             >
-              <span>📊 View Client Dashboard (Admin)</span>
+              <span>ðŸ“Š View Client Dashboard (Admin)</span>
             </button>
           </div>
 
           <div className="live-telemetry-tag">
             <span className="pulse-dot" />
-            <span>Next.js 15 Serverless Engine • Zero Zapier Dependencies</span>
+            <span>Next.js 15 Serverless Engine â€¢ Zero Zapier Dependencies</span>
           </div>
         </div>
 
@@ -721,7 +721,7 @@ export default function ApexSolarRoofingDemoPage() {
               {/* Natural Language Prompt Assistant */}
               <div className="ai-assist-box">
                 <div className="ai-assist-header">
-                  <span>✨ AI Parameter Assistant (Plain English Intake)</span>
+                  <span>âœ¨ AI Parameter Assistant (Plain English Intake)</span>
                   <span style={{ fontFamily: "monospace", fontSize: "11px" }}>NLP Parser Active</span>
                 </div>
                 <form onSubmit={handleAiNaturalLanguage} className="ai-input-form">
@@ -737,7 +737,7 @@ export default function ApexSolarRoofingDemoPage() {
                 </form>
                 {aiParsedNotice && (
                   <div style={{ fontSize: "11.5px", color: "#34d399", fontFamily: "monospace" }}>
-                    ✓ {aiParsedNotice}
+                    âœ“ {aiParsedNotice}
                   </div>
                 )}
               </div>
@@ -804,7 +804,7 @@ export default function ApexSolarRoofingDemoPage() {
                     className={`opt-card-btn ${roofSlope === "moderate" ? "active" : ""}`}
                     onClick={() => setRoofSlope("moderate")}
                   >
-                    <span className="opt-title">Standard (4/12 – 8/12)</span>
+                    <span className="opt-title">Standard (4/12 â€“ 8/12)</span>
                     <span className="opt-sub">Standard residential</span>
                   </div>
                   <div
@@ -826,14 +826,14 @@ export default function ApexSolarRoofingDemoPage() {
                     onClick={() => setUrgency("standard")}
                   >
                     <span className="opt-title">Standard</span>
-                    <span className="opt-sub">1–2 Weeks</span>
+                    <span className="opt-sub">1â€“2 Weeks</span>
                   </div>
                   <div
                     className={`opt-card-btn ${urgency === "priority" ? "active" : ""}`}
                     onClick={() => setUrgency("priority")}
                   >
                     <span className="opt-title">Priority</span>
-                    <span className="opt-sub">3–5 Business Days</span>
+                    <span className="opt-sub">3â€“5 Business Days</span>
                   </div>
                   <div
                     className={`opt-card-btn ${urgency === "emergency" ? "active" : ""}`}
@@ -851,7 +851,7 @@ export default function ApexSolarRoofingDemoPage() {
               <div className="quote-price-banner">
                 <span className="quote-sub">Live Production Estimate</span>
                 <div className="quote-figure">
-                  ${estimate.min} – ${estimate.max}
+                  ${estimate.min} â€“ ${estimate.max}
                 </div>
                 <span className="quote-disclaimer">
                   Includes material staging, municipal permits, and guaranteed {estimate.turnaround} completion window.
@@ -923,8 +923,8 @@ export default function ApexSolarRoofingDemoPage() {
                   {isDepositProcessing
                     ? "Securing 256-bit Stripe Token..."
                     : bookingConfirmed
-                    ? "✓ Deposit Secured • Slot Confirmed"
-                    : "Authorize $50 Hold & Confirm Booking →"}
+                    ? "âœ“ Deposit Secured â€¢ Slot Confirmed"
+                    : "Authorize $50 Hold & Confirm Booking â†’"}
                 </button>
               </form>
 
@@ -963,7 +963,7 @@ export default function ApexSolarRoofingDemoPage() {
               <div className="admin-table-header">
                 <span className="admin-table-title">Live Field Dispatch &amp; AI Scope Ingestion</span>
                 <span style={{ fontSize: "12px", fontFamily: "monospace", color: "#34d399" }}>
-                  �, � Real-Time CRM Webhook Active
+                  â,  Real-Time CRM Webhook Active
                 </span>
               </div>
 
@@ -973,7 +973,7 @@ export default function ApexSolarRoofingDemoPage() {
                     <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                       <span className="job-id-pill">{job.id}</span>
                       <span className="job-customer-name">{job.customer}</span>
-                      <span style={{ fontSize: "13px", color: "rgba(255,255,255,0.6)" }}>• {job.property}</span>
+                      <span style={{ fontSize: "13px", color: "rgba(255,255,255,0.6)" }}>â€¢ {job.property}</span>
                     </div>
                     <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                       <span className="job-deposit-badge">{job.depositStatus}</span>
