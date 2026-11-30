@@ -11,7 +11,7 @@ const faqs = [
     question:
       "What profit margins can our agency make by white-labeling your builds and retainers?",
     answer:
-      "Partner agencies typically achieve 50% to 70% gross margins on web platforms, AI agents, and monthly upkeep plans without carrying full-time developer payroll. You pay our flat wholesale partner rates and package the deliverables under your agency's brand at whatever markup fits your market.",
+      "Partner agencies typically achieve 50% to 70% gross margins on web platforms, AI agents, and monthly upkeep plans without carrying full-time developer payroll. You pay our flat partner rates and package the deliverables under your agency's brand at whatever markup fits your market.",
     open: false,
   },
   {

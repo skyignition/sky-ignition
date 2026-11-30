@@ -799,7 +799,7 @@ export default function CaseStudiesPage() {
               <p>
                 Book a quick 15-minute partner intro with Faizan &amp; Talha. We&apos;ll share our flat  rate sheet and scope your first risk-free staging build.
               </p>
-              <Link href="/#contact" className="cs-cta-btn">
+              <Link href="/book" className="cs-cta-btn">
                 <span>Book a 15-Minute Partner Call</span>
                 <span>→</span>
               </Link>

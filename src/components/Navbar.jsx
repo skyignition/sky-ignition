@@ -401,7 +401,7 @@ export default function Navbar() {
           {/* Right Action Group: Book a call (Always Outside) + Mobile Menu Trigger */}
           <div className="nav-right-actions">
             <a
-              href="#contact"
+              href="/book"
               className="nav-capsule-btn"
               onClick={() => setIsOpen(false)}
             >

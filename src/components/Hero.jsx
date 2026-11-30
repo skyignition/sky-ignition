@@ -107,7 +107,7 @@ export default function Hero() {
         </p>
 
         <div className="hero-btns">
-          <a href="#contact" className="btn btn-primary">
+          <a href="/book" className="btn btn-primary">
             Book a call
           </a>
           <a href="#sandbox" className="btn btn-secondary">

@@ -184,7 +184,9 @@ export default function SecurityPage() {
                 letter-spacing: -0.035em;
                 line-height: 1.14;
                 color: #ffffff;
-                margin: 0 0 28px 0;
+                margin: 0 auto 28px auto;
+                text-align: center;
+                max-width: 100%;
               }
               .editorial-h1 .serif-italic {
                 font-family: var(--font-serif), 'Instrument Serif', serif;
@@ -326,13 +328,13 @@ export default function SecurityPage() {
                 display: none;
               }
               .pillar-title {
-                font-size: clamp(24px, 3vw, 32px);
+                font-size: clamp(22px, 2.8vw, 30px);
                 font-weight: 600;
                 color: #ffffff;
                 letter-spacing: -0.025em;
                 line-height: 1.25;
-                margin: 0 0 12px 0;
-                text-align: center;
+                margin: 0 0 10px 0;
+                text-align: left;
               }
               .pillar-title .pillar-prefix {
                 color: #ff4533;
@@ -340,12 +342,12 @@ export default function SecurityPage() {
                 font-weight: 700;
               }
               .pillar-desc {
-                font-size: 14.5px;
-                line-height: 1.6;
-                color: rgba(255, 255, 255, 0.55);
-                margin: 0 auto 28px auto;
-                text-align: center;
-                max-width: 620px;
+                font-size: 15px;
+                line-height: 1.65;
+                color: rgba(255, 255, 255, 0.58);
+                margin: 0 0 28px 0;
+                text-align: left;
+                max-width: 760px;
               }
               .point-item {
                 margin-bottom: 22px;

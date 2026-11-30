@@ -142,14 +142,22 @@ export default function Footer() {
               <Link href="/#solutions">Solutions</Link>
               <Link href="/#comparison">Why Us</Link>
               <Link href="/faq">FAQ</Link>
-              <Link href="/#contact">Book a Call</Link>
+              <Link href="/book">Book a Call</Link>
             </div>
           </div>
         </div>
 
         <div className="footer-bottom">
           <span>© 2026 Sky Ignition Labs. All rights reserved.</span>
-          <span>Built in Karachi by Faizan &amp; Talha.</span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: "16px", flexWrap: "wrap" }}>
+            <Link href="/privacy-policy" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none" }}>
+              Privacy Policy
+            </Link>
+            <Link href="/terms" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none" }}>
+              Terms &amp; Conditions
+            </Link>
+            <span>Built in Karachi by Faizan &amp; Talha.</span>
+          </span>
         </div>
       </div>
     </footer>

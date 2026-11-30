@@ -22,7 +22,7 @@ const ALL_FAQS = [
   },
   {
     q: "What profit margins can our agency make by white-labeling your builds and retainers?",
-    a: "Partner agencies typically achieve 50% to 70% gross margins on web platforms, AI agents, and monthly upkeep plans without carrying full-time developer payroll. You pay our flat wholesale partner rates and package the deliverables under your agency's brand at whatever markup fits your market.",
+    a: "Partner agencies typically achieve 50% to 70% gross margins on web platforms, AI agents, and monthly upkeep plans without carrying full-time developer payroll. You pay our flat partner rates and package the deliverables under your agency's brand at whatever markup fits your market.",
   },
   {
     q: "How fast do you scope quotes and start development?",
@@ -104,7 +104,7 @@ export default function FAQPage() {
               <span className="serif">Know.</span>
             </h1>
             <p className="subtext">
-              Transparent answers on NDAs, wholesale margins, turnaround times, tech stack, and ongoing retainers.
+              Transparent answers on NDAs, partner margins, turnaround times, tech stack, and ongoing retainers.
             </p>
           </div>
 
@@ -187,7 +187,7 @@ export default function FAQPage() {
               </p>
             </div>
             <Link
-              href="/#contact"
+              href="/book"
               style={{
                 display: "inline-flex",
                 alignItems: "center",

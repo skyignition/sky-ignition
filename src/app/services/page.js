@@ -1,11 +1,8 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import { SvgSprites, Navbar, Footer, ChatWidget } from "@/components";
-
-export const metadata = {
-  title: "Services | Sky Ignition Labs - White-Label Engineering & AI Partner",
-  description:
-    "End-to-end white-label web development, AI voice & chat agents, custom software portals, security audits, vibe-code refactoring, and legacy migrations.",
-};
 
 const SERVICES = [
   {
@@ -13,9 +10,9 @@ const SERVICES = [
     title: "High-Converting Web Experiences & UI/UX",
     description:
       "Precision-engineered Next.js and React web builds with tactile micro-interactions and sub-second loading that guide visitors straight to action, delivered 100% white-label under your agency's brand.",
-    image: "/images/luxe1.png",
+    image: "/images/service-1.jpg",
     investmentCopy:
-      "Wholesale builds start at $1,200 flat per sprint, covering Figma-to-code engineering, animations, Core Web Vitals optimization, and staging handoff in 3 to 5 business days.",
+      "Builds start at $1,200 flat per sprint, covering Figma-to-code engineering, animations, Core Web Vitals optimization, and staging handoff in 3 to 5 business days.",
     included: [
       "Figma-to-Code with 100% pixel fidelity",
       "Custom Next.js, React & Tailwind CSS architecture",
@@ -32,7 +29,7 @@ const SERVICES = [
     title: "AI Agents, Voice Systems & CRM Automation",
     description:
       "Help your clients capture, qualify, and book leads 24/7 without manual staff overhead. We engineer custom AI voice and chat agents wired directly into GoHighLevel and live CRMs.",
-    image: "/images/revenue1.png",
+    image: "/images/service-2.jpg",
     investmentCopy:
       "Turnkey AI agent deployments start at $1,500 flat, including prompt-injection guardrails, CRM webhook sync, and 4 to 7 day sprint delivery so you can command 50–70% agency margins.",
     included: [
@@ -51,9 +48,10 @@ const SERVICES = [
     title: "Custom Software, Portals & Mobile Frontends",
     description:
       "When off-the-shelf SaaS breaks down, we engineer tailored client portals, internal CRMs, and multi-tenant web applications fitted to your client's exact operational workflow.",
-    image: "/images/faizanbanks.png",
+    image:
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&h=750&q=85",
     investmentCopy:
-      "Custom portal & SaaS builds are scoped with fixed wholesale milestones within 24–48 hours, with 1 to 3 week sprint execution and full IP/GitHub ownership transferred at launch.",
+      "Custom portal & SaaS builds are scoped with fixed milestones within 24–48 hours, with 1 to 3 week sprint execution and full IP/GitHub ownership transferred at launch.",
     included: [
       "Bespoke CRMs, client portals & admin dashboards",
       "Role-based access control (RBAC) & secure auth",
@@ -70,7 +68,8 @@ const SERVICES = [
     title: "Audits, Security & White-Glove Deployment",
     description:
       "Guarantee every project you hand over to a client is bulletproof. We run deep vulnerability scans, Row-Level Security checks, and speed diagnostics before your client ever sees a link.",
-    image: "/images/dejob1.png",
+    image:
+      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&h=750&q=85",
     investmentCopy:
       "15-point technical & security audits are delivered in 48 hours as a neutral, white-label PDF, ready to forward to your client or pair with a flat-rate $420+ remediation sprint.",
     included: [
@@ -89,7 +88,8 @@ const SERVICES = [
     title: "Vibe Code Clean Up & Prototype Refactoring",
     description:
       "Rescuing messy, fragile AI-generated prototypes into clean, modular, production-grade software. We untangle monolithic files and patch security holes without rewriting from scratch.",
-    image: "/images/chronos1.png",
+    image:
+      "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&h=750&q=85",
     investmentCopy:
       "Codebase rescue sprints start at $950 flat with a 2 to 5 day turnaround, turning unstable Cursor, Lovable, or Bolt prototypes into scalable production apps.",
     included: [
@@ -108,9 +108,9 @@ const SERVICES = [
     title: "Legacy to Modern Migrations",
     description:
       "Modernize slow, plugin-bloated WordPress, PHP, and legacy storefronts into sub-second Next.js and headless architectures while preserving 100% of search rankings and data.",
-    image: "/images/furniro1.png",
+    image: "/images/service-6.jpg",
     investmentCopy:
-      "Zero-downtime migrations are scoped within 24 hours at fixed wholesale partner pricing, delivering 99+ mobile PageSpeed scores and lower hosting overhead.",
+      "Zero-downtime migrations are scoped within 24 hours at fixed partner pricing, delivering 99+ mobile PageSpeed scores and lower hosting overhead.",
     included: [
       "WordPress & PHP to static/SSR Next.js migrations",
       "Headless Shopify & custom Storefront API checkouts",
@@ -125,6 +125,8 @@ const SERVICES = [
 ];
 
 export default function ServicesPage() {
+  const [slideIdx, setSlideIdx] = useState(0);
+
   return (
     <>
       <SvgSprites />
@@ -223,10 +225,90 @@ export default function ServicesPage() {
                   0 32px 76px rgba(0, 0, 0, 0.78),
                   inset 0 1px 0 rgba(255, 255, 255, 0.22);
               }
+              .srv-invest-img-wrap {
+                position: relative;
+                width: 100%;
+                aspect-ratio: 16 / 10;
+                overflow: hidden;
+                background: #08090d;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+              }
+              .srv-invest-img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+                transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+              }
+              .srv-invest-card:hover .srv-invest-img {
+                transform: scale(1.04);
+              }
+              .srv-slider-btn {
+                position: absolute;
+                top: 50%;
+                transform: translateY(-50%);
+                z-index: 4;
+                width: 34px;
+                height: 34px;
+                border-radius: 50%;
+                background: rgba(10, 11, 16, 0.72);
+                border: 1px solid rgba(255, 255, 255, 0.22);
+                color: #ffffff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+              }
+              .srv-slider-btn:hover {
+                background: #ff4533;
+                border-color: #ff4533;
+                transform: translateY(-50%) scale(1.06);
+              }
+              .srv-slider-btn.prev {
+                left: 12px;
+              }
+              .srv-slider-btn.next {
+                right: 12px;
+              }
+              .srv-slider-dots {
+                position: absolute;
+                bottom: 12px;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 4;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 5px 10px;
+                border-radius: 999px;
+                background: rgba(10, 11, 16, 0.75);
+                border: 1px solid rgba(255, 255, 255, 0.16);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+              }
+              .srv-slider-dot {
+                padding: 2px 8px;
+                border-radius: 999px;
+                border: none;
+                background: transparent;
+                color: rgba(255, 255, 255, 0.6);
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                font-size: 11px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.2s ease;
+              }
+              .srv-slider-dot.active {
+                background: #ff4533;
+                color: #ffffff;
+              }
               .srv-invest-body {
                 position: relative;
                 z-index: 2;
-                padding: 38px 30px 36px;
+                padding: 30px 28px 32px;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
@@ -373,9 +455,6 @@ export default function ServicesPage() {
                 .srv-hero {
                   margin-bottom: 48px;
                 }
-                .srv-invest-img-wrap {
-                  height: 195px;
-                }
                 .srv-invest-body {
                   padding: 24px 18px 26px;
                 }
@@ -395,7 +474,7 @@ export default function ServicesPage() {
               <span className="serif">Scale Your Agency.</span>
             </h1>
             <p className="subtext">
-              Fixed wholesale pricing, 24–48 hour scoping, and 100% white-label delivery across web platforms, AI agents, and custom software.
+              Fixed partner pricing, 24–48 hour scoping, and 100% white-label delivery across web platforms, AI agents, and custom software.
             </p>
           </div>
 
@@ -409,6 +488,64 @@ export default function ServicesPage() {
                 >
                   <div className="srv-card-col">
                     <div className="srv-invest-card">
+                      <div className="srv-invest-img-wrap">
+                        {service.images ? (
+                          <>
+                            <img
+                              src={service.images[slideIdx % service.images.length]}
+                              alt={`${service.title} - Slide ${slideIdx + 1}`}
+                              className="srv-invest-img"
+                            />
+                            <button
+                              type="button"
+                              className="srv-slider-btn prev"
+                              aria-label="Previous image"
+                              onClick={() =>
+                                setSlideIdx(
+                                  (prev) =>
+                                    (prev - 1 + service.images.length) %
+                                    service.images.length
+                                )
+                              }
+                            >
+                              ‹
+                            </button>
+                            <button
+                              type="button"
+                              className="srv-slider-btn next"
+                              aria-label="Next image"
+                              onClick={() =>
+                                setSlideIdx(
+                                  (prev) => (prev + 1) % service.images.length
+                                )
+                              }
+                            >
+                              ›
+                            </button>
+                            <div className="srv-slider-dots">
+                              {service.images.map((_, i) => (
+                                <button
+                                  key={i}
+                                  type="button"
+                                  className={`srv-slider-dot ${
+                                    slideIdx === i ? "active" : ""
+                                  }`}
+                                  onClick={() => setSlideIdx(i)}
+                                >
+                                  #{i + 1}
+                                </button>
+                              ))}
+                            </div>
+                          </>
+                        ) : (
+                          <img
+                            src={service.image}
+                            alt={service.title}
+                            className="srv-invest-img"
+                            loading="lazy"
+                          />
+                        )}
+                      </div>
                       <div className="srv-invest-body">
                         <span className="srv-invest-meta">
                           <span className="srv-invest-meta-dot" aria-hidden="true" />
@@ -418,7 +555,7 @@ export default function ServicesPage() {
                         <p className="srv-invest-copy">
                           {service.investmentCopy}
                         </p>
-                        <Link href="/#contact" className="srv-book-btn">
+                        <Link href="/book" className="srv-book-btn">
                           Book a call
                         </Link>
                       </div>
