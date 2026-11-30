@@ -1,12 +1,16 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [showcaseOpen, setShowcaseOpen] = useState(false);
+  const [mobileShowcaseOpen, setMobileShowcaseOpen] = useState(false);
   const [projectsOffsetTop, setProjectsOffsetTop] = useState(null);
+  const [hideForLabsBuilds, setHideForLabsBuilds] = useState(false);
+  const showcaseRef = useRef(null);
   const pathname = usePathname();
 
   const isHome = pathname === "/";
@@ -14,29 +18,67 @@ export default function Navbar() {
   const isSecurity = pathname === "/security";
   const isCaseStudies = pathname === "/case-studies";
   const isIndividualCaseStudy = pathname?.startsWith("/case-studies/");
+  const isLabsBuilds = pathname === "/labs-builds";
   const isDemo = pathname?.startsWith("/demos/");
+  const isShowcaseActive = isCaseStudies || isIndividualCaseStudy || isLabsBuilds || isDemo;
 
   useEffect(() => {
-    if (!isHome) {
+    setShowcaseOpen(false);
+    setMobileShowcaseOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (showcaseRef.current && !showcaseRef.current.contains(e.target)) {
+        setShowcaseOpen(false);
+      }
+    };
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setShowcaseOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isHome && !isLabsBuilds) {
       setProjectsOffsetTop(null);
+      setHideForLabsBuilds(false);
       return;
     }
     const handleScroll = () => {
-      const el = document.getElementById("projects");
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      // When user reaches #projects (PORTFOLIO & CASE STUDIES), stick navbar to the section top
-      // so it scrolls away with the section; once user scrolls past #projects, return to normal fixed top: 18px.
-      if (rect.top <= 76 && rect.bottom > 76) {
-        setProjectsOffsetTop(Math.max(rect.top - 58, -96));
-      } else {
-        setProjectsOffsetTop(null);
+      if (isHome) {
+        const el = document.getElementById("projects");
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        // When user reaches #projects (PORTFOLIO & CASE STUDIES), stick navbar to the section top
+        // so it scrolls away with the section; once user scrolls past #projects, return to normal fixed top: 18px.
+        if (rect.top <= 76 && rect.bottom > 76) {
+          setProjectsOffsetTop(Math.max(rect.top - 58, -96));
+        } else {
+          setProjectsOffsetTop(null);
+        }
+      } else if (isLabsBuilds) {
+        const el = document.getElementById("labs-builds-grid");
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const shouldHide = rect.top <= 96 && rect.bottom > 96;
+        setHideForLabsBuilds(shouldHide);
+        if (shouldHide) {
+          setShowcaseOpen(false);
+        }
       }
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [isHome]);
+  }, [isHome, isLabsBuilds]);
 
   useEffect(() => {
     if (isOpen) {
@@ -52,10 +94,17 @@ export default function Navbar() {
   return (
     <>
       <header
-        className="nav-wrap"
+        className={`nav-wrap ${hideForLabsBuilds && !isOpen ? "nav-hidden-builds" : ""}`}
         style={
           isIndividualCaseStudy || isDemo
             ? { position: "relative", top: 0, paddingTop: "24px", marginBottom: "-70px" }
+            : hideForLabsBuilds && !isOpen
+            ? {
+                top: "-110px",
+                opacity: 0,
+                pointerEvents: "none",
+                transition: "top 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease",
+              }
             : projectsOffsetTop !== null
             ? {
                 top: `${projectsOffsetTop}px`,
@@ -63,7 +112,8 @@ export default function Navbar() {
               }
             : {
                 top: "18px",
-                transition: "top 0.25s cubic-bezier(0.16, 1, 0.3, 1)",
+                opacity: 1,
+                transition: "top 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease",
               }
         }
       >
@@ -145,6 +195,89 @@ export default function Navbar() {
               .nav-capsule-link.audit-link:hover {
                 color: #ff5f4e !important;
               }
+              .nav-dropdown-wrap {
+                position: relative;
+                display: inline-flex;
+                align-items: center;
+              }
+              .nav-showcase-btn {
+                background: transparent;
+                border: 1px solid transparent;
+                border-radius: 7px;
+                padding: 4px 8px 5px;
+                margin: -4px -8px -2px;
+                cursor: pointer;
+                font-family: inherit;
+                font-size: 15px;
+                font-weight: 500;
+                color: rgba(255, 255, 255, 0.88);
+                letter-spacing: -0.01em;
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                white-space: nowrap;
+                transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+              }
+              .nav-showcase-btn:hover,
+              .nav-showcase-btn.open {
+                color: #ffffff;
+                border-color: rgba(255, 255, 255, 0.16);
+                background: rgba(255, 255, 255, 0.05);
+              }
+              .nav-showcase-btn.active {
+                color: #ffffff;
+                font-weight: 600;
+              }
+              .nav-showcase-chevron {
+                transition: transform 0.2s ease;
+                opacity: 0.85;
+              }
+              .nav-showcase-btn.open .nav-showcase-chevron {
+                transform: rotate(180deg);
+              }
+              .nav-dropdown-menu {
+                position: absolute;
+                top: calc(100% + 14px);
+                left: 50%;
+                transform: translateX(-50%);
+                min-width: 210px;
+                padding: 6px;
+                background: rgba(12, 12, 16, 0.94);
+                backdrop-filter: blur(28px) saturate(180%);
+                -webkit-backdrop-filter: blur(28px) saturate(180%);
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                border-radius: 12px;
+                box-shadow: 0 20px 48px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+                z-index: 1005;
+              }
+              .nav-dropdown-item {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 9px 12px;
+                border-radius: 8px;
+                text-decoration: none;
+                color: rgba(255, 255, 255, 0.84);
+                font-size: 13.5px;
+                font-weight: 500;
+                letter-spacing: -0.01em;
+                transition: background 0.16s ease, color 0.16s ease;
+              }
+              .nav-dropdown-item:hover {
+                background: rgba(255, 255, 255, 0.08);
+                color: #ffffff;
+              }
+              .nav-dropdown-arrow {
+                opacity: 0.4;
+                transition: opacity 0.16s ease, transform 0.16s ease;
+              }
+              .nav-dropdown-item:hover .nav-dropdown-arrow {
+                opacity: 0.95;
+                transform: translateX(2px);
+              }
               .nav-right-actions {
                 display: flex;
                 align-items: center;
@@ -193,6 +326,11 @@ export default function Navbar() {
                   top: 14px !important;
                   width: 92vw !important;
                   max-width: 92vw !important;
+                }
+                .nav-wrap.nav-hidden-builds {
+                  top: -110px !important;
+                  opacity: 0 !important;
+                  pointer-events: none !important;
                 }
                 .nav-capsule {
                   width: 100% !important;
@@ -306,6 +444,50 @@ export default function Navbar() {
                   color: #ff4533;
                   transform: translate(2px, -2px);
                 }
+                .nav-fs-group {
+                  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+                }
+                .nav-fs-group-btn {
+                  width: 100%;
+                  background: transparent;
+                  border: none;
+                  cursor: pointer;
+                  font-family: inherit;
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                  padding: 18px 8px;
+                  color: rgba(255, 255, 255, 0.72);
+                  transition: color 0.2s ease;
+                }
+                .nav-fs-group-btn:hover,
+                .nav-fs-group-btn.active {
+                  color: #ffffff;
+                }
+                .nav-fs-sublist {
+                  display: flex;
+                  flex-direction: column;
+                  gap: 4px;
+                  padding: 0 8px 16px 38px;
+                }
+                .nav-fs-sublink {
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                  padding: 9px 12px;
+                  border-radius: 8px;
+                  background: rgba(255, 255, 255, 0.035);
+                  border: 1px solid rgba(255, 255, 255, 0.07);
+                  color: rgba(255, 255, 255, 0.84);
+                  font-size: 15px;
+                  font-weight: 500;
+                  text-decoration: none;
+                  transition: background 0.16s ease, color 0.16s ease;
+                }
+                .nav-fs-sublink:hover {
+                  background: rgba(255, 255, 255, 0.08);
+                  color: #ffffff;
+                }
                 .nav-fs-footer {
                   background: rgba(255, 255, 255, 0.03);
                   border: 1px solid rgba(255, 255, 255, 0.09);
@@ -381,12 +563,71 @@ export default function Navbar() {
             >
               Security &amp; QA
             </Link>
-            <Link
-              href="/case-studies"
-              className={`nav-capsule-link ${isCaseStudies ? "active" : ""}`}
-            >
-              Case Studies
-            </Link>
+            <div className="nav-dropdown-wrap" ref={showcaseRef}>
+              <button
+                type="button"
+                className={`nav-showcase-btn ${isShowcaseActive ? "active" : ""} ${showcaseOpen ? "open" : ""}`}
+                onClick={() => setShowcaseOpen((prev) => !prev)}
+                aria-expanded={showcaseOpen}
+                aria-haspopup="menu"
+              >
+                <span>Showcase</span>
+                <svg
+                  className="nav-showcase-chevron"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+
+              {showcaseOpen && (
+                <div className="nav-dropdown-menu" role="menu">
+                  <Link
+                    href="/case-studies"
+                    className="nav-dropdown-item"
+                    role="menuitem"
+                    onClick={() => setShowcaseOpen(false)}
+                  >
+                    <span>Case Studies</span>
+                    <svg className="nav-dropdown-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </Link>
+                  <Link
+                    href="/labs-builds"
+                    className="nav-dropdown-item"
+                    role="menuitem"
+                    onClick={() => setShowcaseOpen(false)}
+                  >
+                    <span>Labs Builds</span>
+                    <svg className="nav-dropdown-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </Link>
+                  <Link
+                    href="/#sandbox"
+                    className="nav-dropdown-item"
+                    role="menuitem"
+                    onClick={() => setShowcaseOpen(false)}
+                  >
+                    <span>AI Demos</span>
+                    <svg className="nav-dropdown-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </Link>
+                </div>
+              )}
+            </div>
             <Link
               href="/#audit"
               className="nav-capsule-link audit-link"
@@ -484,22 +725,67 @@ export default function Navbar() {
             </svg>
           </Link>
 
-          <Link
-            href="/case-studies"
-            className={`nav-fs-item ${isCaseStudies ? "active" : ""}`}
-            onClick={() => setIsOpen(false)}
-          >
-            <div className="nav-fs-left">
-              <span className="nav-fs-num">04</span>
-              <span className="nav-fs-title">
-                Case <span className="serif-italic">Studies</span>
-              </span>
-            </div>
-            <svg className="nav-fs-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7" />
-              <polyline points="7 7 17 7 17 17" />
-            </svg>
-          </Link>
+          <div className="nav-fs-group">
+            <button
+              type="button"
+              className={`nav-fs-group-btn ${isShowcaseActive ? "active" : ""}`}
+              onClick={() => setMobileShowcaseOpen((prev) => !prev)}
+              aria-expanded={mobileShowcaseOpen}
+            >
+              <div className="nav-fs-left">
+                <span className="nav-fs-num">04</span>
+                <span className="nav-fs-title">
+                  Showcase
+                </span>
+              </div>
+              <svg
+                className="nav-fs-arrow"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                style={{
+                  transform: mobileShowcaseOpen ? "rotate(180deg)" : "rotate(0deg)",
+                  transition: "transform 0.2s ease",
+                }}
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+
+            {mobileShowcaseOpen && (
+              <div className="nav-fs-sublist">
+                <Link
+                  href="/case-studies"
+                  className="nav-fs-sublink"
+                  onClick={() => setIsOpen(false)}
+                >
+                  <span>Case Studies</span>
+                  <span>→</span>
+                </Link>
+                <Link
+                  href="/labs-builds"
+                  className="nav-fs-sublink"
+                  onClick={() => setIsOpen(false)}
+                >
+                  <span>Labs Builds</span>
+                  <span>→</span>
+                </Link>
+                <Link
+                  href="/#sandbox"
+                  className="nav-fs-sublink"
+                  onClick={() => setIsOpen(false)}
+                >
+                  <span>AI Demos</span>
+                  <span>→</span>
+                </Link>
+              </div>
+            )}
+          </div>
 
           <Link
             href="/#audit"

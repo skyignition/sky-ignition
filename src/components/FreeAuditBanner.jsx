@@ -112,7 +112,6 @@ function getSeverityStyle(severity) {
 
 export default function FreeAuditBanner() {
   const [showModal, setShowModal] = useState(false);
-  const [isEditable, setIsEditable] = useState(false);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -131,10 +130,6 @@ export default function FreeAuditBanner() {
       document.body.style.overflow = "";
     };
   }, [showModal]);
-
-  const handlePrint = () => {
-    window.print();
-  };
 
   const verifiedChecks = AUDIT_DATA.pillars
     .flatMap((p) => p.checks)
@@ -310,37 +305,134 @@ export default function FreeAuditBanner() {
               stroke: #38bdf8;
             }
 
-            /* VARIATION 3: EXECUTIVE BRIEF PDF MODAL */
+            /* VARIATION 3: EXECUTIVE BRIEF PDF MODAL CHROME */
+            .v3-modal-backdrop {
+              position: fixed;
+              inset: 0;
+              z-index: 9999;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              padding: 24px;
+              background: rgba(0, 0, 0, 0.85);
+              backdrop-filter: blur(12px);
+              -webkit-backdrop-filter: blur(12px);
+            }
+            .v3-modal-card {
+              width: 100%;
+              max-width: 880px;
+              max-height: 92vh;
+              display: flex;
+              flex-direction: column;
+              border-radius: 18px;
+              overflow: hidden;
+              border: 1px solid rgba(255, 255, 255, 0.14);
+              background: #121215;
+              box-shadow: 0 32px 90px rgba(0, 0, 0, 0.9);
+            }
+            .v3-modal-topbar {
+              padding: 12px 20px;
+              background: #16161a;
+              border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+              display: flex;
+              align-items: center;
+              justify-content: flex-end;
+              flex-shrink: 0;
+            }
+            .v3-modal-close {
+              padding: 6px;
+              border-radius: 8px;
+              background: transparent;
+              border: none;
+              color: rgba(255, 255, 255, 0.55);
+              cursor: pointer;
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              transition: all 0.15s ease;
+            }
+            .v3-modal-close:hover {
+              color: #ffffff;
+              background: rgba(255, 255, 255, 0.1);
+            }
+            .v3-modal-desk {
+              flex: 1;
+              overflow-y: auto;
+              background: #E7E5E4;
+              padding: 28px;
+            }
+            .v3-modal-footer {
+              padding: 16px 24px;
+              background: #16161a;
+              border-top: 1px solid rgba(255, 255, 255, 0.1);
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 16px;
+              flex-shrink: 0;
+            }
+            .v3-modal-footer-note {
+              font-size: 12.5px;
+              color: rgba(255, 255, 255, 0.55);
+              line-height: 1.45;
+            }
+            .v3-modal-cta {
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              gap: 8px;
+              padding: 11px 20px;
+              border-radius: 10px;
+              background: #ff4533;
+              color: #ffffff;
+              font-size: 13.5px;
+              font-weight: 600;
+              text-decoration: none;
+              white-space: nowrap;
+              flex-shrink: 0;
+              box-shadow: 0 4px 16px rgba(255, 69, 51, 0.32);
+              transition: background 0.2s ease, transform 0.2s ease;
+            }
+            .v3-modal-cta:hover {
+              background: #e03a29;
+              transform: translateY(-1px);
+            }
+
+            /* VARIATION 3: EXECUTIVE BRIEF PDF DOCUMENT */
+            @page {
+              size: A4 portrait;
+              margin: 0;
+            }
             .v3-pdf-sheet {
               background-color: #FAF9F6;
               color: #1C1917;
-              font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-              padding: 52px 58px;
+              font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+              padding: 48px 54px;
               line-height: 1.6;
-            }
-            .v3-meta-grid {
-              display: grid;
-              grid-template-columns: repeat(3, 1fr);
-              gap: 12px;
-              padding: 14px 16px;
-              background-color: #FFFFFF;
+              width: 210mm;
+              max-width: 100%;
+              min-height: 297mm;
+              margin: 0 auto;
+              box-shadow: 0 4px 24px rgba(28, 25, 23, 0.08);
               border: 1px solid #E7E5E4;
-              border-radius: 6px;
-              margin-bottom: 26px;
-              font-size: 12.5px;
+              box-sizing: border-box;
             }
-            .v3-passed-grid {
-              display: grid;
-              grid-template-columns: 1fr 1fr;
-              gap: 8px 24px;
-              background-color: #FFFFFF;
-              border: 1px solid #E7E5E4;
-              border-radius: 6px;
-              padding: 14px 18px;
-              font-size: 12.5px;
+            .v3-pdf-topbar {
+              border-top: 2px solid #292524;
+              padding-top: 14px;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              flex-wrap: wrap;
+              gap: 8px;
+              margin-bottom: 24px;
+              font-size: 11px;
+              letter-spacing: 0.08em;
+              text-transform: uppercase;
+              color: #57534E;
             }
-            .v3-title {
-              font-family: var(--font-serif), 'Instrument Serif', Georgia, serif;
+            .v3-pdf-title {
+              font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
               font-size: 36px;
               font-weight: 400;
               line-height: 1.15;
@@ -348,6 +440,38 @@ export default function FreeAuditBanner() {
               margin: 0 0 18px 0;
               text-align: left;
               max-width: 100%;
+            }
+            .v3-pdf-meta {
+              display: grid;
+              grid-template-columns: 1fr auto 1fr;
+              align-items: start;
+              gap: 16px;
+              padding: 14px 16px;
+              background-color: #FFFFFF;
+              border: 1px solid #E7E5E4;
+              border-radius: 6px;
+              margin-bottom: 26px;
+              font-size: 12.5px;
+            }
+            .v3-pdf-meta-left {
+              justify-self: start;
+            }
+            .v3-pdf-meta-center {
+              justify-self: center;
+              text-align: left;
+            }
+            .v3-pdf-meta-right {
+              justify-self: end;
+            }
+            .v3-pdf-passed-grid {
+              display: grid;
+              grid-template-columns: repeat(2, 1fr);
+              gap: 8px 24px;
+              background-color: #FFFFFF;
+              border: 1px solid #E7E5E4;
+              border-radius: 6px;
+              padding: 14px 18px;
+              font-size: 12.5px;
             }
 
             @media (max-width: 640px) {
@@ -396,17 +520,42 @@ export default function FreeAuditBanner() {
                 font-size: 12px;
                 justify-content: flex-start;
               }
+              .v3-modal-backdrop {
+                padding: 12px;
+              }
+              .v3-modal-topbar {
+                padding: 10px 14px;
+              }
+              .v3-modal-desk {
+                padding: 14px;
+              }
+              .v3-modal-footer {
+                padding: 14px 16px;
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+                gap: 12px;
+              }
+              .v3-modal-cta {
+                width: 100%;
+                padding: 12px 16px;
+              }
               .v3-pdf-sheet {
-                padding: 28px 20px;
+                width: 100%;
+                min-height: auto;
+                padding: 26px 18px;
               }
-              .v3-meta-grid {
+              .v3-pdf-title {
+                font-size: 27px;
+              }
+              .v3-pdf-meta,
+              .v3-pdf-passed-grid {
                 grid-template-columns: 1fr;
               }
-              .v3-passed-grid {
-                grid-template-columns: 1fr;
-              }
-              .v3-title {
-                font-size: 28px;
+              .v3-pdf-meta-left,
+              .v3-pdf-meta-center,
+              .v3-pdf-meta-right {
+                justify-self: start;
               }
             }
 
@@ -414,15 +563,18 @@ export default function FreeAuditBanner() {
               body * {
                 visibility: hidden !important;
               }
-              .printable-sheet, .printable-sheet * {
+              .v3-pdf-sheet,
+              .v3-pdf-sheet * {
                 visibility: visible !important;
               }
-              .printable-sheet {
+              .v3-pdf-sheet {
                 position: fixed !important;
                 left: 0 !important;
                 top: 0 !important;
-                width: 100% !important;
-                max-width: 100% !important;
+                width: 210mm !important;
+                max-width: 210mm !important;
+                min-height: 297mm !important;
+                margin: 0 !important;
                 box-shadow: none !important;
                 border: none !important;
                 padding: 28px 36px !important;
@@ -500,19 +652,19 @@ export default function FreeAuditBanner() {
       {/* VARIATION 3: EXECUTIVE TWO-PAGE BRIEF PDF MODAL */}
       {showModal && (
         <div
-          className="fixed inset-0 z-[9999] flex items-center justify-center p-2.5 sm:p-6 bg-black/85 backdrop-blur-md"
+          className="v3-modal-backdrop"
           onClick={() => setShowModal(false)}
         >
           <div
-            className="w-full max-w-[860px] max-h-[92vh] flex flex-col rounded-2xl overflow-hidden border border-white/15 bg-[#121215] shadow-[0_32px_90px_rgba(0,0,0,0.9)]"
+            className="v3-modal-card"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Viewer Top Bar */}
-            <div className="px-4 sm:px-5 py-2.5 bg-[#16161a] border-b border-white/10 flex items-center justify-end shrink-0">
+            <div className="v3-modal-topbar">
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition cursor-pointer"
+                className="v3-modal-close"
                 aria-label="Close modal"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -523,173 +675,156 @@ export default function FreeAuditBanner() {
             </div>
 
             {/* Scrollable PDF Viewer Desk */}
-            <div className="flex-1 overflow-y-auto bg-[#232329] p-3 sm:p-7">
-              <div className="mx-auto max-w-[740px] rounded-[3px] overflow-hidden shadow-[0_18px_45px_rgba(0,0,0,0.45)] border border-black/10">
-                <div
-                  contentEditable={isEditable}
-                  suppressContentEditableWarning
-                  className="printable-sheet v3-pdf-sheet"
-                  style={{
-                    outline: isEditable ? "2px dashed #D6D3D1" : "none",
-                  }}
-                >
-                  {/* Top Formal Rule */}
-                  <div
+            <div className="v3-modal-desk">
+              <div className="v3-pdf-sheet">
+                {/* Top Formal Rule */}
+                <div className="v3-pdf-topbar">
+                  <span>Client Systems &amp; AI Readiness Brief</span>
+                  <span>
+                    {AUDIT_DATA.auditDate} • Ref {AUDIT_DATA.referenceId}
+                  </span>
+                </div>
+
+                {/* Title */}
+                <h1 className="v3-pdf-title">
+                  Infrastructure, Speed &amp; AI Guardrail Audit
+                </h1>
+
+                {/* Client & Inspection Metadata */}
+                <div className="v3-pdf-meta">
+                  <div className="v3-pdf-meta-left">
+                    <div style={{ color: "#78716C", fontSize: "11px" }}>PREPARED FOR</div>
+                    <div style={{ fontWeight: 600, whiteSpace: "nowrap" }}>{AUDIT_DATA.clientName}</div>
+                  </div>
+                  <div className="v3-pdf-meta-center">
+                    <div style={{ color: "#78716C", fontSize: "11px" }}>INSPECTED URL</div>
+                    <div style={{ fontWeight: 500, whiteSpace: "nowrap" }}>{AUDIT_DATA.targetUrl}</div>
+                  </div>
+                  <div className="v3-pdf-meta-right">
+                    <div style={{ color: "#78716C", fontSize: "11px" }}>AUDIT OUTCOME</div>
+                    <div style={{ fontWeight: 600, whiteSpace: "nowrap" }}>
+                      {verifiedChecks.length} Passed • {AUDIT_DATA.findings.length} Recommended Fixes
+                    </div>
+                  </div>
+                </div>
+
+                {/* Section I: What Is Already Working Well */}
+                <div style={{ marginBottom: "28px" }}>
+                  <h2
                     style={{
-                      borderTop: "2px solid #292524",
-                      paddingTop: "14px",
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      flexWrap: "wrap",
-                      gap: "8px",
-                      marginBottom: "26px",
-                      fontSize: "11px",
-                      letterSpacing: "0.08em",
+                      fontFamily: "'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif",
+                      fontSize: "13px",
+                      fontWeight: 700,
                       textTransform: "uppercase",
-                      color: "#57534E",
+                      letterSpacing: "0.06em",
+                      color: "#3F6212",
+                      margin: "0 0 10px 0",
                     }}
                   >
-                    <span>Client Systems &amp; AI Readiness Brief</span>
-                    <span>{AUDIT_DATA.auditDate}</span>
+                    I. What Is Already Working Well ({verifiedChecks.length} Passed Checks)
+                  </h2>
+                  <p style={{ fontSize: "13px", color: "#57534E", margin: "0 0 12px 0" }}>
+                    Your foundational deployment passed {verifiedChecks.length} of 15 manual engineering checks without issue:
+                  </p>
+
+                  <div className="v3-pdf-passed-grid">
+                    {verifiedChecks.map((chk) => (
+                      <div key={chk.code} style={{ display: "flex", alignItems: "baseline", gap: "8px" }}>
+                        <span style={{ color: "#4D7C0F", fontWeight: 700 }}>✓</span>
+                        <span style={{ color: "#292524" }}>
+                          <span style={{ color: "#78716C" }}>{chk.code}.</span> {chk.name}
+                        </span>
+                      </div>
+                    ))}
                   </div>
+                </div>
 
-                  {/* Title & Metadata */}
-                  <h1 className="v3-title">
-                    Infrastructure, Speed &amp; AI Guardrail Audit
-                  </h1>
+                {/* Section II: Priority Fixes */}
+                <div>
+                  <h2
+                    style={{
+                      fontFamily: "'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif",
+                      fontSize: "13px",
+                      fontWeight: 700,
+                      textTransform: "uppercase",
+                      letterSpacing: "0.06em",
+                      color: "#881337",
+                      margin: "0 0 12px 0",
+                    }}
+                  >
+                    II. Priority Fixes We Can Implement For You ({AUDIT_DATA.findings.length})
+                  </h2>
 
-                  <div className="v3-meta-grid">
-                    <div>
-                      <div style={{ color: "#78716C", fontSize: "11px" }}>PREPARED FOR</div>
-                      <div style={{ fontWeight: 600 }}>{AUDIT_DATA.clientName}</div>
-                    </div>
-                    <div>
-                      <div style={{ color: "#78716C", fontSize: "11px" }}>INSPECTED URL</div>
-                      <div style={{ fontWeight: 500, wordBreak: "break-all" }}>{AUDIT_DATA.targetUrl}</div>
-                    </div>
-                    <div>
-                      <div style={{ color: "#78716C", fontSize: "11px" }}>AUDIT OUTCOME</div>
-                      <div style={{ fontWeight: 600 }}>12 Passed • 3 Recommended Fixes</div>
-                    </div>
-                  </div>
-
-                  {/* Section 1: What's Working Well */}
-                  <div style={{ marginBottom: "28px" }}>
-                    <h2
-                      style={{
-                        fontSize: "13px",
-                        fontWeight: 700,
-                        textTransform: "uppercase",
-                        letterSpacing: "0.06em",
-                        color: "#3F6212",
-                        margin: "0 0 10px 0",
-                      }}
-                    >
-                      I. What Is Already Working Well (12 Passed Checks)
-                    </h2>
-                    <p style={{ fontSize: "13px", color: "#57534E", margin: "0 0 12px 0" }}>
-                      Your foundational deployment passed 12 of 15 manual engineering checks without issue:
-                    </p>
-
-                    <div className="v3-passed-grid">
-                      {verifiedChecks.map((chk) => (
-                        <div key={chk.code} style={{ display: "flex", alignItems: "baseline", gap: "8px" }}>
-                          <span style={{ color: "#4D7C0F", fontWeight: 700 }}>✓</span>
-                          <span style={{ color: "#292524" }}>
-                            <span style={{ color: "#78716C" }}>{chk.code}.</span> {chk.name}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Section 2: Three High-Value Fixes We Recommend */}
-                  <div>
-                    <h2
-                      style={{
-                        fontSize: "13px",
-                        fontWeight: 700,
-                        textTransform: "uppercase",
-                        letterSpacing: "0.06em",
-                        color: "#881337",
-                        margin: "0 0 12px 0",
-                      }}
-                    >
-                      II. Three Priority Fixes We Can Implement For You
-                    </h2>
-
-                    <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-                      {AUDIT_DATA.findings.map((item) => {
-                        const sev = getSeverityStyle(item.severity);
-                        return (
+                  <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+                    {AUDIT_DATA.findings.map((item) => {
+                      const sev = getSeverityStyle(item.severity);
+                      return (
+                        <div
+                          key={item.checkpoint}
+                          style={{
+                            backgroundColor: "#FFFFFF",
+                            border: "1px solid #E7E5E4",
+                            borderLeft: `3px solid ${sev.accent}`,
+                            borderRadius: "6px",
+                            padding: "16px 18px",
+                          }}
+                        >
                           <div
-                            key={item.checkpoint}
                             style={{
-                              backgroundColor: "#FFFFFF",
-                              border: "1px solid #E7E5E4",
-                              borderLeft: `3px solid ${sev.accent}`,
-                              borderRadius: "6px",
-                              padding: "16px 18px",
+                              display: "flex",
+                              justifyContent: "space-between",
+                              alignItems: "center",
+                              flexWrap: "wrap",
+                              gap: "8px",
+                              marginBottom: "6px",
                             }}
                           >
-                            <div
+                            <div style={{ fontSize: "14.5px", fontWeight: 600, color: "#1C1917" }}>
+                              Check #{item.checkpoint}: {item.title}
+                            </div>
+                            <span
                               style={{
-                                display: "flex",
-                                justifyContent: "space-between",
-                                alignItems: "center",
-                                flexWrap: "wrap",
-                                gap: "8px",
-                                marginBottom: "6px",
+                                fontSize: "11px",
+                                fontWeight: 600,
+                                color: sev.text,
+                                backgroundColor: sev.bg,
+                                border: `1px solid ${sev.border}`,
+                                padding: "1px 8px",
+                                borderRadius: "4px",
                               }}
                             >
-                              <div style={{ fontSize: "14.5px", fontWeight: 600, color: "#1C1917" }}>
-                                Check #{item.checkpoint}: {item.title}
-                              </div>
-                              <span
-                                style={{
-                                  fontSize: "11px",
-                                  fontWeight: 600,
-                                  color: sev.text,
-                                  backgroundColor: sev.bg,
-                                  border: `1px solid ${sev.border}`,
-                                  padding: "1px 8px",
-                                  borderRadius: "4px",
-                                }}
-                              >
-                                {item.severity} • {item.estHours}
-                              </span>
-                            </div>
-
-                            <p style={{ fontSize: "13px", color: "#44403C", margin: "0 0 8px 0" }}>
-                              {item.impact}
-                            </p>
-
-                            <div style={{ fontSize: "12.5px", color: "#1C1917" }}>
-                              <strong>Proposed Resolution:</strong>{" "}
-                              <span style={{ color: "#57534E" }}>{item.fix}</span>
-                            </div>
+                              {item.severity} • {item.estHours}
+                            </span>
                           </div>
-                        );
-                      })}
-                    </div>
+
+                          <p style={{ fontSize: "13px", color: "#44403C", margin: "0 0 8px 0" }}>
+                            {item.impact}
+                          </p>
+
+                          <div style={{ fontSize: "12.5px", color: "#1C1917" }}>
+                            <strong>Proposed Resolution:</strong>{" "}
+                            <span style={{ color: "#57534E" }}>{item.fix}</span>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Modal Footer */}
-            <div className="px-4 sm:px-6 py-3.5 bg-[#16161a] border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
-              <div className="text-[11.5px] text-zinc-400 text-center sm:text-left">
-                Unbranded client deliverable • Forward directly to your client or edit before exporting
+            <div className="v3-modal-footer">
+              <div className="v3-modal-footer-note">
+                Unbranded client deliverable · Delivered in 48 hours
               </div>
               <a
                 href="#contact"
                 onClick={() => setShowModal(false)}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#ff4533] hover:bg-[#e03a29] text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg transition shrink-0"
+                className="v3-modal-cta"
               >
                 <span>Request This Audit on a Live Client Project</span>
-                <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                   <line x1="5" y1="12" x2="19" y2="12" />
                   <polyline points="12 5 19 12 12 19" />
                 </svg>
