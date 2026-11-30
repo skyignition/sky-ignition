@@ -776,7 +776,7 @@ export default function OlympusCaseStudyPage() {
               </p>
               <div className="ol-cta-btn-row">
                 <Link href="/#contact" className="ol-primary-cta">
-                  <span>Book a 15-Minute Partner Call</span>
+                  <span>Book a 30-Minute Partner Call</span>
                   <span>→</span>
                 </Link>
                 <Link href="/case-studies" className="ol-secondary-cta">

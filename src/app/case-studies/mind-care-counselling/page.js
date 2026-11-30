@@ -1209,7 +1209,7 @@ export default function MindCareCaseStudyPage() {
               </p>
               <div className="mc-cta-btn-row">
                 <Link href="/#contact" className="mc-primary-cta">
-                  <span>Book a 15-Minute Partner Call</span>
+                  <span>Book a 30-Minute Partner Call</span>
                   <span>→</span>
                 </Link>
                 <Link href="/case-studies" className="mc-secondary-cta">

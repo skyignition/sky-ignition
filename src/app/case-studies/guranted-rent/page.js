@@ -923,7 +923,7 @@ export default function GuaranteedRentCaseStudyPage() {
               </p>
               <div className="gr-cta-btn-row">
                 <Link href="/#contact" className="gr-primary-cta">
-                  <span>Book a 15-Minute Partner Call</span>
+                  <span>Book a 30-Minute Partner Call</span>
                   <span>→</span>
                 </Link>
                 <Link href="/case-studies" className="gr-secondary-cta">

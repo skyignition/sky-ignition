@@ -6,7 +6,7 @@ export default function About() {
           Here at Conversion, we focus on returns. We&apos;re dedicated to scaling your brand with paid advertising. Break free and take your brand to the next level.
         </p>
         <a href="#contact" className="btn btn-primary">
-          Book a 15-min call
+          Book a 30-min call
           <svg width="18" height="18">
             <use href="#arrow-right" />
           </svg>

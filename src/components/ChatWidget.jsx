@@ -27,7 +27,7 @@ export default function ChatWidget() {
         ...prev,
         {
           sender: "bot",
-          text: "We deliver full funnels and AI workflows in 3 to 5 business days with flat  rates. Would you like to schedule a 15-minute partner call to test our booking integration?",
+          text: "We deliver full funnels and AI workflows in 3 to 5 business days with flat  rates. Would you like to schedule a 30-minute partner call to test our booking integration?",
         },
       ]);
     }, 600);

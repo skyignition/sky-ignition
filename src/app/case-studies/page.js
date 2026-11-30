@@ -797,10 +797,10 @@ export default function CaseStudiesPage() {
                 <span className="serif-italic">Your Agency Brand?</span>
               </h3>
               <p>
-                Book a quick 15-minute partner intro with Faizan &amp; Talha. We&apos;ll share our flat  rate sheet and scope your first risk-free staging build.
+                Book a quick 30-minute partner intro with Faizan &amp; Talha. We&apos;ll share our flat  rate sheet and scope your first risk-free staging build.
               </p>
               <Link href="/book" className="cs-cta-btn">
-                <span>Book a 15-Minute Partner Call</span>
+                <span>Book a 30-Minute Partner Call</span>
                 <span>→</span>
               </Link>
             </div>

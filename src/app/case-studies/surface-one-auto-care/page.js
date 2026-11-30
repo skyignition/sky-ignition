@@ -667,7 +667,7 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
             </p>
             <div className="so-cta-btn-row">
               <Link href="/#contact" className="so-primary-cta">
-                <span>Book a 15-Minute Partner Call</span>
+                <span>Book a 30-Minute Partner Call</span>
                 <span>→</span>
               </Link>
               <Link href="/case-studies" className="so-secondary-cta">

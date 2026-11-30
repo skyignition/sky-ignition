@@ -567,7 +567,7 @@ export default function SecurityPage() {
                 You shouldn&apos;t have to become a cybersecurity expert just to offer web development, custom portals, or AI agents. Partner with a technical pod that treats your clients&apos; data and uptime as seriously as you do.
               </p>
               <a href="mailto:hello@skyignitionlabs.com" className="editorial-cta-btn">
-                <span>Book a 15-Minute Partner Call</span>
+                <span>Book a 30-Minute Partner Call</span>
                 <span>→</span>
               </a>
             </div>

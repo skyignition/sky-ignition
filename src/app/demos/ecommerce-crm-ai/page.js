@@ -1631,7 +1631,7 @@ export default function EcommerceCrmAiDemoPage() {
                       textDecoration: "none",
                     }}
                   >
-                    <span>Book a 15-Minute Call to Pitch This to Your Clients</span>
+                    <span>Book a 30-Minute Call to Pitch This to Your Clients</span>
                     <span>→</span>
                   </Link>
                 </div>

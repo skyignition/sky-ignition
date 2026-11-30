@@ -668,7 +668,7 @@ export default function JobVentureCaseStudyPage() {
             </p>
             <div className="dj-cta-btn-row">
               <Link href="/#contact" className="dj-primary-cta">
-                <span>Book a 15-Minute Partner Call</span>
+                <span>Book a 30-Minute Partner Call</span>
                 <span>→</span>
               </Link>
               <Link href="/case-studies" className="dj-secondary-cta">

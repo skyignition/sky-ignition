@@ -822,7 +822,7 @@ export default function LuxeCaseStudyPage() {
               </p>
               <div className="lx-cta-btn-row">
                 <Link href="/#contact" className="lx-primary-cta">
-                  <span>Book a 15-Minute Partner Call</span>
+                  <span>Book a 30-Minute Partner Call</span>
                   <span>→</span>
                 </Link>
                 <Link href="/case-studies" className="lx-secondary-cta">

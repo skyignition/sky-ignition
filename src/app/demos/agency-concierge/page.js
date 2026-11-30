@@ -194,7 +194,7 @@ export default function AgencyConciergeDemoPage() {
             {
               id: `b-${Date.now()}`,
               sender: "bot",
-              text: "ðŸŽ‰ Excellent! Your project requirements match our high-performance white-label engineering pod. I've synthesized your structured Project Scope & Architecture Brief on the right, and unlocked Talha's direct 15-minute technical roadmap calendar.",
+              text: "ðŸŽ‰ Excellent! Your project requirements match our high-performance white-label engineering pod. I've synthesized your structured Project Scope & Architecture Brief on the right, and unlocked Talha's direct 30-minute technical roadmap calendar.",
               isCalendarUnlocked: true,
             },
           ]);
@@ -856,7 +856,7 @@ export default function AgencyConciergeDemoPage() {
                       Threshold Met: Founder Discovery Unlocked
                     </div>
                     <div style={{ fontSize: "11.5px", color: "rgba(255,255,255,0.7)" }}>
-                      15-min technical architecture roadmap with Talha.
+                      30-min technical architecture roadmap with Talha.
                     </div>
                   </div>
                   <a href="#contact" className="calendar-btn">
