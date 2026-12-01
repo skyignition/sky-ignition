@@ -109,10 +109,10 @@ export default function LiveSandbox() {
     },
     {
       number: "04",
-      title: "Hardened B2B Agency",
+      title: "Hardened AI & Scope Architect",
       vertical: "Sandboxed Lead Qualification & Scoping",
       tag: "Security + AI",
-      link: "/demos/agency-concierge",
+      link: "/demos/hardened-ai",
       accent: "#a78bfa",
       accentSoft: "rgba(167, 139, 250, 0.12)",
       accentBorder: "rgba(167, 139, 250, 0.28)",

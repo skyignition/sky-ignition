@@ -163,7 +163,7 @@ export default function SolarEstimatorPage() {
               letter-spacing: 0.05em;
             }
             .se-breadcrumb a {
-              color: #f59e0b;
+              color: #f59e0b !important;
               text-decoration: none;
             }
             .se-breadcrumb a:hover {

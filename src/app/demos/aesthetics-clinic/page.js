@@ -499,7 +499,7 @@ export default function AuraAestheticsDemoPage() {
               letter-spacing: 0.05em;
             }
             .demo-breadcrumb a {
-              color: #38bdf8;
+              color: #38bdf8 !important;
               text-decoration: none;
             }
             .demo-badge-row {
@@ -1308,7 +1308,8 @@ export default function AuraAestheticsDemoPage() {
                         type="text"
                         placeholder="Your Full Name (e.g. Sarah Jenkins)"
                         value={contactName}
-                        onChange={(e) => setContactName(e.target.value)}
+                        maxLength={50}
+                        onChange={(e) => setContactName(e.target.value.slice(0, 50))}
                         required
                       />
                       <input

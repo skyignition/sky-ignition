@@ -829,7 +829,7 @@ export default function EcommerceCrmAiDemoPage() {
               letter-spacing: 0.05em;
             }
             .vc-breadcrumb a {
-              color: #ff4433;
+              color: #ff4433 !important;
               text-decoration: none;
             }
             .vc-breadcrumb a:hover {
@@ -1197,7 +1197,7 @@ export default function EcommerceCrmAiDemoPage() {
               letter-spacing: 0.05em;
             }
             .vc-breadcrumb a {
-              color: #ff4433;
+              color: #ff4433 !important;
               text-decoration: none;
             }
             .vc-breadcrumb a:hover {
