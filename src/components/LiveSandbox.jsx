@@ -78,7 +78,7 @@ export default function LiveSandbox() {
       title: "Aesthetics & Clinic",
       vertical: "AI Triage & Booking",
       tag: "Triage + GHL",
-      link: "/demos/aura-aesthetics",
+      link: "/demos/aesthetics-clinic",
       accent: "#38bdf8",
       accentSoft: "rgba(56, 189, 248, 0.12)",
       accentBorder: "rgba(56, 189, 248, 0.28)",

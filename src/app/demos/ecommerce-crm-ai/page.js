@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Link from "next/link";
 import { SvgSprites, Navbar } from "@/components";
 
 const INITIAL_ORDERS = [
@@ -816,6 +817,24 @@ export default function EcommerceCrmAiDemoPage() {
               margin: 0 auto;
               padding: 120px 24px 24px;
             }
+            .vc-breadcrumb {
+              display: inline-flex;
+              align-items: center;
+              gap: 8px;
+              font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+              font-size: 12px;
+              color: rgba(255, 255, 255, 0.5);
+              margin-bottom: 14px;
+              text-transform: uppercase;
+              letter-spacing: 0.05em;
+            }
+            .vc-breadcrumb a {
+              color: #ff4433;
+              text-decoration: none;
+            }
+            .vc-breadcrumb a:hover {
+              text-decoration: underline;
+            }
             .vc-hero-row {
               display: flex;
               flex-direction: column;
@@ -1166,7 +1185,25 @@ export default function EcommerceCrmAiDemoPage() {
               }
             }
             @media (max-width: 1024px) {
-              .vc-hero-row {
+              .vc-breadcrumb {
+              display: inline-flex;
+              align-items: center;
+              gap: 8px;
+              font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+              font-size: 12px;
+              color: rgba(255, 255, 255, 0.5);
+              margin-bottom: 14px;
+              text-transform: uppercase;
+              letter-spacing: 0.05em;
+            }
+            .vc-breadcrumb a {
+              color: #ff4433;
+              text-decoration: none;
+            }
+            .vc-breadcrumb a:hover {
+              text-decoration: underline;
+            }
+            .vc-hero-row {
                 flex-direction: column;
                 align-items: flex-start;
               }
@@ -1192,6 +1229,13 @@ export default function EcommerceCrmAiDemoPage() {
       <main className="vc-main">
         {/* Hero Header */}
         <div className="vc-hero-row">
+          <div className="vc-breadcrumb">
+            <Link href="/">Home</Link>
+            <span>/</span>
+            <Link href="/#sandbox">Sandbox</Link>
+            <span>/</span>
+            <span style={{ color: "#ffffff" }}>Live Demo 01: Sky Commerce Voice AI</span>
+          </div>
           <h1 className="vc-h1">Real-Time E-Commerce Voice Agent</h1>
           <p className="vc-sub">
             Start a live voice session using your microphone - or click any simulated customer prompt below - to hear the agent authenticate orders, query live CRM records, and trigger real-time updates.

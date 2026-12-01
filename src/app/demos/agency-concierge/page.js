@@ -225,7 +225,11 @@ export default function AgencyConciergeDemoPage() {
             __html: `
             .demo-page-wrap {
               min-height: 100vh;
-              background: #000000;
+              background-color: #0B0B0D;
+              background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+              background-size: 44px 44px;
               color: #ffffff;
               font-family: var(--font-main), 'Satoshi', sans-serif;
               padding-top: 100px;
@@ -249,7 +253,7 @@ export default function AgencyConciergeDemoPage() {
               letter-spacing: 0.05em;
             }
             .demo-breadcrumb a {
-              color: #ff4533;
+              color: #a78bfa;
               text-decoration: none;
             }
             .demo-badge-row {
@@ -672,7 +676,7 @@ export default function AgencyConciergeDemoPage() {
             <span>/</span>
             <Link href="/#sandbox">Sandbox</Link>
             <span>/</span>
-            <span style={{ color: "#ffffff" }}>Live Demo 03: Hardened B2B Scope Architect</span>
+            <span style={{ color: "#ffffff" }}>Live Demo 04: Hardened B2B Agency</span>
           </div>
 
           <div className="demo-badge-row">

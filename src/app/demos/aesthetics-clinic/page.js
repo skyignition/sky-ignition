@@ -50,10 +50,22 @@ export default function AuraAestheticsDemoPage() {
   const [contactPhone, setContactPhone] = useState("");
   const [bookingConfirmed, setBookingConfirmed] = useState(false);
 
-  const messagesEndRef = useRef(null);
+  // Dummy confirmation call state
+  const [callPhase, setCallPhase] = useState("idle"); // "idle" | "ringing" | "connected" | "ended"
+  const [callSeconds, setCallSeconds] = useState(0);
+  const [callScript, setCallScript] = useState("");
+  const ringTimerRef = useRef(null);
+  const ringIntervalRef = useRef(null);
+  const callTimerRef = useRef(null);
+  const audioCtxRef = useRef(null);
+
+  const messagesBoxRef = useRef(null);
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    const el = messagesBoxRef.current;
+    if (el) {
+      el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+    }
   };
 
   useEffect(() => {
@@ -65,6 +77,149 @@ export default function AuraAestheticsDemoPage() {
       ...prev,
       created_at: new Date().toISOString(),
     }));
+  }, []);
+
+  // Stop ringtone & speech helper
+  const stopDummyCall = (nextPhase = "idle") => {
+    if (ringTimerRef.current) {
+      clearTimeout(ringTimerRef.current);
+      ringTimerRef.current = null;
+    }
+    if (ringIntervalRef.current) {
+      clearInterval(ringIntervalRef.current);
+      ringIntervalRef.current = null;
+    }
+    if (callTimerRef.current) {
+      clearInterval(callTimerRef.current);
+      callTimerRef.current = null;
+    }
+    if (audioCtxRef.current) {
+      try {
+        audioCtxRef.current.close();
+      } catch { }
+      audioCtxRef.current = null;
+    }
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    setCallPhase(nextPhase);
+  };
+
+  // Synthesize a realistic dual-tone phone ring burst (440Hz + 480Hz)
+  const playRingBurst = () => {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      if (!audioCtxRef.current || audioCtxRef.current.state === "closed") {
+        audioCtxRef.current = new AudioCtx();
+      }
+      const ctx = audioCtxRef.current;
+      if (ctx.state === "suspended") ctx.resume();
+
+      const now = ctx.currentTime;
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.06, now + 0.04);
+      gain.gain.setValueAtTime(0.06, now + 0.85);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.92);
+      gain.connect(ctx.destination);
+
+      [440, 480].forEach((freq) => {
+        const osc = ctx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        osc.connect(gain);
+        osc.start(now);
+        osc.stop(now + 0.95);
+      });
+    } catch { }
+  };
+
+  const pickBestVoice = () => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return null;
+    const all = window.speechSynthesis.getVoices();
+    const preferred = [
+      "Google US English",
+      "Microsoft Aria Online (Natural)",
+      "Microsoft Jenny Online (Natural)",
+      "Samantha",
+      "Daniel",
+    ];
+    for (const name of preferred) {
+      const found = all.find((v) => v.name.includes(name));
+      if (found) return found;
+    }
+    return all.find((v) => v.lang && v.lang.startsWith("en")) || all[0] || null;
+  };
+
+  const connectDummyCall = (scriptText) => {
+    if (ringTimerRef.current) {
+      clearTimeout(ringTimerRef.current);
+      ringTimerRef.current = null;
+    }
+    if (ringIntervalRef.current) {
+      clearInterval(ringIntervalRef.current);
+      ringIntervalRef.current = null;
+    }
+    if (audioCtxRef.current) {
+      try {
+        audioCtxRef.current.close();
+      } catch { }
+      audioCtxRef.current = null;
+    }
+
+    setCallPhase("connected");
+    setCallSeconds(0);
+    callTimerRef.current = setInterval(() => {
+      setCallSeconds((s) => s + 1);
+    }, 1000);
+
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(scriptText);
+      const voice = pickBestVoice();
+      if (voice) utterance.voice = voice;
+      utterance.rate = 1.03;
+      utterance.pitch = 1.0;
+      utterance.onend = () => {
+        if (callTimerRef.current) {
+          clearInterval(callTimerRef.current);
+          callTimerRef.current = null;
+        }
+        setCallPhase("ended");
+      };
+      utterance.onerror = () => {
+        if (callTimerRef.current) {
+          clearInterval(callTimerRef.current);
+          callTimerRef.current = null;
+        }
+        setCallPhase("ended");
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+  };
+
+  const startDummyConfirmationCall = (name, treatment, slot) => {
+    stopDummyCall("ringing");
+    const script = `Hello ${name}. This is Aesthetics and Clinic calling to confirm your ${treatment || "aesthetic consultation"} appointment on ${slot?.day || "your selected day"} at ${slot?.time || "your selected time"} with ${slot?.provider || "Dr. Aris"}. Your calendar invite has been synced. We look forward to seeing you. Goodbye!`;
+    setCallScript(script);
+
+    playRingBurst();
+    ringIntervalRef.current = setInterval(playRingBurst, 1400);
+    ringTimerRef.current = setTimeout(() => {
+      connectDummyCall(script);
+    }, 2600);
+  };
+
+  useEffect(() => {
+    const onVisibility = () => {
+      if (document.hidden) stopDummyCall("idle");
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      stopDummyCall("idle");
+    };
   }, []);
 
   // Handle Option selection
@@ -228,6 +383,11 @@ export default function AuraAestheticsDemoPage() {
           isSuccessCard: true,
         },
       ]);
+      startDummyConfirmationCall(
+        contactName,
+        crmData.treatment_interest,
+        selectedSlot
+      );
     }, 800);
   };
 
@@ -260,6 +420,7 @@ export default function AuraAestheticsDemoPage() {
 
   // Reset Demo Function
   const handleReset = () => {
+    stopDummyCall("idle");
     setStep(1);
     setSelectedSlot(null);
     setContactName("");
@@ -309,7 +470,11 @@ export default function AuraAestheticsDemoPage() {
             __html: `
             .demo-page-wrap {
               min-height: 100vh;
-              background: #000000;
+              background-color: #0B0B0D;
+              background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+              background-size: 44px 44px;
               color: #ffffff;
               font-family: var(--font-main), 'Satoshi', sans-serif;
               padding-top: 100px;
@@ -334,7 +499,7 @@ export default function AuraAestheticsDemoPage() {
               letter-spacing: 0.05em;
             }
             .demo-breadcrumb a {
-              color: #ff4533;
+              color: #38bdf8;
               text-decoration: none;
             }
             .demo-badge-row {
@@ -376,6 +541,7 @@ export default function AuraAestheticsDemoPage() {
               line-height: 1.15;
               letter-spacing: -0.03em;
               margin: 0 0 14px 0;
+              text-align: left;
             }
             .demo-subtext {
               font-size: 16px;
@@ -830,6 +996,31 @@ export default function AuraAestheticsDemoPage() {
               font-size: 12px;
               line-height: 1.6;
               background: #060608;
+              scrollbar-width: thin;
+              scrollbar-color: #27272F #0B0B0D;
+            }
+            .chat-sim-messages {
+              scrollbar-width: thin;
+              scrollbar-color: #27272F #0B0B0D;
+            }
+            .chat-sim-messages::-webkit-scrollbar,
+            .crm-json-body::-webkit-scrollbar {
+              width: 5px;
+              height: 5px;
+            }
+            .chat-sim-messages::-webkit-scrollbar-track,
+            .crm-json-body::-webkit-scrollbar-track {
+              background: #0B0B0D;
+              border-radius: 999px;
+            }
+            .chat-sim-messages::-webkit-scrollbar-thumb,
+            .crm-json-body::-webkit-scrollbar-thumb {
+              background: #27272F;
+              border-radius: 999px;
+            }
+            .chat-sim-messages::-webkit-scrollbar-thumb:hover,
+            .crm-json-body::-webkit-scrollbar-thumb:hover {
+              background: #38bdf8;
             }
             .json-key {
               color: #38bdf8;
@@ -914,6 +1105,104 @@ export default function AuraAestheticsDemoPage() {
               color: #38bdf8;
               font-weight: 600;
             }
+
+            /* Simulated Confirmation Call Card */
+            .sim-call-card {
+              position: fixed;
+              right: 24px;
+              bottom: 24px;
+              z-index: 60;
+              width: 340px;
+              max-width: calc(100vw - 32px);
+              background: #0e1015;
+              border: 1px solid rgba(56, 189, 248, 0.35);
+              border-radius: 16px;
+              padding: 16px 18px;
+              box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+              display: flex;
+              flex-direction: column;
+              gap: 12px;
+            }
+            .sim-call-top {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 10px;
+            }
+            .sim-call-id {
+              display: flex;
+              align-items: center;
+              gap: 10px;
+            }
+            .sim-call-icon {
+              width: 36px;
+              height: 36px;
+              border-radius: 50%;
+              background: rgba(56, 189, 248, 0.14);
+              border: 1px solid rgba(56, 189, 248, 0.4);
+              color: #38bdf8;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              flex-shrink: 0;
+            }
+            .sim-call-icon.ringing {
+              animation: callPulse 1s infinite;
+            }
+            @keyframes callPulse {
+              0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.45); }
+              50% { box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
+            }
+            .sim-call-name {
+              font-size: 13.5px;
+              font-weight: 600;
+              color: #ffffff;
+            }
+            .sim-call-sub {
+              font-family: monospace;
+              font-size: 11px;
+              color: #38bdf8;
+            }
+            .sim-call-timer {
+              font-family: monospace;
+              font-size: 11.5px;
+              color: rgba(255, 255, 255, 0.65);
+            }
+            .sim-call-caption {
+              font-size: 12px;
+              line-height: 1.5;
+              color: rgba(255, 255, 255, 0.78);
+              background: rgba(255, 255, 255, 0.03);
+              border: 1px solid rgba(255, 255, 255, 0.07);
+              border-radius: 10px;
+              padding: 10px 12px;
+            }
+            .sim-call-actions {
+              display: flex;
+              gap: 8px;
+            }
+            .sim-call-btn {
+              flex: 1;
+              padding: 8px 12px;
+              border-radius: 8px;
+              font-size: 12px;
+              font-weight: 600;
+              cursor: pointer;
+              border: 1px solid rgba(255, 255, 255, 0.12);
+              background: rgba(255, 255, 255, 0.05);
+              color: #ffffff;
+              transition: all 0.15s ease;
+            }
+            .sim-call-btn.primary {
+              background: #38bdf8;
+              border-color: #38bdf8;
+              color: #061018;
+            }
+            .sim-call-btn.danger {
+              background: rgba(244, 63, 94, 0.14);
+              border-color: rgba(244, 63, 94, 0.4);
+              color: #fb7185;
+            }
           `,
           }}
         />
@@ -925,27 +1214,19 @@ export default function AuraAestheticsDemoPage() {
             <span>/</span>
             <Link href="/#sandbox">Sandbox</Link>
             <span>/</span>
-            <span style={{ color: "#ffffff" }}>Live Demo 01: Zero-Click Triage Engine</span>
-          </div>
-
-          <div className="demo-badge-row">
-            <span className="agency-pill">Agency White-Label Proof</span>
-            <span className="tech-pill">Persona: High-Ticket MedSpa / Dental Clinic</span>
-            <span className="tech-pill">Native GoHighLevel (GHL) + Calendar Sync</span>
+            <span style={{ color: "#ffffff" }}>Live Demo 03: AI Triage &amp; Booking</span>
           </div>
 
           <h1 className="demo-title">
-            The "Zero-Click" Conversational <br />
-            <span style={{ color: "#ff4533" }}>Triage &amp; Booking Engine</span>
+            Conversational <span style={{ color: "#38bdf8" }}>Booking System</span>
           </h1>
 
           <p className="demo-subtext">
-            Test the live client-facing agent on the left. Watch the live CRM telemetry and calendar synchronization
-            payload construct in real-time on the right with zero third-party Zapier duct tape.
+            <strong>Live Sandbox:</strong> Test the booking chat on the left and watch the live CRM payload build on the right.
           </p>
 
           <div className="agency-retention-callout">
-            <strong>The Agency Retention Problem Solved:</strong> "We generate dozens of qualified leads for our local ad clients, but the front desk takes 6 hours to call them back and blames our campaigns." This system turns ad traffic into instant confirmed calendar appointments within 45 seconds of first contact.
+            <strong>Why It Matters:</strong> Agencies get blamed when front desks are slow to call leads back. This books confirmed appointments right during the initial chat.
           </div>
         </div>
 
@@ -976,7 +1257,7 @@ export default function AuraAestheticsDemoPage() {
               </div>
             </div>
 
-            <div className="chat-sim-messages">
+            <div ref={messagesBoxRef} className="chat-sim-messages">
               {messages.map((m) => (
                 <div key={m.id} className={`msg-row ${m.sender}`}>
                   <span className="msg-meta">
@@ -1068,7 +1349,6 @@ export default function AuraAestheticsDemoPage() {
                 </div>
               )}
 
-              <div ref={messagesEndRef} />
             </div>
 
             <form onSubmit={handleCustomSend} className="chat-sim-input-row">
@@ -1095,10 +1375,6 @@ export default function AuraAestheticsDemoPage() {
                   <span className="crm-wdot" style={{ background: "#27c93f" }} />
                 </div>
                 <span className="crm-title">Split-Screen CRM Telemetry &amp; Sync</span>
-              </div>
-              <div className="crm-sync-tag">
-                <span className="crm-sync-dot" />
-                <span>Live Socket • {crmData.latency_ms}</span>
               </div>
             </div>
 
@@ -1145,43 +1421,98 @@ export default function AuraAestheticsDemoPage() {
               </pre>
             </div>
 
-            <div className="crm-footer-notice">
-              <span><strong>No Zapier / Make:</strong> Direct Node edge webhooks into agency CRMs</span>
-              <span style={{ fontFamily: "monospace" }}>256-bit HIPAA Guard</span>
-            </div>
           </div>
         </div>
 
-        {/* Value Proposition Cards For Agency Owners */}
-        <div className="demo-agency-pitch-grid">
-          <div className="pitch-card">
-            <div className="pitch-icon">⚡</div>
-            <h3>Zero Drop-Off Friction</h3>
-            <p>
-              Traditional Calendly links cause a 60% drop in lead completion because they force patients into an external tab. We render interactive slots right in the conversation.
-            </p>
-            <span className="pitch-metric">+3.8x Conversion Rate vs Static Forms</span>
-          </div>
-
-          <div className="pitch-card">
-            <div className="pitch-icon">🛡️</div>
-            <h3>Production-Grade CRM Sync</h3>
-            <p>
-              Every conversation field populates GoHighLevel (GHL), HubSpot, or custom clinic software instantly. If an API rate limit triggers, built-in queue retries prevent lost leads.
-            </p>
-            <span className="pitch-metric">&lt; 30ms Event Dispatch Latency</span>
-          </div>
-
-          <div className="pitch-card">
-            <div className="pitch-icon">💰</div>
-            <h3>The High-Ticket Upsell</h3>
-            <p>
-              Offer this as a $1,500–$3,000 "Speed-to-Lead Conversion Engine" to your agency clients. We fulfill the entire build behind the scenes in 3–5 days under your agency brand.
-            </p>
-            <span className="pitch-metric">100% White-Label Fulfillment</span>
-          </div>
-        </div>
       </main>
+
+      {/* Simulated Outbound Confirmation Call */}
+      {callPhase !== "idle" && (
+        <div className="sim-call-card" role="dialog" aria-label="Simulated Confirmation Call">
+          <div className="sim-call-top">
+            <div className="sim-call-id">
+              <div className={`sim-call-icon ${callPhase === "ringing" ? "ringing" : ""}`}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </div>
+              <div>
+                <div className="sim-call-name">Aesthetics &amp; Clinic AI</div>
+                <div className="sim-call-sub">
+                  {callPhase === "ringing"
+                    ? `Ringing ${contactPhone}...`
+                    : callPhase === "connected"
+                      ? "Connected • Reading Confirmation"
+                      : "Confirmation Call Completed"}
+                </div>
+              </div>
+            </div>
+            {callPhase === "connected" && (
+              <span className="sim-call-timer">
+                00:{String(callSeconds).padStart(2, "0")}
+              </span>
+            )}
+          </div>
+
+          {callPhase === "connected" && callScript && (
+            <div className="sim-call-caption">{callScript}</div>
+          )}
+
+          <div className="sim-call-actions">
+            {callPhase === "ringing" && (
+              <>
+                <button
+                  type="button"
+                  className="sim-call-btn primary"
+                  onClick={() => connectDummyCall(callScript)}
+                >
+                  Answer Now
+                </button>
+                <button
+                  type="button"
+                  className="sim-call-btn danger"
+                  onClick={() => stopDummyCall("idle")}
+                >
+                  Decline
+                </button>
+              </>
+            )}
+            {callPhase === "connected" && (
+              <button
+                type="button"
+                className="sim-call-btn danger"
+                onClick={() => stopDummyCall("ended")}
+              >
+                End Call
+              </button>
+            )}
+            {callPhase === "ended" && (
+              <>
+                <button
+                  type="button"
+                  className="sim-call-btn primary"
+                  onClick={() =>
+                    startDummyConfirmationCall(
+                      contactName,
+                      crmData.treatment_interest,
+                      selectedSlot
+                    )
+                  }
+                >
+                  Replay Call
+                </button>
+                <button
+                  type="button"
+                  className="sim-call-btn"
+                  onClick={() => stopDummyCall("idle")}
+                >
+                  Dismiss
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+      )}
 
       <Footer />
     </>

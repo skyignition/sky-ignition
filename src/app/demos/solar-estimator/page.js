@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import SvgSprites from "@/components/SvgSprites";
 
@@ -149,6 +150,24 @@ export default function SolarEstimatorPage() {
               width: 100%;
               margin: 0 auto;
               padding: 120px 24px 64px;
+            }
+            .se-breadcrumb {
+              display: inline-flex;
+              align-items: center;
+              gap: 8px;
+              font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+              font-size: 12px;
+              color: rgba(255, 255, 255, 0.5);
+              margin-bottom: 14px;
+              text-transform: uppercase;
+              letter-spacing: 0.05em;
+            }
+            .se-breadcrumb a {
+              color: #f59e0b;
+              text-decoration: none;
+            }
+            .se-breadcrumb a:hover {
+              text-decoration: underline;
             }
             .se-header {
               display: flex;
@@ -666,6 +685,13 @@ export default function SolarEstimatorPage() {
       <main className="se-main">
         {/* Clean Header */}
         <header className="se-header">
+          <div className="se-breadcrumb">
+            <Link href="/">Home</Link>
+            <span>/</span>
+            <Link href="/#sandbox">Sandbox</Link>
+            <span>/</span>
+            <span style={{ color: "#ffffff" }}>Live Demo 02: Solar &amp; Remodeling Estimator</span>
+          </div>
           <h1 className="se-title">Solar &amp; Remodeling Estimator</h1>
           <p className="se-sub">
             Configure a live project estimate, reserve an on-site inspection with a $50 Stripe hold, and track incoming dispatches in the admin portal.
