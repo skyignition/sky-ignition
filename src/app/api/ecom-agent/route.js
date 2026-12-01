@@ -133,14 +133,14 @@ export async function POST(request) {
 
     if (isEscalationIntent) {
       const targetOrder = matchedOrder || crmOrders[2] || crmOrders[0];
-      const orderRef = targetOrder ? targetOrder.id : "#ORD-8842";
+      const orderRef = targetOrder ? targetOrder.id : "Order 01";
 
       return NextResponse.json({
-        reply: `I have escalated your ticket for order ${orderRef} directly to our person in charge, ${manager.name} (${manager.role}). Your priority ticket is now marked URGENT in our CRM. You can reach ${manager.name} directly by phone or WhatsApp at ${manager.phone}, or he will call you within 15 minutes.`,
+        reply: `I have escalated your ticket for ${orderRef} directly to our person in charge, ${manager.name} (${manager.role}). Your priority ticket is now marked URGENT in our CRM. You can reach ${manager.name} directly by phone or WhatsApp at ${manager.phone}, or he will call you within 15 minutes.`,
         toolCalled: `crm.escalateToManager({ orderId: "${orderRef}", assignee: "${manager.name}", phone: "${manager.phone}" })`,
         crmMutation: {
           type: "ESCALATE_ORDER",
-          orderId: targetOrder?.id || "ORD-8842",
+          orderId: targetOrder?.id || "Order 01",
           newStatus: "ESCALATED_TO_MANAGER",
           newEta: `Assigned to ${manager.name}`,
           log: `Escalated ${orderRef} to ${manager.name} (${manager.phone}) with priority URGENT.`,
@@ -162,7 +162,7 @@ export async function POST(request) {
 
     if (isRefundIntent) {
       const targetOrder = matchedOrder || crmOrders[1] || crmOrders[0];
-      const orderRef = targetOrder ? targetOrder.id : "ORD-9104";
+      const orderRef = targetOrder ? targetOrder.id : "Order 02";
       const productRef = targetOrder ? targetOrder.product : "Aura LED Mask Pro";
       const amountRef = targetOrder ? targetOrder.amount : "$340.00";
 
@@ -219,7 +219,7 @@ export async function POST(request) {
       )
     ) {
       return NextResponse.json({
-        reply: `We offer free express shipping on all orders over $150 (1 to 3 business days domestic, 4 to 6 days international with prepaid customs duties). Every product includes a 30-day no-questions-asked refund guarantee and a 2-year hardware warranty. You can also ask me to check any order ID (like #ORD-8842 or #ORD-9104) or request our operations manager ${manager.name} at ${manager.phone}.`,
+        reply: `We offer free express shipping on all orders over $150 (1 to 3 business days domestic, 4 to 6 days international with prepaid customs duties). Every product includes a 30-day no-questions-asked refund guarantee and a 2-year hardware warranty. You can also ask me to check any order ID (like Order 01 or Order 02) or request our operations manager ${manager.name} at ${manager.phone}.`,
         toolCalled: `kb.queryStorePolicy({ topic: "shipping_warranty_returns" })`,
         crmMutation: {
           type: "POLICY_LOOKUP",
