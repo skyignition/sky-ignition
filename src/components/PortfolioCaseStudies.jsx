@@ -19,7 +19,7 @@ const PORTFOLIO_SLIDES = [
     project: "FaizanBanks - Trading Mentorship & Execution Archive",
     category: "Full-Stack Web Platform • 2026",
     image: "/images/faizanbanks.png",
-    href: "/case-studies/faizanbanks",
+    href: "/case-studies/faizan-banks",
     cta: "Read FaizanBanks Case Study",
   },
   {
@@ -28,7 +28,7 @@ const PORTFOLIO_SLIDES = [
     project: "Guaranteed Rent - Landlord Intake",
     category: "AI Qualification Funnel • 2026",
     image: "/images/almass1.png",
-    href: "/case-studies/guranted-rent",
+    href: "/case-studies/guaranteed-rent",
     cta: "Read Guaranteed Rent Case Study",
   },
   {
@@ -37,7 +37,7 @@ const PORTFOLIO_SLIDES = [
     project: "Job-Venture - Full-Stack Job Marketplace",
     category: "Next.js + Supabase • 2025",
     image: "/images/dejob1.png",
-    href: "/case-studies/dejob",
+    href: "/case-studies/job-venture",
     cta: "Read Job-Venture Case Study",
   },
   {
@@ -65,7 +65,7 @@ const PORTFOLIO_SLIDES = [
     category: "E-Commerce & Consignment • 2025",
     image: "/images/chronos1.png",
     href: "/case-studies/chronos",
-    cta: "Read Chronos Case Study",
+    cta: "Explore Chronos",
   },
   {
     id: "olympus-1",
@@ -74,7 +74,7 @@ const PORTFOLIO_SLIDES = [
     category: "Editorial Brand & Membership • 2025",
     image: "/images/olympus1.png",
     href: "/case-studies/olympus",
-    cta: "Read Olympus Case Study",
+    cta: "Explore Olympus",
   },
   {
     id: "luxe-1",
@@ -83,7 +83,7 @@ const PORTFOLIO_SLIDES = [
     category: "Luxury Portfolio • 2026",
     image: "/images/luxe1.png",
     href: "/case-studies/luxe",
-    cta: "Read Luxe Studio Case Study",
+    cta: "Explore Luxe Studio",
   },
   {
     id: "furniro-1",
@@ -92,7 +92,7 @@ const PORTFOLIO_SLIDES = [
     category: "Figma to Tailwind CSS • 2025",
     image: "/images/furniro1.png",
     href: "/case-studies/furniro",
-    cta: "Read Furniro Case Study",
+    cta: "Explore Furniro",
   },
   {
     id: "surface-1",
@@ -674,7 +674,7 @@ export default function PortfolioCaseStudies() {
             <span className="serif">Convert &amp; Scale.</span>
           </h2>
           <p className="subtext">
-            Explore our live client builds, custom booking dashboards, and high-speed frontends engineered by our team.
+            Explore our live client builds, custom dashboards, and high-speed frontends.
           </p>
         </div>
       </div>

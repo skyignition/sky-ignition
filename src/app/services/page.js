@@ -51,7 +51,7 @@ const SERVICES = [
     image:
       "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&h=750&q=85",
     investmentCopy:
-      "Custom portal & SaaS builds are scoped with fixed milestones within 24–48 hours, with 1 to 3 week sprint execution and full IP/GitHub ownership transferred at launch.",
+      "Custom portal & SaaS builds are scoped with fixed milestones within 24-48 hours, with 1 to 3 week sprint execution and full IP/GitHub ownership transferred at launch.",
     included: [
       "Bespoke CRMs, client portals & admin dashboards",
       "Role-based access control (RBAC) & secure auth",
@@ -376,13 +376,48 @@ export default function ServicesPage() {
                 flex-direction: column;
                 align-items: flex-start;
               }
+              .srv-title-wrap {
+                position: relative;
+                padding-left: 18px;
+                margin: 0 0 16px 0;
+              }
+              .srv-title-wrap::before {
+                content: "";
+                position: absolute;
+                left: 0;
+                top: 4px;
+                bottom: 4px;
+                width: 3px;
+                border-radius: 999px;
+                background: linear-gradient(
+                  180deg,
+                  #ff4533 0%,
+                  rgba(255, 69, 51, 0.4) 70%,
+                  transparent 100%
+                );
+              }
+              .srv-title-index {
+                display: block;
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                font-size: 11px;
+                font-weight: 600;
+                letter-spacing: 0.14em;
+                text-transform: uppercase;
+                color: rgba(255, 255, 255, 0.45);
+                margin-bottom: 6px;
+              }
               .srv-title {
                 font-size: clamp(28px, 3.2vw, 40px);
-                font-weight: 500;
-                letter-spacing: -0.03em;
-                line-height: 1.15;
+                font-weight: 600;
+                letter-spacing: -0.035em;
+                line-height: 1.14;
+                margin: 0;
+                text-align: left;
+                background: linear-gradient(135deg, #ffffff 0%, #e4e4e7 58%, #9ca3af 100%);
+                -webkit-background-clip: text;
+                background-clip: text;
+                -webkit-text-fill-color: transparent;
                 color: #ffffff;
-                margin: 0 0 14px 0;
               }
               .srv-desc {
                 font-size: 15px;
@@ -474,7 +509,7 @@ export default function ServicesPage() {
               <span className="serif">Scale Your Agency.</span>
             </h1>
             <p className="subtext">
-              Fixed partner pricing, 24–48 hour scoping, and 100% white-label delivery across web platforms, AI agents, and custom software.
+              Fixed partner pricing, 24-48 hour scoping, and 100% white-label delivery across web platforms, AI agents, and custom software.
             </p>
           </div>
 
@@ -549,7 +584,7 @@ export default function ServicesPage() {
                       <div className="srv-invest-body">
                         <span className="srv-invest-meta">
                           <span className="srv-invest-meta-dot" aria-hidden="true" />
-                          Service {service.number} · White-Label
+                          Service {service.number}
                         </span>
                         <h3 className="srv-invest-title">Project Investment</h3>
                         <p className="srv-invest-copy">
@@ -563,7 +598,9 @@ export default function ServicesPage() {
                   </div>
 
                   <div className="srv-info-col">
-                    <h2 className="srv-title">{service.title}</h2>
+                    <div className="srv-title-wrap">
+                      <h2 className="srv-title">{service.title}</h2>
+                    </div>
                     <p className="srv-desc">{service.description}</p>
                     <h3 className="srv-included-heading">
                       What&apos;s included?

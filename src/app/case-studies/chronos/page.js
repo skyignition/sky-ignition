@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import MoreCaseStudies from "@/components/MoreCaseStudies";
 import { SvgSprites, Navbar, Footer, ChatWidget } from "@/components";
 
 export default function ChronosCaseStudyPage() {
@@ -798,6 +799,7 @@ export default function ChronosCaseStudyPage() {
         </div>
       </main>
 
+      <MoreCaseStudies />
       <Footer />
       <ChatWidget />
     </>

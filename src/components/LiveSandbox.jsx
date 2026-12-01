@@ -643,11 +643,10 @@ export default function LiveSandbox() {
         <div className="section-header">
           <span className="badge">INTERACTIVE AI DEMOS</span>
           <h2>
-            Don&apos;t Just Take Our Word For It -{" "}
             <span className="serif">Test Our Builds.</span>
           </h2>
           <p className="subtext">
-            We engineer conversion engines, not static templates. Launch our live interactive demos below to experience the exact UX and AI automation we can build for your clients.
+            Test-drive our live interactive demos below to experience the conversion-focused UX and AI automation we build for your clients.
           </p>
         </div>
 

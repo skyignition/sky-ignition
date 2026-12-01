@@ -20,7 +20,7 @@ const SLOPE_OPTIONS = [
 const URGENCY_OPTIONS = [
   { id: "standard", title: "Standard", sub: "1–2 Weeks" },
   { id: "priority", title: "Priority", sub: "3–5 Days" },
-  { id: "emergency", title: "Emergency", sub: "24–48 Hours" },
+  { id: "emergency", title: "Emergency", sub: "24-48 Hours" },
 ];
 
 const TIME_SLOTS = [
@@ -83,7 +83,7 @@ export default function SolarEstimatorPage() {
       max: Math.round(raw * 1.12).toLocaleString(),
       turnaround:
         urgency === "emergency"
-          ? "24–48 hours"
+          ? "24-48 hours"
           : urgency === "priority"
           ? "3–5 days"
           : "1–2 weeks",

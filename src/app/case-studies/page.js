@@ -20,7 +20,7 @@ const CASE_STUDIES = [
     title: "DLUX HAND CAR WASH",
     description:
       "Built a complete modern automotive detailing website from scratch with integrated booking systems, dynamic package menus, premium animations, and a custom operations dashboard.",
-    tags: ["Next.js", "Booking Flow", "Service Menus"],
+    tags: ["React", "Booking Flow", "Service Menus"],
     images: ["/images/dlux1.png", "/images/dlux2.png", "/images/dlux-main.png"],
     embedUrl: "",
   },
@@ -147,12 +147,12 @@ const CASE_STUDIES = [
   {
     id: "ecom-voice-ai",
     num: "12",
-    category: "SaaS & Platforms",
-    kicker: "LIVE VOICE AI & E-COMMERCE CRM • 2026",
-    title: "VELOCE E-COMMERCE CRM & VOICE AI AGENT",
+    category: "E-Commerce",
+    kicker: "LUXURY E-COMMERCE & CONSIGNMENT • 2025",
+    title: "CHRONOS LUXURY TIMEPIECES",
     description:
-      "Autonomous e-commerce customer support agent connected live to an order management CRM, handling real-time delivery dispatch lookups, automated 30-day refunds, spoken voice queries, and manager escalation with direct phone handoff.",
-    tags: ["Voice AI Agent", "Live CRM Lookup", "Automated Refunds"],
+      "Luxury timepiece catalog and consignment storefront engineered with high-resolution gallery views, instant valuation intake, and private collector inquiry flows.",
+    tags: ["Luxury E-Commerce", "Inventory Catalog", "Consignment Flow"],
     images: ["/images/chronos1.png"],
     embedUrl: "",
   },
@@ -160,9 +160,9 @@ const CASE_STUDIES = [
 
 const CASE_STUDY_ROUTES = {
   dlux: "/case-studies/dlux-car-wash",
-  faizanbanks: "/case-studies/faizanbanks",
-  "guaranteed-rent": "/case-studies/guranted-rent",
-  "job-venture": "/case-studies/dejob",
+  faizanbanks: "/case-studies/faizan-banks",
+  "guaranteed-rent": "/case-studies/guaranteed-rent",
+  "job-venture": "/case-studies/job-venture",
   revenue: "/case-studies/revenue-room",
   mindcare: "/case-studies/mind-care-counselling",
   chronos: "/case-studies/chronos",
@@ -171,7 +171,7 @@ const CASE_STUDY_ROUTES = {
   "surface-one": "/case-studies/surface-one-auto-care",
   luxe: "/case-studies/luxe",
   furniro: "/case-studies/furniro",
-  "ecom-voice-ai": "/demos/ecommerce-crm-ai",
+  "ecom-voice-ai": "/case-studies/chronos",
 };
 
 function CaseStudyCard({ study, onOpenPreview }) {

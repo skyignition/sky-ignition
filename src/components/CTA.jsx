@@ -48,7 +48,7 @@ export default function CTA() {
             Have a client project in mind that goes <span className="serif">beyond these demos?</span>
           </h2>
           <p className="subtext">
-            Whether you need a rapid landing page build or a legacy codebase rescue, <strong>send us your brief.</strong> If it lives in the modern web or AI ecosystem, our team will map out the architecture, timeline, and white-label build cost within 24 hours.
+            Send your brief, and we&apos;ll deliver a white-label web or AI architecture, timeline, and quote within 24 hours.
           </p>
           <a href="mailto:hello@skyignitionlabs.com" className="btn btn-primary">
             Scope a project with us

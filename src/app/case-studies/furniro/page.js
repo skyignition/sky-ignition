@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import MoreCaseStudies from "@/components/MoreCaseStudies";
 import { SvgSprites, Navbar, Footer, ChatWidget } from "@/components";
 
 export default function FurniroCaseStudyPage() {
@@ -829,6 +830,7 @@ export default function FurniroCaseStudyPage() {
         </div>
       </main>
 
+      <MoreCaseStudies />
       <Footer />
       <ChatWidget />
     </>

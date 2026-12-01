@@ -523,11 +523,11 @@ export default function CoreSolutions() {
         <div className="section-header">
           <span className="badge">END-TO-END FULFILLMENT</span>
           <h2>
-            Turnkey Technical Solutions You Can{" "}
-            <span className="serif">Confidently Sell</span> to Your Clients.
+            Expand what your agency sells without hiring a single developer{" "}
+            <span className="serif">we&apos;ve got the tech covered.</span>
           </h2>
           <p className="subtext">
-            End-to-end architecture, security audits, and production deployment built to protect your reputation and expand what your agency can deliver.
+            We handle the heavy engineering, security, and launch behind the scenes.
           </p>
         </div>
 

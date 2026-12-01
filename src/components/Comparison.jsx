@@ -520,7 +520,7 @@ export default function Comparison() {
             <span className="serif-italic">Scaling Your Payroll.</span>
           </h2>
           <p className="comp-v2-sub">
-            Hiring in-house developers kills your cash flow, and cheap marketplace freelancers disappear mid-project. We built the middle ground.
+            Your white-label engineering partner delivering secure, scalable builds on schedule.
           </p>
         </div>
 

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import MoreCaseStudies from "@/components/MoreCaseStudies";
 import { SvgSprites, Navbar, Footer, ChatWidget } from "@/components";
 
 export default function DluxCaseStudyPage() {
@@ -1732,7 +1733,7 @@ export default function DluxCaseStudyPage() {
               </h3>
               <p>
                 Talk directly with Faizan &amp; Talha at Sky Ignition Labs. We engineer
-                production Next.js websites, high-ticket booking funnels, and custom
+                production React websites, high-ticket booking funnels, and custom
                 web platforms under your agency brand.
               </p>
               <div className="dlux-cta-btn-row">
@@ -1752,6 +1753,7 @@ export default function DluxCaseStudyPage() {
         </div>
       </main>
 
+      <MoreCaseStudies />
       <Footer />
       <ChatWidget />
     </>

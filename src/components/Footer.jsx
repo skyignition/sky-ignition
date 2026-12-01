@@ -86,6 +86,14 @@ export default function Footer() {
               transform: translateY(-2px);
               box-shadow: 0 6px 18px rgba(255, 69, 51, 0.35);
             }
+            .footer-legal-link {
+              color: rgba(255, 255, 255, 0.6);
+              text-decoration: none;
+              transition: color 0.18s ease;
+            }
+            .footer-legal-link:hover {
+              color: #ffffff;
+            }
           `,
         }}
       />
@@ -150,10 +158,10 @@ export default function Footer() {
         <div className="footer-bottom">
           <span>© 2026 Sky Ignition Labs. All rights reserved.</span>
           <span style={{ display: "inline-flex", alignItems: "center", gap: "16px", flexWrap: "wrap" }}>
-            <Link href="/privacy-policy" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none" }}>
+            <Link href="/privacy-policy" className="footer-legal-link">
               Privacy Policy
             </Link>
-            <Link href="/terms" style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none" }}>
+            <Link href="/terms" className="footer-legal-link">
               Terms &amp; Conditions
             </Link>
             <span>Built in Karachi by Faizan &amp; Talha.</span>

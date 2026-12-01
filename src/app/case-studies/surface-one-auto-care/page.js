@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import MoreCaseStudies from "@/components/MoreCaseStudies";
 import { SvgSprites, Navbar, Footer, ChatWidget } from "@/components";
 
 export default function SurfaceOneAutoCareCaseStudyPage() {
@@ -46,8 +47,8 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
           dangerouslySetInnerHTML={{
             __html: `
               .so-page {
-                background: #ffffff;
-                color: #050505;
+                background: #000000;
+                color: #ffffff;
                 font-family: var(--font-main), 'Satoshi', sans-serif;
                 min-height: 100vh;
                 padding-top: 130px;
@@ -63,7 +64,7 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
                 display: inline-flex;
                 align-items: center;
                 gap: 9px;
-                color: #555555;
+                color: rgba(255, 255, 255, 0.65);
                 text-decoration: none;
                 font-size: 14px;
                 font-weight: 600;
@@ -76,7 +77,7 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
               .so-hero-frame {
                 border-radius: 24px;
                 background: #050505;
-                border: 1px solid rgba(5, 5, 5, 0.15);
+                border: 1px solid rgba(255, 255, 255, 0.12);
                 overflow: hidden;
                 box-shadow: 0 24px 60px rgba(5, 5, 5, 0.15);
               }
@@ -101,14 +102,14 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
                 grid-template-columns: 1fr 1fr;
                 gap: 36px;
                 padding: 80px 0 60px;
-                border-bottom: 1px solid #e5e5e5;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
               }
               .so-split-col {
                 display: flex;
                 flex-direction: column;
                 gap: 16px;
-                background: #fafafa;
-                border: 1px solid #ebebeb;
+                background: #0d0e12;
+                border: 1px solid rgba(255, 255, 255, 0.1);
                 border-radius: 20px;
                 padding: 36px 32px;
               }
@@ -123,20 +124,20 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
                 color: #f10309;
               }
               .so-col-kicker.solution {
-                color: #050505;
+                color: #ffffff;
               }
               .so-col-title {
                 font-size: clamp(26px, 3.2vw, 36px);
                 font-weight: 800;
                 letter-spacing: -0.03em;
                 line-height: 1.15;
-                color: #050505;
+                color: #ffffff;
                 margin: 0;
               }
               .so-col-body {
                 font-size: 15.5px;
                 line-height: 1.65;
-                color: #555555;
+                color: rgba(255, 255, 255, 0.65);
                 margin: 0;
               }
 
@@ -146,11 +147,11 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
                 grid-template-columns: repeat(3, 1fr);
                 gap: 24px;
                 padding: 60px 0;
-                border-bottom: 1px solid #e5e5e5;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
               }
               .so-feature-card {
-                background: #ffffff;
-                border: 1px solid #e5e5e5;
+                background: #000000;
+                border: 1px solid rgba(255, 255, 255, 0.1);
                 border-radius: 18px;
                 padding: 28px;
                 display: flex;
@@ -178,27 +179,27 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
               .so-feat-title {
                 font-size: 18px;
                 font-weight: 700;
-                color: #050505;
+                color: #ffffff;
                 margin: 0;
               }
               .so-feat-desc {
                 font-size: 14px;
                 line-height: 1.6;
-                color: #555555;
+                color: rgba(255, 255, 255, 0.65);
                 margin: 0;
               }
 
               /* Brand System Spec Section */
               .so-spec-section {
                 padding: 70px 0;
-                border-bottom: 1px solid #e5e5e5;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
               }
               .so-spec-topbar {
                 display: flex;
                 align-items: flex-end;
                 justify-content: space-between;
                 margin-bottom: 36px;
-                border-bottom: 2px solid #050505;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.16);
                 padding-bottom: 16px;
               }
               .so-spec-kicker {
@@ -212,13 +213,13 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
               .so-spec-title {
                 font-size: clamp(24px, 2.8vw, 36px);
                 font-weight: 800;
-                color: #050505;
+                color: #ffffff;
                 margin: 0;
               }
               .so-spec-type {
                 font-family: monospace;
                 font-size: 12px;
-                color: #555555;
+                color: rgba(255, 255, 255, 0.65);
               }
               .so-swatch-list {
                 display: flex;
@@ -229,8 +230,8 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
                 display: grid;
                 grid-template-columns: 180px 1fr;
                 gap: 32px;
-                background: #fafafa;
-                border: 1px solid #ebebeb;
+                background: #0d0e12;
+                border: 1px solid rgba(255, 255, 255, 0.1);
                 border-radius: 18px;
                 padding: 26px;
                 align-items: center;
@@ -244,7 +245,7 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
               .so-swatch-name {
                 font-size: 19px;
                 font-weight: 800;
-                color: #050505;
+                color: #ffffff;
                 margin-right: 10px;
               }
               .so-swatch-role {
@@ -256,7 +257,7 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
               .so-swatch-desc {
                 font-size: 14px;
                 line-height: 1.6;
-                color: #555555;
+                color: rgba(255, 255, 255, 0.65);
                 margin: 10px 0 14px;
               }
               .so-swatch-specs-grid {
@@ -264,8 +265,8 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
                 grid-template-columns: repeat(3, 1fr);
                 gap: 14px;
                 padding: 12px 16px;
-                background: #ffffff;
-                border: 1px solid #ebebeb;
+                background: #000000;
+                border: 1px solid rgba(255, 255, 255, 0.1);
                 border-radius: 10px;
               }
               .so-spec-label {
@@ -278,13 +279,13 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
                 font-family: monospace;
                 font-size: 13px;
                 font-weight: 700;
-                color: #050505;
+                color: #ffffff;
               }
 
               /* Gallery Section */
               .so-gallery-section {
                 padding: 80px 0;
-                border-bottom: 1px solid #e5e5e5;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
               }
               .so-gallery-topbar {
                 display: flex;
@@ -303,7 +304,7 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
               .so-sec-title {
                 font-size: clamp(26px, 3.2vw, 38px);
                 font-weight: 800;
-                color: #050505;
+                color: #ffffff;
                 margin: 4px 0 0 0;
               }
               .so-gallery-ctrls {
@@ -316,7 +317,7 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
                 border-radius: 12px;
                 background: #f1f1f1;
                 border: 1px solid #d5d5d5;
-                color: #050505;
+                color: #ffffff;
                 font-size: 20px;
                 font-weight: 700;
                 display: flex;
@@ -331,8 +332,8 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
                 border-color: #f10309;
               }
               .so-gallery-stage {
-                background: #fafafa;
-                border: 1px solid #ebebeb;
+                background: #0d0e12;
+                border: 1px solid rgba(255, 255, 255, 0.1);
                 border-radius: 20px;
                 overflow: hidden;
               }
@@ -351,7 +352,7 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
               }
               .so-gallery-caption {
                 padding: 24px 30px;
-                background: #ffffff;
+                background: #000000;
                 border-top: 1px solid #ebebeb;
                 display: flex;
                 align-items: center;
@@ -360,12 +361,12 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
               .so-gallery-info h4 {
                 font-size: 17px;
                 font-weight: 700;
-                color: #050505;
+                color: #ffffff;
                 margin: 0 0 4px 0;
               }
               .so-gallery-info p {
                 font-size: 14px;
-                color: #555555;
+                color: rgba(255, 255, 255, 0.65);
                 margin: 0;
               }
               .so-gallery-counter {
@@ -678,6 +679,7 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
         </div>
       </main>
 
+      <MoreCaseStudies />
       <Footer />
       <ChatWidget />
     </>
