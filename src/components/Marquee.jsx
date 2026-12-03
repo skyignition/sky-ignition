@@ -52,15 +52,6 @@ export default function Marquee() {
       ),
     },
     {
-      name: "Shadcn UI",
-      svg: (
-        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
-          <line x1="19.5" y1="12" x2="12" y2="19.5" />
-          <line x1="18" y1="3.75" x2="3.75" y2="18" />
-        </svg>
-      ),
-    },
-    {
       name: "Vanilla CSS",
       svg: (
         <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor">
@@ -101,10 +92,18 @@ export default function Marquee() {
       ),
     },
     {
-      name: "Firebase",
+      name: "Supabase",
       svg: (
         <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-          <path d="M3.89 15.673L6.255.461A.542.542 0 0 1 7.27.289L9.813 5.06 3.89 15.673zm16.795 3.691L18.433 5.365a.543.543 0 0 0-.918-.295l-14.2 14.294 7.857 4.428a1.62 1.62 0 0 0 1.587 0l7.926-4.428zM14.3 7.148l-1.82-3.482a.542.542 0 0 0-.96 0L3.53 17.984 14.3 7.148z" />
+          <path d="M13.5 2L4.5 13.5h7.2L10.5 22l9-11.5h-7.2L13.5 2z" />
+        </svg>
+      ),
+    },
+    {
+      name: "Airtable",
+      svg: (
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+          <path d="M11.3 2.3L2.5 5.8c-.4.2-.4.7 0 .9l8.8 3.5c.4.2.9.2 1.4 0l8.8-3.5c.4-.2.4-.7 0-.9L12.7 2.3c-.5-.2-1-.2-1.4 0zM2.2 8.7v8.2c0 .4.3.7.7.6l8-3.1V11.8L2.2 8.7zm19.6 0l-8.7 3.1v2.6l8 3.1c.4.1.7-.2.7-.6V8.7z" />
         </svg>
       ),
     },
@@ -141,14 +140,6 @@ export default function Marquee() {
       svg: (
         <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
           <path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" />
-        </svg>
-      ),
-    },
-    {
-      name: "Lovable",
-      svg: (
-        <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor">
-          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
         </svg>
       ),
     },
@@ -331,7 +322,7 @@ export default function Marquee() {
           `,
         }}
       />
-      <p className="marquee-title">Powered by industry-standard modern technology:</p>
+      <p className="marquee-title">Built With Modern Production Tech</p>
       <div className="marquee-mask">
         <div className="marquee-track">
           {techLogos.map((tech, idx) => (

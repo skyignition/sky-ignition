@@ -13,9 +13,9 @@ export default function ChronosCaseStudyPage() {
   const galleryImages = [
     {
       src: "/images/chronos1.png",
-      title: "Chronos Luxury Timepiece Vault & Consignment Storefront",
+      title: "Chronos: Luxury Watch & Consignment Storefront",
       caption:
-        "High-net-worth luxury watch e-commerce experience featuring #e84135 signature red CTAs on a #0d0c0c deep obsidian canvas.",
+        "Dark-mode e-commerce concept featuring #E84135 primary CTAs, interactive product galleries, and a #0D0C0C obsidian canvas.",
     },
     {
       src: "/images/chronos-main.png",
@@ -570,24 +570,56 @@ export default function ChronosCaseStudyPage() {
             </div>
           </section>
 
+          <div style={{ marginBottom: "36px", textAlign: "left" }}>
+            <div
+              style={{
+                fontFamily: "monospace",
+                fontSize: "11.5px",
+                fontWeight: 700,
+                letterSpacing: "0.1em",
+                color: "#E84135",
+                textTransform: "uppercase",
+                marginBottom: "10px",
+              }}
+            >
+              CONCEPT BUILD • LUXURY E-COMMERCE STOREFRONT
+            </div>
+            <h1
+              style={{
+                fontSize: "clamp(32px, 4.4vw, 50px)",
+                fontWeight: 700,
+                letterSpacing: "-0.03em",
+                lineHeight: 1.1,
+                color: "#ffffff",
+                margin: "0 0 12px 0",
+                textAlign: "left",
+              }}
+            >
+              Chronos
+            </h1>
+            <p
+              style={{
+                fontSize: "16px",
+                lineHeight: 1.65,
+                color: "rgba(255, 255, 255, 0.78)",
+                maxWidth: "760px",
+                margin: 0,
+              }}
+            >
+              Built in-house as a UI and engineering concept for luxury watch retailers and consignment dealers, showing how we build fast, dark-mode e-commerce storefronts without relying on cluttered templates.
+            </p>
+          </div>
+
           {/* ========================================================
               SECTION 2: THE VISION
              ======================================================== */}
           <section className="ch-vision-section">
-            <div className="ch-col-kicker">THE VISION</div>
-            <h1 className="ch-vision-title">
-              Timeless Elegance Meets Modern E-Commerce
-            </h1>
+            <div className="ch-col-kicker">THE CONCEPT</div>
+            <h2 className="ch-vision-title" style={{ textAlign: "left" }}>
+              A DARK-MODE STOREFRONT FOR LUXURY TIMEPIECES.
+            </h2>
             <p className="ch-vision-body">
-              I designed and engineered this digital storefront specifically for
-              high-end luxury watch sellers. The goal was to break away from
-              traditional, cluttered retail templates and create an immersive,
-              premium experience. Utilizing a bold #e84135 primary red to draw
-              focus to calls-to-action against a sleek, deep #0d0c0c dark
-              background, the interface exudes exclusivity. It allows the
-              intricate details of premium timepieces to shine through
-              high-definition visual layouts and seamless interactive product
-              galleries.
+              We built Chronos as an in-house e-commerce concept for high-end watch retailers and consignment dealers. Most luxury retail templates feel cluttered and slow, burying the product behind generic grids. We designed a clean, dark-mode storefront on a deep #0D0C0C canvas with sharp #E84135 red accents, keeping product photography front and center with fast, interactive galleries and clear purchase paths.
             </p>
           </section>
 
@@ -621,15 +653,12 @@ export default function ChronosCaseStudyPage() {
                       </span>
                     </div>
                     <p className="ch-swatch-desc">
-                      A bold #e84135 primary red that serves to immediately draw
-                      attention against the dark background. It energizes the
-                      luxury shopping experience and drives focus directly to
-                      add-to-cart actions.
+                      A sharp, high-contrast red used sparingly against the dark canvas to pull attention straight to primary calls-to-action, active filters, and add-to-cart buttons.
                     </p>
                     <div className="ch-swatch-specs-grid">
                       <div className="ch-spec-item">
                         <span className="ch-spec-label">HEX CODE</span>
-                        <span className="ch-spec-value">#e84135</span>
+                        <span className="ch-spec-value">#E84135</span>
                       </div>
                       <div className="ch-spec-item">
                         <span className="ch-spec-label">RGB SPEC</span>
@@ -641,9 +670,7 @@ export default function ChronosCaseStudyPage() {
                       </div>
                     </div>
                     <div className="ch-swatch-apps">
-                      <strong>APPLICATIONS:</strong> High-converting CTAs,
-                      active highlights, key brand accents, and dynamic
-                      triggers.
+                      <strong>APPLICATIONS:</strong> Primary CTA buttons, active highlights, key brand accents, and interactive states.
                     </div>
                   </div>
                 </div>
@@ -665,15 +692,12 @@ export default function ChronosCaseStudyPage() {
                       </span>
                     </div>
                     <p className="ch-swatch-desc">
-                      A sophisticated, deep #0d0c0c dark tone that forms the
-                      luxurious backbone of the interface. It allows the
-                      intricate metallic and glass details of premium watches to
-                      stand out magnificently.
+                      A deep near-black background that anchors the layout and lets metallic finishes, watch dials, and product photography stand out cleanly without visual clutter.
                     </p>
                     <div className="ch-swatch-specs-grid">
                       <div className="ch-spec-item">
                         <span className="ch-spec-label">HEX CODE</span>
-                        <span className="ch-spec-value">#0d0c0c</span>
+                        <span className="ch-spec-value">#0D0C0C</span>
                       </div>
                       <div className="ch-spec-item">
                         <span className="ch-spec-label">RGB SPEC</span>
@@ -685,8 +709,7 @@ export default function ChronosCaseStudyPage() {
                       </div>
                     </div>
                     <div className="ch-swatch-apps">
-                      <strong>APPLICATIONS:</strong> Primary background canvas,
-                      structural cards, and high-contrast foundations.
+                      <strong>APPLICATIONS:</strong> Primary page background, product cards, and dark layout containers.
                     </div>
                   </div>
                 </div>
@@ -768,34 +791,6 @@ export default function ChronosCaseStudyPage() {
             </div>
           </section>
 
-          {/* ========================================================
-              SECTION 5: BOTTOM ORB CTA BANNER
-             ======================================================== */}
-          <section className="ch-bottom-cta">
-            <div className="ch-bottom-cta-inner">
-              <h3>
-                Need a High-Converting Engine Like This For{" "}
-                <span className="serif-italic">Your Clients?</span>
-              </h3>
-              <p>
-                Talk directly with Faizan &amp; Talha at Sky Ignition Labs. We
-                engineer production Next.js websites, luxury e-commerce
-                storefronts, and custom web platforms under your agency brand.
-              </p>
-              <div className="ch-cta-btn-row">
-                <Link href="/#contact" className="ch-primary-cta">
-                  <span>Book a 30-Minute Partner Call</span>
-                  <span>→</span>
-                </Link>
-                <Link href="/case-studies" className="ch-secondary-cta">
-                  <span>Explore More Case Studies</span>
-                </Link>
-              </div>
-            </div>
-            <div className="glow-box">
-              <div className="glow-layer glow-1" />
-            </div>
-          </section>
         </div>
       </main>
 

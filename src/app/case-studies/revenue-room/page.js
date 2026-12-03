@@ -13,9 +13,9 @@ export default function RevenueRoomCaseStudyPage() {
   const galleryImages = [
     {
       src: "/images/revenue1.png",
-      title: "Revenue Room Digital Growth & Performance Agency",
+      title: "Revenue Room: Digital Growth & Performance Agency",
       caption:
-        "High-converting agency platform featuring electric volt lime (#d8fc4d) accents, dedicated individual service pages, and instant consultation intake.",
+        "Dark-mode agency website featuring electric volt lime (#D8FC4D) accents, dedicated service pages, and a direct consultation intake flow.",
     },
   ];
 
@@ -144,6 +144,7 @@ export default function RevenueRoomCaseStudyPage() {
                 background: #d8fc4d;
               }
               .rr-col-title {
+                text-align: left;
                 font-size: clamp(28px, 3.2vw, 42px);
                 font-weight: 800;
                 letter-spacing: -0.025em;
@@ -344,6 +345,7 @@ export default function RevenueRoomCaseStudyPage() {
                 display: block;
               }
               .rr-sec-title {
+                text-align: left;
                 font-size: clamp(30px, 3.6vw, 46px);
                 font-weight: 800;
                 letter-spacing: -0.025em;
@@ -748,12 +750,7 @@ export default function RevenueRoomCaseStudyPage() {
                 THE CORE PROBLEM.
               </h2>
               <p className="rr-col-body">
-                Ryan, the former owner of Dlux Hand Car Wash, sold his detailing
-                business and wanted to launch a full-service digital marketing
-                agency. Starting from scratch in a competitive agency market, he
-                needed a high-converting, authoritative web presence that
-                immediately communicated credibility and clearly broke down each
-                growth service on its own dedicated page.
+                After selling Dlux Hand Car Wash, Ryan came back to us to launch his next venture: a full-service digital marketing agency. Starting from scratch in a crowded market, he needed a sharp, credible website that clearly explained each service on its own dedicated page and gave prospective clients a direct path to book a strategy call.
               </p>
             </div>
 
@@ -766,35 +763,72 @@ export default function RevenueRoomCaseStudyPage() {
                 THE SOLUTION.
               </h2>
               <p className="rr-col-body">
-                I engineered a bold, conversion-first agency platform built on a
-                deep obsidian dark canvas (
+                We built a bold, dark-mode agency site anchored in deep obsidian (
                 <span className="rr-inline-badge">
                   <span
                     className="rr-inline-color-box"
                     style={{ background: "#0c0d0d", border: "1px solid #444" }}
                   />
-                  #0c0d0d
+                  #0C0D0D
                 </span>
-                ), paired with high-energy electric volt lime (
+                ), paired with electric volt lime (
                 <span className="rr-inline-badge">
                   <span
                     className="rr-inline-color-box"
                     style={{ background: "#d8fc4d" }}
                   />
-                  #d8fc4d
+                  #D8FC4D
                 </span>
-                ) for primary CTAs and clean neutral gray (
+                ) for primary calls-to-action and neutral gray (
                 <span className="rr-inline-badge">
                   <span
                     className="rr-inline-color-box"
                     style={{ background: "#9d9d9e" }}
                   />
-                  #9d9d9e
+                  #9D9D9E
                 </span>
-                ) for crisp readability. Every agency offering was structured
-                into dedicated individual service pages explaining the exact
-                deliverables, ROI mechanics, and consultation pathways.
+                ) for clean readability. Every offering was given its own dedicated service page breaking down deliverables, how results are tracked, and clear next steps for booking a consultation.
               </p>
+
+              <div
+                style={{
+                  marginTop: "18px",
+                  padding: "14px 16px",
+                  borderRadius: "10px",
+                  background: "rgba(255, 255, 255, 0.03)",
+                  border: "1px solid rgba(255, 255, 255, 0.1)",
+                  fontSize: "13.5px",
+                  lineHeight: 1.6,
+                  color: "rgba(255, 255, 255, 0.78)",
+                }}
+              >
+                <strong style={{ color: "#ffffff" }}>Live Build Note:</strong> This website was previously hosted on{" "}
+                <a
+                  href="https://www.revenueroomdigital.com.au/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    color: "#d8fc4d",
+                    fontWeight: 600,
+                    textDecoration: "underline",
+                  }}
+                >
+                  https://www.revenueroomdigital.com.au/
+                </a>{" "}
+                and was moved back to Vercel per the client&apos;s request. You can still explore our live build here:{" "}
+                <a
+                  href="https://revenue-room.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    color: "#d8fc4d",
+                    fontWeight: 600,
+                    textDecoration: "underline",
+                  }}
+                >
+                  https://revenue-room.vercel.app/
+                </a>
+              </div>
             </div>
           </section>
 
@@ -826,14 +860,12 @@ export default function RevenueRoomCaseStudyPage() {
                       </span>
                     </div>
                     <p className="rr-swatch-desc">
-                      A high-voltage, performance-driven lime accent engineered
-                      to command immediate visual attention and drive decisive
-                      action on primary agency CTAs and conversion triggers.
+                      A high-contrast lime accent used sparingly across primary buttons, active states, and key metrics so visitors know immediately where to click.
                     </p>
                     <div className="rr-swatch-specs-grid">
                       <div className="rr-spec-item">
                         <span className="rr-spec-label">HEX CODE</span>
-                        <span className="rr-spec-value">#d8fc4d</span>
+                        <span className="rr-spec-value">#D8FC4D</span>
                       </div>
                       <div className="rr-spec-item">
                         <span className="rr-spec-label">RGB SPEC</span>
@@ -845,9 +877,7 @@ export default function RevenueRoomCaseStudyPage() {
                       </div>
                     </div>
                     <div className="rr-swatch-apps">
-                      <strong>APPLICATIONS:</strong> Primary CTA buttons,
-                      active navigation highlights, ROI telemetry badges, and
-                      key conversion accents.
+                      <strong>APPLICATIONS:</strong> Primary CTA buttons, active navigation highlights, performance badges, and key accents.
                     </div>
                   </div>
                 </div>
@@ -869,14 +899,12 @@ export default function RevenueRoomCaseStudyPage() {
                       </span>
                     </div>
                     <p className="rr-swatch-desc">
-                      A refined, near-black obsidian surface that anchors the
-                      agency&apos;s dark-mode aesthetic, giving white headlines
-                      and volt lime accents maximum contrast.
+                      A near-black base that anchors the dark-mode layout, giving white headings and volt lime buttons crisp visual separation.
                     </p>
                     <div className="rr-swatch-specs-grid">
                       <div className="rr-spec-item">
                         <span className="rr-spec-label">HEX CODE</span>
-                        <span className="rr-spec-value">#0c0d0d</span>
+                        <span className="rr-spec-value">#0C0D0D</span>
                       </div>
                       <div className="rr-spec-item">
                         <span className="rr-spec-label">RGB SPEC</span>
@@ -888,9 +916,7 @@ export default function RevenueRoomCaseStudyPage() {
                       </div>
                     </div>
                     <div className="rr-swatch-apps">
-                      <strong>APPLICATIONS:</strong> Global page canvas,
-                      service card surfaces, section containers, and header
-                      backdrops.
+                      <strong>APPLICATIONS:</strong> Global page background, service card surfaces, section containers, and header backdrops.
                     </div>
                   </div>
                 </div>
@@ -911,14 +937,12 @@ export default function RevenueRoomCaseStudyPage() {
                       </span>
                     </div>
                     <p className="rr-swatch-desc">
-                      A balanced neutral gray calibrated for long-form service
-                      explanations and supporting copy, keeping crisp white
-                      headings dominant without eye strain.
+                      A balanced neutral gray used for service descriptions and supporting copy, keeping white headings dominant and longer sections comfortable to read.
                     </p>
                     <div className="rr-swatch-specs-grid">
                       <div className="rr-spec-item">
                         <span className="rr-spec-label">HEX CODE</span>
-                        <span className="rr-spec-value">#9d9d9e</span>
+                        <span className="rr-spec-value">#9D9D9E</span>
                       </div>
                       <div className="rr-spec-item">
                         <span className="rr-spec-label">RGB SPEC</span>
@@ -930,8 +954,7 @@ export default function RevenueRoomCaseStudyPage() {
                       </div>
                     </div>
                     <div className="rr-swatch-apps">
-                      <strong>APPLICATIONS:</strong> Service descriptions,
-                      secondary metadata, spec labels, and subtle divider copy.
+                      <strong>APPLICATIONS:</strong> Service descriptions, secondary metadata, spec labels, and subtle dividers.
                     </div>
                   </div>
                 </div>
@@ -962,8 +985,7 @@ export default function RevenueRoomCaseStudyPage() {
                 <div className="rr-feat-info">
                   <h3 className="rr-feat-title">DEDICATED SERVICE PAGES</h3>
                   <p className="rr-feat-desc">
-                    Individualized pages breaking down each digital marketing
-                    service, scope, and expected client outcome clearly.
+                    Individual pages breaking down each digital marketing service, deliverables, and expected outcomes clearly.
                   </p>
                 </div>
               </div>
@@ -979,10 +1001,9 @@ export default function RevenueRoomCaseStudyPage() {
                   </div>
                 </div>
                 <div className="rr-feat-info">
-                  <h3 className="rr-feat-title">VOLT LIME CONVERSION SYSTEM</h3>
+                  <h3 className="rr-feat-title">VOLT LIME CTA SYSTEM</h3>
                   <p className="rr-feat-desc">
-                    High-contrast #d8fc4d primary CTAs on #0c0d0d dark surfaces
-                    engineered to maximize consultation clicks.
+                    High-contrast #D8FC4D primary buttons on #0C0D0D dark surfaces designed to keep consultation links front and center.
                   </p>
                 </div>
               </div>
@@ -998,10 +1019,9 @@ export default function RevenueRoomCaseStudyPage() {
                   </div>
                 </div>
                 <div className="rr-feat-info">
-                  <h3 className="rr-feat-title">INTERACTIVE ROAS TELEMETRY</h3>
+                  <h3 className="rr-feat-title">PERFORMANCE &amp; ROAS METRICS</h3>
                   <p className="rr-feat-desc">
-                    Live performance marketing metrics and growth indicators
-                    demonstrating agency ROI upfront.
+                    Clean metric blocks showcasing ad performance and growth numbers upfront to back up the agency&apos;s positioning.
                   </p>
                 </div>
               </div>
@@ -1022,8 +1042,7 @@ export default function RevenueRoomCaseStudyPage() {
                 <div className="rr-feat-info">
                   <h3 className="rr-feat-title">THREE-TIER ENGAGEMENT FUNNEL</h3>
                   <p className="rr-feat-desc">
-                    Structured pathways for Agency retainers, Growth Courses,
-                    and 1-on-1 Advisory inquiries.
+                    Clear pathways separating agency retainers, growth courses, and 1-on-1 advisory inquiries.
                   </p>
                 </div>
               </div>
@@ -1042,10 +1061,9 @@ export default function RevenueRoomCaseStudyPage() {
                   </div>
                 </div>
                 <div className="rr-feat-info">
-                  <h3 className="rr-feat-title">INSTANT CONSULTATION INTAKE</h3>
+                  <h3 className="rr-feat-title">DIRECT CONSULTATION INTAKE</h3>
                   <p className="rr-feat-desc">
-                    Frictionless booking flow qualifying prospective clients
-                    before scheduling strategy calls.
+                    A straightforward booking flow that qualifies prospective clients before they land on the calendar.
                   </p>
                 </div>
               </div>
@@ -1063,10 +1081,9 @@ export default function RevenueRoomCaseStudyPage() {
                   </div>
                 </div>
                 <div className="rr-feat-info">
-                  <h3 className="rr-feat-title">HIGH-SPEED NEXT.JS ARCHITECTURE</h3>
+                  <h3 className="rr-feat-title">FAST NEXT.JS ARCHITECTURE</h3>
                   <p className="rr-feat-desc">
-                    Instantaneous page transitions and responsive layouts
-                    calibrated for desktop and mobile decision-makers.
+                    Quick page transitions and responsive layouts built to load cleanly on both desktop and mobile.
                   </p>
                 </div>
               </div>
@@ -1077,29 +1094,15 @@ export default function RevenueRoomCaseStudyPage() {
               <span className="rr-outcome-kicker">RESULTS &amp; IMPACT</span>
               <h3 className="rr-outcome-title">THE STRATEGIC OUTCOME</h3>
               <p className="rr-outcome-desc">
-                Ryan successfully transitioned from selling his car detailing
-                business to launching a credible, high-converting digital
-                marketing agency. With dedicated service pages explaining every
-                offering and a sharp volt-lime conversion system, Revenue Room
-                immediately positioned itself as a serious growth partner.
+                Ryan went from exiting his car detailing business to launching a credible digital marketing agency from day one. With dedicated pages spelling out every service and a clear consultation intake flow, Revenue Room launched with a storefront built to win serious retainer clients.
               </p>
 
               <div className="rr-outcome-pills">
-                <span className="rr-outcome-pill">
-                  AGENCY LAUNCH ARCHITECTURE
-                </span>
-                <span className="rr-outcome-pill">
-                  DEDICATED SERVICE PAGES
-                </span>
-                <span className="rr-outcome-pill">
-                  HIGH-CONVERTING CTA SYSTEM
-                </span>
-                <span className="rr-outcome-pill">
-                  OBSIDIAN &amp; VOLT LIME UI
-                </span>
-                <span className="rr-outcome-pill">
-                  CONSULTATION INTAKE FUNNEL
-                </span>
+                <span className="rr-outcome-pill">AGENCY LAUNCH</span>
+                <span className="rr-outcome-pill">DEDICATED SERVICE PAGES</span>
+                <span className="rr-outcome-pill">NEXT.JS ARCHITECTURE</span>
+                <span className="rr-outcome-pill">OBSIDIAN &amp; VOLT LIME UI</span>
+                <span className="rr-outcome-pill">CONSULTATION INTAKE FUNNEL</span>
               </div>
             </div>
           </section>
@@ -1178,34 +1181,6 @@ export default function RevenueRoomCaseStudyPage() {
             </div>
           </section>
 
-          {/* ========================================================
-              SECTION 6: BOTTOM ORB CTA BANNER
-             ======================================================== */}
-          <section className="rr-bottom-cta">
-            <div className="rr-bottom-cta-inner">
-              <h3>
-                Need a High-Converting Engine Like This For{" "}
-                <span className="serif-italic">Your Clients?</span>
-              </h3>
-              <p>
-                Talk directly with Faizan &amp; Talha at Sky Ignition Labs. We
-                engineer production Next.js websites, agency platforms, and
-                custom conversion funnels under your brand.
-              </p>
-              <div className="rr-cta-btn-row">
-                <Link href="/#contact" className="rr-primary-cta">
-                  <span>Book a 30-Minute Partner Call</span>
-                  <span>→</span>
-                </Link>
-                <Link href="/case-studies" className="rr-secondary-cta">
-                  <span>Explore More Case Studies</span>
-                </Link>
-              </div>
-            </div>
-            <div className="glow-box">
-              <div className="glow-layer glow-1" />
-            </div>
-          </section>
         </div>
       </main>
 

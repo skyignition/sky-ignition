@@ -19,7 +19,7 @@ const CASE_STUDIES = [
     kicker: "FRONT END DEVELOPMENT • 2025",
     title: "DLUX HAND CAR WASH",
     description:
-      "Automotive detailing site with integrated booking, dynamic package menus, and a custom operations dashboard.",
+      "Built from scratch with online booking, interactive detailing menus, and fast mobile load times.",
     tags: ["React", "Booking Flow", "Service Menus"],
     images: ["/images/dlux1.png", "/images/dlux2.png", "/images/dlux-main.png"],
     embedUrl: "",
@@ -31,7 +31,7 @@ const CASE_STUDIES = [
     kicker: "FULL-STACK WEB PLATFORM • 2026",
     title: "FAIZANBANKS MENTORSHIP",
     description:
-      "Trading mentorship platform with session intake booking, an interactive chart archive, and video testimonials.",
+      "Mentorship platform searchable trade archives, and direct enrollment.",
     tags: ["HTML / Custom UI", "Intake Funnel", "Branded Email Alerts"],
     images: ["/images/faizanbanks.png", "/images/faizanbanks-main.png"],
     embedUrl: "https://www.faizanbanks.com/",
@@ -41,11 +41,11 @@ const CASE_STUDIES = [
     num: "03",
     category: "Booking & Funnels",
     kicker: "AI QUALIFICATION FUNNEL • 2026",
-    title: "GUARANTEED RENT",
+    title: "PROPERTYLEAD AI",
     description:
-      "Multi-step AI qualification funnel for London landlords verifying rent eligibility and showcasing payout proof.",
+      "Automated AI intake flow that qualifies landlords, collects property details, and books valuation calls.",
     tags: ["Multi-Step Funnel", "AI Lead Scoring", "Lead Capture"],
-    images: ["/images/almass1.png", "/images/almass2.png", "/images/almass3.png", "/images/almass-valuation-result.png"],
+    images: ["/images/property-lead-ai-1.png", "/images/property-lead-ai-2.png", "/images/property-lead-ai-3.png", "/images/property-lead-ai-valuation-result.png"],
     embedUrl: "",
   },
   {
@@ -55,9 +55,9 @@ const CASE_STUDIES = [
     kicker: "NEXT.JS + SUPABASE • 2025",
     title: "JOB-VENTURE FULLSTACK",
     description:
-      "Full-stack talent marketplace on Next.js and Supabase with faceted job filtering and a custom Admin Dashboard.",
+      "Two-sided job board with real-time filtering, employer dashboards, and applicant tracking.",
     tags: ["Next.js", "Supabase", "Admin Dashboard"],
-    images: ["/images/dejob1.png", "/images/dejob2.png", "/images/dejob-main.png"],
+    images: ["/images/job-venture-1.png", "/images/job-venture-2.png", "/images/job-venture-main.png"],
     embedUrl: "https://job-venture-fullstack.vercel.app/",
   },
   {
@@ -67,8 +67,8 @@ const CASE_STUDIES = [
     kicker: "AGENCY GROWTH PLATFORM • 2026",
     title: "REVENUE ROOM",
     description:
-      "Performance marketing platform with live ROAS metrics, three-tier engagement funnels, and instant booking.",
-    tags: ["Agency Funnel", "Interactive Telemetry", "Conversion UI"],
+      "High-speed agency site with clear service breakdowns, case study pages, and lead capture flows.",
+    tags: ["Agency Funnel", "Blog Pages", "Conversion UI"],
     images: ["/images/revenue1.png"],
     embedUrl: "",
   },
@@ -79,7 +79,7 @@ const CASE_STUDIES = [
     kicker: "HEALTHCARE & BOOKING • 2025",
     title: "MINDCARE THERAPY",
     description:
-      "HIPAA-conscious therapy platform with specialty pathways, confidential session booking, and trust-first UX.",
+      "Accessible therapy website with clear service pages, client intake forms, and direct session scheduling.",
     tags: ["Healthcare UI", "Session Booking", "Conversion Copy"],
     images: ["/images/mindcare1.png", "/images/mindcare-main.png"],
     embedUrl: "",
@@ -91,8 +91,8 @@ const CASE_STUDIES = [
     kicker: "LUXURY E-COMMERCE • 2025",
     title: "CHRONOS TIMEPIECES",
     description:
-      "Luxury watch vault and consignment storefront with curated inventory filtering and instant valuation intake.",
-    tags: ["Luxury Commerce", "Inventory UI", "Consignment Flow"],
+      "Custom watch storefront with filterable stock, direct and fast high-res galleries.",
+    tags: ["Luxury Commerce", "Inventory UI", "Premium Colors"],
     images: ["/images/chronos1.png", "/images/chronos-main.png"],
     embedUrl: "",
   },
@@ -103,7 +103,7 @@ const CASE_STUDIES = [
     kicker: "EDITORIAL BRAND & MEMBERSHIP • 2025",
     title: "OLYMPUS PERFORMANCE CLUB",
     description:
-      "Athletic club web experience pairing bold typography, tiered membership pricing, and trainer showcases.",
+      "Editorial fitness site built around training programs, facility showcases, and direct membership signups.",
     tags: ["Editorial Motion", "Membership Tiers", "Brand Identity"],
     images: ["/images/olympus1.png", "/images/olympus-main.png"],
     embedUrl: "",
@@ -115,7 +115,7 @@ const CASE_STUDIES = [
     kicker: "LUXURY ARCHITECTURE PORTFOLIO • 2026",
     title: "LUXE STUDIO",
     description:
-      "Architectural studio portfolio with before/after renovation sliders, filterable archives, and global inquiry flows.",
+      "Minimalist architecture portfolio tuned for fast high-resolution photography, project breakdowns, and consultation requests.",
     tags: ["Luxury Editorial", "Before/After UI", "Filterable Archive"],
     images: ["/images/luxe1.png", "/images/luxe2.png", "/images/luxe3.png", "/images/luxe-main.png"],
     embedUrl: "",
@@ -127,8 +127,8 @@ const CASE_STUDIES = [
     kicker: "AUTOMOTIVE DETAILING FUNNEL • 2025",
     title: "SURFACE ONE AUTO CARE",
     description:
-      "High-ticket detailing and ceramic coating funnel with clear process breakdowns and instant consultation booking.",
-    tags: ["Local Lead Gen", "Service Funnel", "Mobile-First"],
+      "Conversion-focused detailing funnel with ceramic coating packages, service tiers, and instant quote requests.",
+    tags: ["Booking", "Service Funnel", "Mobile-First"],
     images: ["/images/surface1.png", "/images/surface2.png", "/images/surface-main.png"],
     embedUrl: "",
   },
@@ -139,21 +139,9 @@ const CASE_STUDIES = [
     kicker: "E-COMMERCE & TAILWIND CSS • 2025",
     title: "FURNIRO STOREFRONT",
     description:
-      "Pixel-accurate Figma-to-Tailwind CSS furniture storefront with warm ivory product cards and gold CTAs.",
+      "Pixel-accurate Figma-to-Tailwind storefront with product filtering, cart logic, and responsive mobile checkout.",
     tags: ["Tailwind CSS", "Figma to Code", "Responsive UI"],
     images: ["/images/furniro1.png", "/images/furniro-main.png"],
-    embedUrl: "",
-  },
-  {
-    id: "ecom-voice-ai",
-    num: "12",
-    category: "E-Commerce",
-    kicker: "LUXURY E-COMMERCE & CONSIGNMENT • 2025",
-    title: "CHRONOS LUXURY TIMEPIECES",
-    description:
-      "Luxury timepiece catalog and consignment storefront with gallery views, instant valuation, and private inquiries.",
-    tags: ["Luxury E-Commerce", "Inventory Catalog", "Consignment Flow"],
-    images: ["/images/chronos1.png"],
     embedUrl: "",
   },
 ];
@@ -171,7 +159,6 @@ const CASE_STUDY_ROUTES = {
   "surface-one": "/case-studies/surface-one-auto-care",
   luxe: "/case-studies/luxe",
   furniro: "/case-studies/furniro",
-  "ecom-voice-ai": "/case-studies/chronos",
 };
 
 function CaseStudyCard({ study, onOpenPreview }) {

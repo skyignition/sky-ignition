@@ -577,20 +577,56 @@ export default function LuxeCaseStudyPage() {
             </div>
           </section>
 
+          <div style={{ marginBottom: "36px", textAlign: "left" }}>
+            <div
+              style={{
+                fontFamily: "monospace",
+                fontSize: "11.5px",
+                fontWeight: 700,
+                letterSpacing: "0.1em",
+                color: "#D4AF37",
+                textTransform: "uppercase",
+                marginBottom: "10px",
+              }}
+            >
+              CONCEPT BUILD • INTERIOR DESIGN PORTFOLIO
+            </div>
+            <h1
+              style={{
+                fontSize: "clamp(32px, 4.4vw, 50px)",
+                fontWeight: 700,
+                letterSpacing: "-0.03em",
+                lineHeight: 1.1,
+                color: "#ffffff",
+                margin: "0 0 12px 0",
+                textAlign: "left",
+              }}
+            >
+              Luxe Studio
+            </h1>
+            <p
+              style={{
+                fontSize: "16px",
+                lineHeight: 1.65,
+                color: "rgba(255, 255, 255, 0.78)",
+                maxWidth: "760px",
+                margin: 0,
+              }}
+            >
+              Built in-house as a UI and engineering concept for interior design studios and architectural practices, showing how we frame full-bleed project galleries without cluttered templates.
+            </p>
+          </div>
+
           {/* ========================================================
               SECTION 2: THE VISION
              ======================================================== */}
           <section className="lx-vision-section">
-            <div className="lx-col-kicker">THE VISION</div>
-            <h1 className="lx-vision-title">
-              Premium Design For Premium Services
-            </h1>
+            <div className="lx-col-kicker">THE CONCEPT</div>
+            <h2 className="lx-vision-title" style={{ textAlign: "left" }}>
+              AN EDITORIAL PORTFOLIO FOR INTERIOR DESIGN STUDIOS.
+            </h2>
             <p className="lx-vision-body">
-              I made this website for interior designing. I have seen many
-              websites for interior designers; they are not showcasing their
-              work properly and the websites they have are pretty outdated.
-              Their website should speak directly to the customers that we are
-              experienced, we are premium.
+              We built Luxe Studio as an in-house concept for interior designers and architectural studios. Too many design firms rely on dated templates that cramp their photography and fail to reflect the quality of their finished spaces. We designed a clean, dark-mode portfolio on a #0F0F0F near-black canvas with #D4AF37 gold accents and #EBEBEB off-white typography, putting room photography, materials, and project details front and center.
             </p>
           </section>
 
@@ -616,20 +652,18 @@ export default function LuxeCaseStudyPage() {
                   />
                   <div className="lx-swatch-info">
                     <div className="lx-swatch-title-row">
-                      <span className="lx-swatch-name">LUXE PREMIUM GOLD</span>
+                      <span className="lx-swatch-name">LUXE GOLD</span>
                       <span className="lx-swatch-role">
                         // PRIMARY BRAND ACCENT
                       </span>
                     </div>
                     <p className="lx-swatch-desc">
-                      A sophisticated premium gold that directly speaks to the
-                      customer, conveying experience, luxury, and high-end
-                      interior design quality.
+                      A muted gold accent used sparingly for key headings, active states, and subtle highlights without competing with interior photography.
                     </p>
                     <div className="lx-swatch-specs-grid">
                       <div className="lx-spec-item">
                         <span className="lx-spec-label">HEX CODE</span>
-                        <span className="lx-spec-value">#d4af37</span>
+                        <span className="lx-spec-value">#D4AF37</span>
                       </div>
                       <div className="lx-spec-item">
                         <span className="lx-spec-label">RGB SPEC</span>
@@ -641,8 +675,7 @@ export default function LuxeCaseStudyPage() {
                       </div>
                     </div>
                     <div className="lx-swatch-apps">
-                      <strong>APPLICATIONS:</strong> High-end typography
-                      emphasis, key active states, and premium brand highlights.
+                      <strong>APPLICATIONS:</strong> Typography emphasis, active states, and key brand accents.
                     </div>
                   </div>
                 </div>
@@ -659,21 +692,19 @@ export default function LuxeCaseStudyPage() {
                   <div className="lx-swatch-info">
                     <div className="lx-swatch-title-row">
                       <span className="lx-swatch-name">
-                        OBSIDIAN DARK BACKGROUND
+                        OBSIDIAN DARK
                       </span>
                       <span className="lx-swatch-role">
                         // LAYOUT SCAFFOLD BASE
                       </span>
                     </div>
                     <p className="lx-swatch-desc">
-                      A deep obsidian background that provides a theatrical,
-                      modern stage. It allows interior design photography and
-                      the gold accents to truly pop and feel premium.
+                      A deep near-black background that anchors the dark-mode layout, letting room photography, textures, and lighting stand out cleanly.
                     </p>
                     <div className="lx-swatch-specs-grid">
                       <div className="lx-spec-item">
                         <span className="lx-spec-label">HEX CODE</span>
-                        <span className="lx-spec-value">#0f0f0f</span>
+                        <span className="lx-spec-value">#0F0F0F</span>
                       </div>
                       <div className="lx-spec-item">
                         <span className="lx-spec-label">RGB SPEC</span>
@@ -685,8 +716,7 @@ export default function LuxeCaseStudyPage() {
                       </div>
                     </div>
                     <div className="lx-swatch-apps">
-                      <strong>APPLICATIONS:</strong> Primary canvas background,
-                      structural cards, and high-contrast foundations.
+                      <strong>APPLICATIONS:</strong> Primary page canvas, structural cards, and dark layout containers.
                     </div>
                   </div>
                 </div>
@@ -705,14 +735,12 @@ export default function LuxeCaseStudyPage() {
                       </span>
                     </div>
                     <p className="lx-swatch-desc">
-                      A clean contrasting off-white used to ensure optimal
-                      readability and create elegant structural divisions without
-                      overpowering the dark premium theme.
+                      A soft off-white used for body copy and thin structural dividers, keeping text comfortable to read without the harsh glare of pure white.
                     </p>
                     <div className="lx-swatch-specs-grid">
                       <div className="lx-spec-item">
                         <span className="lx-spec-label">HEX CODE</span>
-                        <span className="lx-spec-value">#ebebeb</span>
+                        <span className="lx-spec-value">#EBEBEB</span>
                       </div>
                       <div className="lx-spec-item">
                         <span className="lx-spec-label">RGB SPEC</span>
@@ -724,8 +752,7 @@ export default function LuxeCaseStudyPage() {
                       </div>
                     </div>
                     <div className="lx-swatch-apps">
-                      <strong>APPLICATIONS:</strong> Text contrast, secondary
-                      details, and subtle UI borders.
+                      <strong>APPLICATIONS:</strong> Body copy, secondary labels
                     </div>
                   </div>
                 </div>
@@ -807,34 +834,6 @@ export default function LuxeCaseStudyPage() {
             </div>
           </section>
 
-          {/* ========================================================
-              SECTION 5: BOTTOM ORB CTA BANNER
-             ======================================================== */}
-          <section className="lx-bottom-cta">
-            <div className="lx-bottom-cta-inner">
-              <h3>
-                Need a High-Converting Engine Like This For{" "}
-                <span className="serif-italic">Your Clients?</span>
-              </h3>
-              <p>
-                Talk directly with Faizan &amp; Talha at Sky Ignition Labs. We
-                engineer production Next.js websites, luxury studio portfolios,
-                and custom web platforms under your agency brand.
-              </p>
-              <div className="lx-cta-btn-row">
-                <Link href="/#contact" className="lx-primary-cta">
-                  <span>Book a 30-Minute Partner Call</span>
-                  <span>→</span>
-                </Link>
-                <Link href="/case-studies" className="lx-secondary-cta">
-                  <span>Explore More Case Studies</span>
-                </Link>
-              </div>
-            </div>
-            <div className="glow-box">
-              <div className="glow-layer glow-1" />
-            </div>
-          </section>
         </div>
       </main>
 

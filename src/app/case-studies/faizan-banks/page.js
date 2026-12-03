@@ -15,7 +15,7 @@ export default function FaizanBanksCaseStudyPage() {
       src: "/images/faizanbanks.png",
       title: "FaizanBanks Gold Trading Mentorship & Execution Archive",
       caption:
-        "Glassmorphic trading workstation UI featuring live Pips telemetry, Google Sheets lead capture, and student video testimonials.",
+        "Glassmorphic trading-desk UI featuring trade execution logs, Google Sheets lead capture, and student video testimonials.",
     },
     {
       src: "/images/faizanbanks-main.png",
@@ -741,6 +741,46 @@ export default function FaizanBanksCaseStudyPage() {
             </div>
           </section>
 
+          <div style={{ marginBottom: "36px", textAlign: "left" }}>
+            <div
+              style={{
+                fontFamily: "monospace",
+                fontSize: "11.5px",
+                fontWeight: 700,
+                letterSpacing: "0.1em",
+                color: "#D4AF37",
+                textTransform: "uppercase",
+                marginBottom: "10px",
+              }}
+            >
+              INTERNAL BUILD • FINANCIAL LANDING PAGE &amp; LEAD ENGINE
+            </div>
+            <h1
+              style={{
+                fontSize: "clamp(32px, 4.4vw, 50px)",
+                fontWeight: 700,
+                letterSpacing: "-0.03em",
+                lineHeight: 1.1,
+                color: "#ffffff",
+                margin: "0 0 12px 0",
+                textAlign: "left",
+              }}
+            >
+              FaizanBanks
+            </h1>
+            <p
+              style={{
+                fontSize: "16px",
+                lineHeight: 1.65,
+                color: "rgba(255, 255, 255, 0.78)",
+                maxWidth: "760px",
+                margin: 0,
+              }}
+            >
+              Built in-house for our co-founder Faizan&apos;s gold trading mentorship brand, a lightweight, custom landing page engineered to showcase real trade execution and capture qualified student leads.
+            </p>
+          </div>
+
           {/* ========================================================
               SECTION 2: THE CHALLENGE VS THE SOLUTION
              ======================================================== */}
@@ -754,12 +794,7 @@ export default function FaizanBanksCaseStudyPage() {
                 THE CORE PROBLEM.
               </h2>
               <p className="fb-col-body">
-                Faizan had no prior web presence. He needed to establish an
-                instant, high-trust digital platform to launch his specialized
-                gold trading mentorship program. The primary objective was to
-                engineer a clean, premium landing page that captivates
-                prospective students and converts visitors into warm leads using
-                an interactive inquiry system.
+                Launching the mentorship program from scratch meant there was no existing website or funnel to build on. We needed a fast, high-trust landing page that clearly explained the program, backed it up with real trade logs and student results, and routed inquiries cleanly without paying for bloated funnel builders.
               </p>
             </div>
 
@@ -772,9 +807,7 @@ export default function FaizanBanksCaseStudyPage() {
                 THE SOLUTION.
               </h2>
               <p className="fb-col-body">
-                I engineered a bespoke, high-converting landing page wrapped in
-                frosted glassmorphic UI containers. I selected an elegant gold
-                color palette (
+                We built a lightweight, custom landing page using frosted glassmorphic cards over a clean dark grid. We anchored the visual system in gold (
                 <span className="fb-inline-badge">
                   <span
                     className="fb-inline-color-box"
@@ -782,8 +815,7 @@ export default function FaizanBanksCaseStudyPage() {
                   />
                   #D4AF37
                 </span>
-                ) to highlight his specialization in gold trading, supported by
-                trading graph indicators like aqua blue (
+                ) to reflect the XAU/USD focus, paired with chart-inspired aqua (
                 <span className="fb-inline-badge">
                   <span
                     className="fb-inline-color-box"
@@ -791,7 +823,7 @@ export default function FaizanBanksCaseStudyPage() {
                   />
                   #00BCD4
                 </span>
-                ) and alert crimson (
+                ) and crimson (
                 <span className="fb-inline-badge">
                   <span
                     className="fb-inline-color-box"
@@ -799,11 +831,7 @@ export default function FaizanBanksCaseStudyPage() {
                   />
                   #F23645
                 </span>
-                ) to showcase actual trade statistics (secured Pips, duration,
-                buy/sell flags). To automate lead captures, I securely connected
-                the custom inquiry box to Google Sheets. Finally, I integrated
-                dedicated high-impact video testimonials from successful students
-                to drive immediate user trust.
+                ) accents to display real trade metrics, pips secured, trade duration, and buy/sell flags. To handle inquiries cleanly without third-party CRM overhead, we wired the custom lead form directly into Google Sheets with instant branded email alerts, and added a student video testimonial grid to back up the track record.
               </p>
             </div>
           </section>
@@ -836,10 +864,7 @@ export default function FaizanBanksCaseStudyPage() {
                       </span>
                     </div>
                     <p className="fb-swatch-desc">
-                      Specially selected to match Faizan&apos;s core market
-                      expertise in gold asset trading. This premium gold tone
-                      establishes immediate financial authority and represents
-                      high-value growth.
+                      Chosen to tie directly to gold (XAU/USD) trading. Used to anchor key headings, primary buttons, and active tabs without overpowering the dark layout.
                     </p>
                     <div className="fb-swatch-specs-grid">
                       <div className="fb-spec-item">
@@ -856,9 +881,7 @@ export default function FaizanBanksCaseStudyPage() {
                       </div>
                     </div>
                     <div className="fb-swatch-apps">
-                      <strong>APPLICATIONS:</strong> Bespoke highlights, premium
-                      typography emphasis, asset selection tabs, and
-                      high-converting CTA backdrops.
+                      <strong>APPLICATIONS:</strong> Key highlights, heading emphasis, active tabs, and primary CTA buttons.
                     </div>
                   </div>
                 </div>
@@ -879,9 +902,7 @@ export default function FaizanBanksCaseStudyPage() {
                       </span>
                     </div>
                     <p className="fb-swatch-desc">
-                      Adapted from real-time trading technical charts. This
-                      vibrant aqua represents bullish momentum, growth, and
-                      successfully secured buy-side trade pips.
+                      Pulled directly from standard trading chart palettes to mark buy-side setups, positive pip counts, and upward momentum.
                     </p>
                     <div className="fb-swatch-specs-grid">
                       <div className="fb-spec-item">
@@ -898,8 +919,7 @@ export default function FaizanBanksCaseStudyPage() {
                       </div>
                     </div>
                     <div className="fb-swatch-apps">
-                      <strong>APPLICATIONS:</strong> Bullish trade trends, Pips
-                      count showcases, buy transaction logs, and success badges.
+                      <strong>APPLICATIONS:</strong> Buy-side indicators, pip count displays, trade logs, and positive status badges.
                     </div>
                   </div>
                 </div>
@@ -920,10 +940,7 @@ export default function FaizanBanksCaseStudyPage() {
                       </span>
                     </div>
                     <p className="fb-swatch-desc">
-                      A technical trading color representing bear-side
-                      transactions and market triggers. Combined with gold and
-                      aqua, it perfectly matches the real-world trading graph
-                      environments students use daily.
+                      A familiar chart-red accent used for sell-side entries and key warning markers, keeping the interface aligned with the trading platforms students use daily.
                     </p>
                     <div className="fb-swatch-specs-grid">
                       <div className="fb-spec-item">
@@ -940,9 +957,7 @@ export default function FaizanBanksCaseStudyPage() {
                       </div>
                     </div>
                     <div className="fb-swatch-apps">
-                      <strong>APPLICATIONS:</strong> Sell transaction markers,
-                      resistance line highlights, and high-contrast dashboard
-                      values.
+                      <strong>APPLICATIONS:</strong> Sell-side markers, key data callouts, and high-contrast status labels.
                     </div>
                   </div>
                 </div>
@@ -973,10 +988,9 @@ export default function FaizanBanksCaseStudyPage() {
                   </div>
                 </div>
                 <div className="fb-feat-info">
-                  <h3 className="fb-feat-title">GOLD SPECIALIZATION THEME</h3>
+                  <h3 className="fb-feat-title">GOLD-FOCUSED VISUAL SYSTEM</h3>
                   <p className="fb-feat-desc">
-                    Premium visual styling utilizing custom liquid gold branding
-                    (#D4AF37) to showcase asset expertise.
+                    Custom dark-mode styling anchored in #D4AF37 gold to match the XAU/USD mentorship niche.
                   </p>
                 </div>
               </div>
@@ -995,10 +1009,9 @@ export default function FaizanBanksCaseStudyPage() {
                   </div>
                 </div>
                 <div className="fb-feat-info">
-                  <h3 className="fb-feat-title">BESPOKE LEAD CAPTURE</h3>
+                  <h3 className="fb-feat-title">DIRECT LEAD CAPTURE</h3>
                   <p className="fb-feat-desc">
-                    An interactive inquiry and subscription form integrated
-                    directly with Google Sheets for real-time lead routing.
+                    Custom inquiry form wired straight into Google Sheets for instant, organized lead tracking.
                   </p>
                 </div>
               </div>
@@ -1016,10 +1029,9 @@ export default function FaizanBanksCaseStudyPage() {
                   </div>
                 </div>
                 <div className="fb-feat-info">
-                  <h3 className="fb-feat-title">GLASSMORPHISM STYLING</h3>
+                  <h3 className="fb-feat-title">GLASSMORPHIC CARD UI</h3>
                   <p className="fb-feat-desc">
-                    Sleek frosted glass cards overlaid on clean grids to
-                    represent a professional financial workstation.
+                    Frosted glass containers layered over clean structural grids for a sharp trading-desk feel.
                   </p>
                 </div>
               </div>
@@ -1035,10 +1047,9 @@ export default function FaizanBanksCaseStudyPage() {
                   </div>
                 </div>
                 <div className="fb-feat-info">
-                  <h3 className="fb-feat-title">DYNAMIC TRADE LOGS</h3>
+                  <h3 className="fb-feat-title">TRADE EXECUTION LOGS</h3>
                   <p className="fb-feat-desc">
-                    Custom statistics dashboard highlighting pips secured,
-                    transaction duration, and buy/sell status.
+                    Structured stats layout displaying pips secured, trade duration, and buy/sell status.
                   </p>
                 </div>
               </div>
@@ -1056,10 +1067,9 @@ export default function FaizanBanksCaseStudyPage() {
                   </div>
                 </div>
                 <div className="fb-feat-info">
-                  <h3 className="fb-feat-title">AQUA &amp; CRIMSON VISUALIZER</h3>
+                  <h3 className="fb-feat-title">TRADING CHART ACCENTS</h3>
                   <p className="fb-feat-desc">
-                    Colorful chart accents (#00BCD4 &amp; #F23645) mimicking
-                    standard trading graph environments.
+                    Chart-inspired aqua (#00BCD4) and crimson (#F23645) highlights that mirror live trading terminals.
                   </p>
                 </div>
               </div>
@@ -1078,8 +1088,7 @@ export default function FaizanBanksCaseStudyPage() {
                 <div className="fb-feat-info">
                   <h3 className="fb-feat-title">STUDENT VIDEO TESTIMONIAL GRID</h3>
                   <p className="fb-feat-desc">
-                    Dedicated high-impact video testimonial grid displaying
-                    students&apos; live trading success stories.
+                    Dedicated video grid showcasing real student reviews and trading results.
                   </p>
                 </div>
               </div>
@@ -1090,29 +1099,17 @@ export default function FaizanBanksCaseStudyPage() {
               <span className="fb-outcome-kicker">RESULTS &amp; IMPACT</span>
               <h3 className="fb-outcome-title">THE STRATEGIC OUTCOME</h3>
               <p className="fb-outcome-desc">
-                By transforming a blank slate into a premier digital platform built
-                with clean, lightweight HTML, Faizan established direct authority in
-                the gold trading market. The integration of frictionless glassmorphic
-                lead capture forms directly linked to Google Sheets resulted in
-                hundreds of qualified student sign-ups, while also sending Faizan an
-                instant notification email formatted in his own branded email
-                template, and student video testimonials established a high-trust
-                conversion loop.
+                Built in-house on clean, lightweight HTML, FaizanBanks launched with a fast, credible home for our co-founder&apos;s gold mentorship program. Wiring the custom inquiry form directly into Google Sheets, paired with instant, branded email notifications, brought in hundreds of qualified student sign-ups without monthly funnel software costs, while the video testimonial grid gave prospective students real proof before applying.
               </p>
 
               <div className="fb-outcome-pills">
-                <span className="fb-outcome-pill">
-                  GOLD TRADING BRAND AESTHETICS
-                </span>
-                <span className="fb-outcome-pill">GLASSMORPHIC UI DESIGN</span>
-                <span className="fb-outcome-pill">
-                  GOOGLE SHEETS API INTEGRATION
-                </span>
-                <span className="fb-outcome-pill">
-                  BRANDED INSTANT EMAIL ALERTS
-                </span>
-                <span className="fb-outcome-pill">CLEAN HTML ARCHITECTURE</span>
-                <span className="fb-outcome-pill">VIDEO SOCIAL PROOF HUB</span>
+                <span className="fb-outcome-pill">INTERNAL BUILD</span>
+                <span className="fb-outcome-pill">GOLD TRADING BRANDING</span>
+                <span className="fb-outcome-pill">GLASSMORPHIC UI</span>
+                <span className="fb-outcome-pill">GOOGLE SHEETS INTEGRATION</span>
+                <span className="fb-outcome-pill">BRANDED EMAIL ALERTS</span>
+                <span className="fb-outcome-pill">LIGHTWEIGHT HTML</span>
+                <span className="fb-outcome-pill">VIDEO TESTIMONIAL HUB</span>
               </div>
 
               <div style={{ marginTop: "22px" }}>
@@ -1214,34 +1211,6 @@ export default function FaizanBanksCaseStudyPage() {
             </div>
           </section>
 
-          {/* ========================================================
-              SECTION 6: BOTTOM ORB CTA BANNER
-             ======================================================== */}
-          <section className="fb-bottom-cta">
-            <div className="fb-bottom-cta-inner">
-              <h3>
-                Need a High-Converting Engine Like This For{" "}
-                <span className="serif-italic">Your Clients?</span>
-              </h3>
-              <p>
-                Talk directly with Faizan &amp; Talha at Sky Ignition Labs. We
-                engineer production Next.js websites, high-ticket mentorship
-                funnels, and custom web platforms under your agency brand.
-              </p>
-              <div className="fb-cta-btn-row">
-                <Link href="/#contact" className="fb-primary-cta">
-                  <span>Book a 30-Minute Partner Call</span>
-                  <span>→</span>
-                </Link>
-                <Link href="/case-studies" className="fb-secondary-cta">
-                  <span>Explore More Case Studies</span>
-                </Link>
-              </div>
-            </div>
-            <div className="glow-box">
-              <div className="glow-layer glow-1" />
-            </div>
-          </section>
         </div>
       </main>
 

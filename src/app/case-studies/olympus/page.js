@@ -15,7 +15,7 @@ export default function OlympusCaseStudyPage() {
       src: "/images/olympus1.png",
       title: "Olympus Performance & Strength Club",
       caption:
-        "High-impact athletic club web experience pairing brutalist typography, tiered membership pricing, and kinetic neon green accents.",
+        "Dark-mode fitness concept pairing bold typography, tiered membership pricing, and #CAF280 neon green accents.",
     },
     {
       src: "/images/olympus-main.png",
@@ -571,18 +571,56 @@ export default function OlympusCaseStudyPage() {
             </div>
           </section>
 
+          <div style={{ marginBottom: "36px", textAlign: "left" }}>
+            <div
+              style={{
+                fontFamily: "monospace",
+                fontSize: "11.5px",
+                fontWeight: 700,
+                letterSpacing: "0.1em",
+                color: "#CAF280",
+                textTransform: "uppercase",
+                marginBottom: "10px",
+              }}
+            >
+              CONCEPT BUILD • FITNESS &amp; MEMBERSHIP PLATFORM
+            </div>
+            <h1
+              style={{
+                fontSize: "clamp(32px, 4.4vw, 50px)",
+                fontWeight: 700,
+                letterSpacing: "-0.03em",
+                lineHeight: 1.1,
+                color: "#ffffff",
+                margin: "0 0 12px 0",
+                textAlign: "left",
+              }}
+            >
+              Olympus Gym
+            </h1>
+            <p
+              style={{
+                fontSize: "16px",
+                lineHeight: 1.65,
+                color: "rgba(255, 255, 255, 0.78)",
+                maxWidth: "760px",
+                margin: 0,
+              }}
+            >
+              Built in-house as a UI and engineering concept for strength clubs and fitness brands, showing how we build fast, dark-mode membership sites with clear pricing and direct sign-up flows.
+            </p>
+          </div>
+
           {/* ========================================================
               SECTION 2: THE VISION
              ======================================================== */}
           <section className="ol-vision-section">
-            <div className="ol-col-kicker">THE VISION</div>
-            <h1 className="ol-vision-title">
-              Elevating the Fitness Experience
-            </h1>
+            <div className="ol-col-kicker">THE CONCEPT</div>
+            <h2 className="ol-vision-title" style={{ textAlign: "left" }}>
+              A HIGH-CONTRAST SITE FOR MODERN STRENGTH CLUBS.
+            </h2>
             <p className="ol-vision-body">
-              Most gyms have outdated looking and not better looking websites.
-              Your website should be premium, high quality and user&apos;s
-              should be able to judge about your businesses by first glance.
+              We built Olympus Gym as an in-house concept for fitness clubs and performance gyms. Most local gym websites look outdated, bury their pricing, and make joining harder than it needs to be. We designed a sharp, dark-mode interface on a #050505 near-black canvas with #CAF280 neon green accents, putting facility photography, bold typography, and tiered membership options front and center.
             </p>
           </section>
 
@@ -610,19 +648,16 @@ export default function OlympusCaseStudyPage() {
                     <div className="ol-swatch-title-row">
                       <span className="ol-swatch-name">OLYMPUS NEON GREEN</span>
                       <span className="ol-swatch-role">
-                        // PRIMARY ENERGY ACCENT
+                        // PRIMARY ACCENT
                       </span>
                     </div>
                     <p className="ol-swatch-desc">
-                      A high-energy neon green designed to evoke power, motion,
-                      and peak performance. This vibrant tone commands absolute
-                      attention on screen, driving immediate focus to increase
-                      direct membership sign-ups.
+                      A bright lime-green accent used sparingly against the dark canvas to pull the eye straight to membership CTAs, active tabs, and pricing highlights.
                     </p>
                     <div className="ol-swatch-specs-grid">
                       <div className="ol-spec-item">
                         <span className="ol-spec-label">HEX CODE</span>
-                        <span className="ol-spec-value">#caf280</span>
+                        <span className="ol-spec-value">#CAF280</span>
                       </div>
                       <div className="ol-spec-item">
                         <span className="ol-spec-label">RGB SPEC</span>
@@ -634,9 +669,7 @@ export default function OlympusCaseStudyPage() {
                       </div>
                     </div>
                     <div className="ol-swatch-apps">
-                      <strong>APPLICATIONS:</strong> High-converting CTAs,
-                      active highlights, key brand accents, and dynamic fitness
-                      triggers.
+                      <strong>APPLICATIONS:</strong> Primary CTA buttons, active highlights, pricing badges, and interactive hover states.
                     </div>
                   </div>
                 </div>
@@ -658,10 +691,7 @@ export default function OlympusCaseStudyPage() {
                       </span>
                     </div>
                     <p className="ol-swatch-desc">
-                      A clean, absolute obsidian black that functions as the deep
-                      core of the dark-mode interface. It ensures a premium
-                      theatrical environment where imagery, video previews, and
-                      brand colors glow natively.
+                      A near-black base that anchors the dark-mode layout, keeping bold typography, gym photography, and neon green buttons crisp and easy to scan.
                     </p>
                     <div className="ol-swatch-specs-grid">
                       <div className="ol-spec-item">
@@ -678,8 +708,7 @@ export default function OlympusCaseStudyPage() {
                       </div>
                     </div>
                     <div className="ol-swatch-apps">
-                      <strong>APPLICATIONS:</strong> Scaffold canvas, header
-                      grids, page wrappers, and contrast shadow backdrops.
+                      <strong>APPLICATIONS:</strong> Primary page background, section wrappers, header grids, and card surfaces.
                     </div>
                   </div>
                 </div>
@@ -761,34 +790,6 @@ export default function OlympusCaseStudyPage() {
             </div>
           </section>
 
-          {/* ========================================================
-              SECTION 5: BOTTOM ORB CTA BANNER
-             ======================================================== */}
-          <section className="ol-bottom-cta">
-            <div className="ol-bottom-cta-inner">
-              <h3>
-                Need a High-Converting Engine Like This For{" "}
-                <span className="serif-italic">Your Clients?</span>
-              </h3>
-              <p>
-                Talk directly with Faizan &amp; Talha at Sky Ignition Labs. We
-                engineer production Next.js websites, fitness membership
-                platforms, and custom web experiences under your agency brand.
-              </p>
-              <div className="ol-cta-btn-row">
-                <Link href="/#contact" className="ol-primary-cta">
-                  <span>Book a 30-Minute Partner Call</span>
-                  <span>→</span>
-                </Link>
-                <Link href="/case-studies" className="ol-secondary-cta">
-                  <span>Explore More Case Studies</span>
-                </Link>
-              </div>
-            </div>
-            <div className="glow-box">
-              <div className="glow-layer glow-1" />
-            </div>
-          </section>
         </div>
       </main>
 

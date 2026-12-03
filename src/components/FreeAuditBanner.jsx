@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 
 const AUDIT_DATA = {
   targetUrl: "https://apex-medspa-booking-ai.com",
@@ -645,13 +646,13 @@ export default function FreeAuditBanner() {
               Send us any client site, web app, or AI agent. We run a 15-point check for slow loads, broken flows, and security gaps and send back a plain-English fix list.
             </p>
             <div className="audit-actions">
-              <a href="#contact" className="audit-btn">
+              <Link href="/book" className="audit-btn">
                 <span>Request a free audit</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                   <line x1="5" y1="12" x2="19" y2="12" />
                   <polyline points="12 5 19 12 12 19" />
                 </svg>
-              </a>
+              </Link>
               <button
                 type="button"
                 onClick={() => setShowModal(true)}
@@ -861,8 +862,8 @@ export default function FreeAuditBanner() {
               <div className="v3-modal-footer-note">
                 Unbranded client deliverable · Delivered in 48 hours
               </div>
-              <a
-                href="#contact"
+              <Link
+                href="/book"
                 onClick={() => setShowModal(false)}
                 className="v3-modal-cta"
               >
@@ -871,7 +872,7 @@ export default function FreeAuditBanner() {
                   <line x1="5" y1="12" x2="19" y2="12" />
                   <polyline points="12 5 19 12 12 19" />
                 </svg>
-              </a>
+              </Link>
             </div>
           </div>
         </div>

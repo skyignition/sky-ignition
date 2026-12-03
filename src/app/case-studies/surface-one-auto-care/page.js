@@ -15,7 +15,7 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
       src: "/images/surface1.png",
       title: "Surface One Auto Care - Hero & Detailing Showcase",
       caption:
-        "High-contrast visual storefront designed to transition automotive clients from Instagram directly into structured detailing packages and ceramic coating tiers.",
+        "Dark-mode detailing storefront built to turn Instagram traffic into direct inquiries with clear ceramic coating tiers and paint correction menus.",
     },
     {
       src: "/images/surface2.png",
@@ -485,27 +485,27 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
           </section>
 
           {/* The Problem & The Solution Grid */}
-          <section className="so-split-section">
+          <div style={{ marginBottom: "32px", padding: "14px 16px", borderRadius: "10px", background: "rgba(255, 255, 255, 0.03)", border: "1px solid rgba(255, 255, 255, 0.1)", fontSize: "13.5px", lineHeight: 1.6, color: "rgba(255, 255, 255, 0.78)", maxWidth: "760px" }}><strong style={{ color: "#ffffff" }}>Client Privacy Note:</strong> To protect our client&apos;s confidentiality under our white-label NDA, the company and brand name have been changed to Surface One Auto Care for this showcase.</div><section className="so-split-section">
             <div className="so-split-col">
-              <div className="so-col-kicker problem">THE PROBLEM</div>
+              <div className="so-col-kicker problem">THE CHALLENGE</div>
               <h2 className="so-col-title">
                 ZERO WEB PRESENCE &amp;
                 <br />
                 INSTAGRAM BOTTLENECK.
               </h2>
               <p className="so-col-body">
-                The founder previously had no official website or digital presence beyond Instagram direct messages. High-value clients had to ask repetitively for pricing tiers, service breakdowns, and shop location over DMs, resulting in lost bookings and unanswered quote inquiries.
+                The shop had no website beyond an Instagram profile. Prospective clients had to message over DMs just to ask for pricing tiers, service breakdowns, and shop location, leading to repetitive back-and-forth, missed quote requests, and lost bookings.
               </p>
             </div>
             <div className="so-split-col">
               <div className="so-col-kicker solution">THE SOLUTION</div>
               <h2 className="so-col-title">
-                AUTHORITATIVE STOREFRONT
+                CLEAR SERVICE MENUS &amp; DIRECT BOOKING.
                 <br />
                 &amp; SERVICE ARCHITECTURE.
               </h2>
               <p className="so-col-body">
-                Engineered a modern, conversion-focused digital storefront that transitions Instagram followers into educated buyers. Features detailed multi-stage paint correction guides, ceramic coating bond comparisons, and friction-free direct booking touchpoints.
+                We built a fast, dark-mode storefront designed to turn Instagram visitors into informed leads. The site lays out multi-stage paint correction steps, ceramic coating comparisons, and direct booking buttons so vehicle owners get their answers upfront before reaching out.
               </p>
             </div>
           </section>
@@ -514,9 +514,9 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
           <section className="so-feature-grid">
             <div className="so-feature-card">
               <div className="so-feat-icon">🏎️</div>
-              <h3 className="so-feat-title">Instagram-to-Web Conversion</h3>
+              <h3 className="so-feat-title">Instagram-to-Web Landing Hub</h3>
               <p className="so-feat-desc">
-                Engineered specifically as a high-converting link-in-bio landing hub that immediately answers client questions on pricing, turnaround times, and preparation protocols.
+                Built specifically as a link-in-bio destination that answers common questions on pricing, turnaround times, and vehicle prep without a single DM.
               </p>
             </div>
 
@@ -524,15 +524,15 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
               <div className="so-feat-icon">💎</div>
               <h3 className="so-feat-title">Ceramic &amp; Detailing Menus</h3>
               <p className="so-feat-desc">
-                Structured service tier breakdown clarifying 3-year, 5-year, and lifetime ceramic coatings, full vehicle decontaminations, and multi-stage machine polishing.
+                Clear service tiers breaking down 3-year, 5-year, and lifetime ceramic coatings, full vehicle decontamination, and multi-stage machine polishing.
               </p>
             </div>
 
             <div className="so-feature-card">
               <div className="so-feat-icon">📍</div>
-              <h3 className="so-feat-title">Instant Consultation Triggers</h3>
+              <h3 className="so-feat-title">Direct Consultation Triggers</h3>
               <p className="so-feat-desc">
-                Prominently placed direct WhatsApp and phone consultation triggers that route eager vehicle owners directly into confirmed inspection slots.
+                Prominent WhatsApp and phone call buttons placed across service pages so ready-to-book vehicle owners can lock in an inspection slot immediately.
               </p>
             </div>
           </section>
@@ -561,7 +561,7 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
                       <span className="so-swatch-role">// PRIMARY BRAND ACCENT (#f10309)</span>
                     </div>
                     <p className="so-swatch-desc">
-                      Vibrant, aggressive automotive red evoking horsepower, track-grade precision, and high-energy detailing calls to action.
+                      A high-contrast automotive red used sparingly against the dark canvas to pull attention straight to primary booking buttons, active tabs, and service highlights.
                     </p>
                     <div className="so-swatch-specs-grid">
                       <div>
@@ -589,10 +589,10 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
                   <div>
                     <div>
                       <span className="so-swatch-name">CARBON BLACK OBSIDIAN</span>
-                      <span className="so-swatch-role">// CONTRASTING TONE (#050505)</span>
+                      <span className="so-swatch-role">// DARK SCAFFOLD BASE (#050505)</span>
                     </div>
                     <p className="so-swatch-desc">
-                      Ultra-deep black providing sharp visual contrast for headers, video staging frames, and automotive badge accents.
+                      A deep near-black background that anchors the layout, giving vehicle photography, video previews, and red CTAs clean visual separation.
                     </p>
                     <div className="so-swatch-specs-grid">
                       <div>
@@ -661,7 +661,7 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
           </section>
 
           {/* Bottom Call to Action */}
-          <section className="so-bottom-cta">
+          <section className="so-bottom-cta" style={{ display: "none" }}>
             <h3>Need a Conversion-Engineered Service Build?</h3>
             <p>
               Talk directly with Faizan &amp; Talha at Sky Ignition Labs. We turn social audiences into high-ticket booked clients with clean, high-speed custom web builds.

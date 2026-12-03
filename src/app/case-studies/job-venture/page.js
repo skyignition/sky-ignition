@@ -12,13 +12,13 @@ export default function JobVentureCaseStudyPage() {
 
   const galleryImages = [
     {
-      src: "/images/Job-Venture1.png",
-      title: "Job-Venture - Full Stack Student Job Marketplace in Germany",
+      src: "/images/job-venture-1.png",
+      title: "Job-Venture: Full-Stack Student Job Portal in Germany",
       caption:
-        "Engineered for students across Germany to discover verified student jobs, login with Google, and apply with instant application tracking.",
+        "Built for students across Germany to browse verified openings, log in with Google, and track application statuses in real time.",
     },
     {
-      src: "/images/Job-Venture2.png",
+      src: "/images/job-venture-2.png",
       title: "Real-Time Admin & Inquiries Management Portal",
       caption:
         "Comprehensive administrative dashboard to receive, triage, and manage student inquiries that automatically reflect on each student's personal account.",
@@ -478,7 +478,7 @@ export default function JobVentureCaseStudyPage() {
                 />
               ) : (
                 <img
-                  src="/images/Job-Venture1.png"
+                  src="/images/job-venture-1.png"
                   alt="Job-Venture German Talent & Career Platform"
                 />
               )}
@@ -486,16 +486,16 @@ export default function JobVentureCaseStudyPage() {
           </section>
 
           {/* Problem & Solution Grid */}
-          <section className="dj-split-section">
+          <div style={{ marginBottom: "32px", padding: "14px 16px", borderRadius: "10px", background: "rgba(255, 255, 255, 0.03)", border: "1px solid rgba(255, 255, 255, 0.1)", fontSize: "13.5px", lineHeight: 1.6, color: "rgba(255, 255, 255, 0.78)", maxWidth: "760px" }}><strong style={{ color: "#ffffff" }}>Client Privacy Note:</strong> To protect our client&apos;s confidentiality under our white-label NDA, the company and brand name have been changed to Job-Venture for this showcase.</div><section className="dj-split-section">
             <div className="dj-split-col">
-              <div className="dj-col-kicker problem">THE PROBLEM</div>
+              <div className="dj-col-kicker problem">THE CHALLENGE</div>
               <h2 className="dj-col-title">
                 FRAGMENTED STUDENT
                 <br />
                 HIRING IN GERMANY.
               </h2>
               <p className="dj-col-body">
-                Most students in Germany looking for a job struggle to find suitable student-friendly opportunities. Generic German job portals have cumbersome registration flows, lack transparency on student visa regulations, and leave applicants waiting weeks with zero status updates.
+                Students in Germany often struggle to find flexible, student-friendly roles. Most generic German job boards force applicants through clunky registration forms, bury student visa work rules, and leave candidates waiting weeks without a single status update.
               </p>
             </div>
             <div className="dj-split-col">
@@ -506,7 +506,7 @@ export default function JobVentureCaseStudyPage() {
                 &amp; REAL-TIME SYNC.
               </h2>
               <p className="dj-col-body">
-                Engineered a comprehensive full-stack student job portal where students can instantly login with Google, create candidate accounts, and apply directly to verified openings. Includes a dedicated admin portal to manage all incoming inquiries with automatic account updates.
+                We built a full-stack student job portal where applicants can log in with Google, build a candidate profile, and apply directly to verified listings. On the backend, we built a dedicated admin dashboard to manage incoming applications with live status updates synced straight back to each student&apos;s account.
               </p>
             </div>
           </section>
@@ -517,7 +517,7 @@ export default function JobVentureCaseStudyPage() {
               <div className="dj-feat-icon">🔐</div>
               <h3 className="dj-feat-title">1-Click Google OAuth &amp; Profiles</h3>
               <p className="dj-feat-desc">
-                Frictionless Google authentication allowing international and domestic students across German universities to spin up verified profiles in under 30 seconds.
+                Fast Google sign-in that lets local and international students across German universities set up verified profiles in under 30 seconds.
               </p>
             </div>
 
@@ -525,7 +525,7 @@ export default function JobVentureCaseStudyPage() {
               <div className="dj-feat-icon">⚡</div>
               <h3 className="dj-feat-title">Instant Job Applications</h3>
               <p className="dj-feat-desc">
-                Structured application pipelines where students can submit CVs, academic status, and work permit criteria directly to employer listings without third-party redirects.
+                Structured application forms where students submit their CV, academic status, and work permit details directly to employers, with zero third-party redirects.
               </p>
             </div>
 
@@ -533,7 +533,7 @@ export default function JobVentureCaseStudyPage() {
               <div className="dj-feat-icon">📊</div>
               <h3 className="dj-feat-title">Real-Time Admin Management</h3>
               <p className="dj-feat-desc">
-                Admins receive all student inquiries in a unified triage dashboard. As status transitions occur, updates synchronize automatically to the student&apos;s personal portal view.
+                Admins review and manage all incoming applications from one central dashboard. Whenever an admin updates an application status, the student sees it immediately in their portal.
               </p>
             </div>
           </section>
@@ -562,7 +562,7 @@ export default function JobVentureCaseStudyPage() {
                       <span className="dj-swatch-role">// PRIMARY COLOR (#6ac451)</span>
                     </div>
                     <p className="dj-swatch-desc">
-                      Energetic, fresh green hue representing career growth, confirmed job applications, and student success across the German marketplace.
+                      A bright, clear green used to highlight primary actions, active listings, and confirmed application statuses across the student portal.
                     </p>
                     <div className="dj-swatch-specs-grid">
                       <div>
@@ -593,7 +593,7 @@ export default function JobVentureCaseStudyPage() {
                       <span className="dj-swatch-role">// SECONDARY COLOR (#161f33)</span>
                     </div>
                     <p className="dj-swatch-desc">
-                      Authoritative, high-trust corporate navy providing structural contrast across navigation, admin headers, and technical dashboard cards.
+                      A deep navy base that anchors the navigation, admin headers, and dashboard cards, giving the portal clean visual contrast and readability.
                     </p>
                     <div className="dj-swatch-specs-grid">
                       <div>
@@ -662,7 +662,7 @@ export default function JobVentureCaseStudyPage() {
           </section>
 
           {/* Bottom Call to Action */}
-          <section className="dj-bottom-cta">
+          <section className="dj-bottom-cta" style={{ display: "none" }}>
             <h3>Need a Full-Stack Web App Built for Scale?</h3>
             <p>
               Talk directly with Faizan &amp; Talha at Sky Ignition Labs. We engineer custom portals, authentication flows, and real-time admin sync engines under your agency brand.

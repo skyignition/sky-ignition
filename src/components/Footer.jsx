@@ -138,7 +138,7 @@ export default function Footer() {
               Sky Ignition Labs
             </div>
             <p style={{ color: "var(--muted)", fontSize: "14px", lineHeight: 1.6 }}>
-              Your invisible white-label engineering pod. High-converting websites, automated booking systems, and AI agents built for agencies worldwide.
+              Your behind-the-scenes white-label engineering partner. Fast websites, booking systems, and AI agents built for agencies worldwide.
             </p>
             <div style={{ marginTop: "14px", display: "flex", flexDirection: "column", gap: "6px", fontSize: "13px", color: "rgba(255,255,255,0.68)" }}>
               <div>

@@ -1,132 +1,436 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { SvgSprites, Navbar, Footer, ChatWidget } from "@/components";
+
+function WebMockup() {
+  return (
+    <div className="mockup-frame">
+      <div className="mockup-topbar">
+        <div className="mockup-dots">
+          <span />
+          <span />
+          <span />
+        </div>
+      </div>
+      <div className="mockup-body">
+        <div className="m1-grid">
+          <div className="m1-canvas">
+            <div className="m1-wire-nav">
+              <div className="m1-pill" style={{ width: 44, background: "#ef4444" }} />
+              <div style={{ display: "flex", gap: 6 }}>
+                <div className="m1-pill" style={{ width: 24 }} />
+                <div className="m1-pill" style={{ width: 24 }} />
+                <div className="m1-pill" style={{ width: 24 }} />
+              </div>
+            </div>
+            <div className="m1-hero-box">
+              <div
+                className="m1-pill"
+                style={{
+                  width: "72%",
+                  height: 8,
+                  background: "rgba(255,255,255,0.28)",
+                  marginBottom: 7,
+                }}
+              />
+              <div
+                className="m1-pill"
+                style={{ width: "52%", height: 6, marginBottom: 10 }}
+              />
+              <div
+                className="m1-pill"
+                style={{
+                  width: 62,
+                  height: 16,
+                  background: "#ef4444",
+                  borderRadius: 4,
+                }}
+              />
+            </div>
+            <div className="m1-cards">
+              <div className="m1-card-mini" />
+              <div className="m1-card-mini" />
+              <div className="m1-card-mini" />
+            </div>
+          </div>
+          <div className="m1-side">
+            <div className="m1-score-card">
+              <div className="m1-ring">99</div>
+              <div className="m1-score-label">Lighthouse Perf</div>
+            </div>
+            <div className="m1-tokens">
+              <div className="m1-swatch-row">
+                <span>--surface</span>
+                <span
+                  className="m1-swatch"
+                  style={{ background: "#0B0B0D", border: "1px solid #333" }}
+                />
+              </div>
+              <div className="m1-swatch-row">
+                <span>--accent</span>
+                <span className="m1-swatch" style={{ background: "#EF4444" }} />
+              </div>
+              <div className="m1-swatch-row">
+                <span>--radius</span>
+                <span style={{ color: "#fff" }}>8px</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function AiCrmMockup() {
+  return (
+    <div className="mockup-frame">
+      <div className="mockup-topbar">
+        <div className="mockup-dots">
+          <span />
+          <span />
+          <span />
+        </div>
+      </div>
+      <div className="mockup-body">
+        <div className="m2-flow">
+          <div className="m2-node active-node">
+            <div>
+              <div className="m2-title">Inbound Voice Receptionist</div>
+              <div className="m2-meta">Latency: 380ms · Natural Voice</div>
+            </div>
+            <div className="m2-wave">
+              <span style={{ height: 6 }} />
+              <span style={{ height: 14 }} />
+              <span style={{ height: 18 }} />
+              <span style={{ height: 10 }} />
+              <span style={{ height: 16 }} />
+              <span style={{ height: 8 }} />
+            </div>
+          </div>
+          <div className="m2-connector" />
+          <div className="m2-node">
+            <div>
+              <div className="m2-title">AI Lead Qualification + RAG</div>
+              <div className="m2-meta">Intent: High · Budget Verified</div>
+            </div>
+            <span className="m2-badge red">QUALIFIED</span>
+          </div>
+          <div className="m2-connector" />
+          <div className="m2-node">
+            <div>
+              <div className="m2-title">GoHighLevel + Calendar Sync</div>
+              <div className="m2-meta">Deal Created · SMS Dispatched</div>
+            </div>
+            <span className="m2-badge">SYNCED</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PortalMockup() {
+  return (
+    <div className="mockup-frame">
+      <div className="mockup-topbar">
+        <div className="mockup-dots">
+          <span />
+          <span />
+          <span />
+        </div>
+      </div>
+      <div className="mockup-body">
+        <div className="m3-header">
+          <div className="m3-roles">
+            <span className="m3-role owner">Owner</span>
+            <span className="m3-role">Manager</span>
+            <span className="m3-role">Staff</span>
+          </div>
+          <span className="m2-badge">● LIVE API</span>
+        </div>
+        <div className="m3-chart-box">
+          <div className="m3-chart-head">
+            <span>Monthly Recurring Activity</span>
+            <span className="m3-delta">+34.2%</span>
+          </div>
+          <svg viewBox="0 0 280 74" width="100%" height="68" fill="none">
+            <path
+              d="M0 62 L38 54 L76 58 L114 38 L152 42 L190 24 L228 28 L280 8"
+              stroke="#EF4444"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+            />
+            <path
+              d="M0 62 L38 54 L76 58 L114 38 L152 42 L190 24 L228 28 L280 8 L280 74 L0 74 Z"
+              fill="url(#m3Grad)"
+              opacity="0.25"
+            />
+            <defs>
+              <linearGradient id="m3Grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#EF4444" />
+                <stop offset="100%" stopColor="#EF4444" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div className="m3-stats">
+          <div className="m3-stat">
+            <div className="m3-stat-label">Uptime</div>
+            <div className="m3-stat-val">99.98%</div>
+          </div>
+          <div className="m3-stat">
+            <div className="m3-stat-label">Tenants</div>
+            <div className="m3-stat-val">142</div>
+          </div>
+          <div className="m3-stat">
+            <div className="m3-stat-label">Latency</div>
+            <div className="m3-stat-val">42ms</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function SecurityAuditMockup() {
+  return (
+    <div className="mockup-frame">
+      <div className="mockup-topbar">
+        <div className="mockup-dots">
+          <span />
+          <span />
+          <span />
+        </div>
+      </div>
+      <div className="mockup-body">
+        <div className="m4-term">
+          <div className="m4-banner">
+            <span>15 / 15 SECURITY &amp; PERF CHECKS PASSED</span>
+            <span>GRADE A+</span>
+          </div>
+          <div className="m4-row">
+            <span>01 · CSP Headers &amp; Rate Limiting</span>
+            <span className="m4-pass">[PASS]</span>
+          </div>
+          <div className="m4-row">
+            <span>02 · SSL / DNS / SPF / DKIM / DMARC</span>
+            <span className="m4-pass">[PASS]</span>
+          </div>
+          <div className="m4-row">
+            <span>03 · Supabase RLS &amp; Auth Policies</span>
+            <span className="m4-pass">[PASS]</span>
+          </div>
+          <div className="m4-row">
+            <span>04 · Core Web Vitals (LCP 0.7s)</span>
+            <span className="m4-pass">[PASS]</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function VibeCleanupMockup() {
+  return (
+    <div className="mockup-frame">
+      <div className="mockup-topbar">
+        <div className="mockup-dots">
+          <span />
+          <span />
+          <span />
+        </div>
+      </div>
+      <div className="mockup-body">
+        <div className="m5-split">
+          <div className="m5-pane before">
+            <div style={{ color: "#f87171", fontWeight: 600 }}>
+              BEFORE (AI Prototype)
+            </div>
+            <div className="m5-line err">- Exposed API key in client</div>
+            <div className="m5-line err">- 1,400-line God component</div>
+            <div className="m5-line err">- Hydration mismatch &amp; loops</div>
+          </div>
+          <div className="m5-pane after">
+            <div style={{ color: "#4ade80", fontWeight: 600 }}>
+              AFTER (Hardened)
+            </div>
+            <div className="m5-line ok">+ Server-side env &amp; RLS</div>
+            <div className="m5-line ok">+ Modular typed services</div>
+            <div className="m5-line ok">+ 0 errors · CI/CD verified</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MigrationMockup() {
+  return (
+    <div className="mockup-frame">
+      <div className="mockup-topbar">
+        <div className="mockup-dots">
+          <span />
+          <span />
+          <span />
+        </div>
+      </div>
+      <div className="mockup-body">
+        <div className="m6-compare">
+          <div className="m6-col">
+            <div style={{ fontSize: 11, fontWeight: 600, color: "#f87171" }}>
+              LEGACY WORDPRESS
+            </div>
+            <div className="m6-metric">
+              <span>Load Time</span>
+              <span style={{ color: "#fca5a5" }}>4.8s</span>
+            </div>
+            <div className="m6-metric">
+              <span>Plugins</span>
+              <span style={{ color: "#fca5a5" }}>32 active</span>
+            </div>
+            <div className="m6-metric">
+              <span>SEO Score</span>
+              <span style={{ color: "#fca5a5" }}>64 / 100</span>
+            </div>
+          </div>
+          <div className="m6-arrow">→</div>
+          <div className="m6-col modern">
+            <div style={{ fontSize: 11, fontWeight: 600, color: "#4ade80" }}>
+              MODERN NEXT.JS
+            </div>
+            <div className="m6-metric">
+              <span>Load Time</span>
+              <span style={{ color: "#86efac" }}>0.4s</span>
+            </div>
+            <div className="m6-metric">
+              <span>Redirects</span>
+              <span style={{ color: "#86efac" }}>301 Synced</span>
+            </div>
+            <div className="m6-metric">
+              <span>SEO Score</span>
+              <span style={{ color: "#86efac" }}>100 / 100</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 const SERVICES = [
   {
     number: "01",
+    slug: "web-experiences-ui-ux",
     title: "High-Converting Web Experiences & UI/UX",
     description:
-      "Precision-engineered Next.js and React web builds with tactile micro-interactions and sub-second loading that guide visitors straight to action, delivered 100% white-label under your agency's brand.",
-    image: "/images/service-1.jpg",
-    investmentCopy:
-      "Builds start at $1,200 flat per sprint, covering Figma-to-code engineering, animations, Core Web Vitals optimization, and staging handoff in 3 to 5 business days.",
+      "Fast Next.js and React websites built to turn visitors into leads, delivered 100% white-label under your agency's brand.",
+    Mockup: WebMockup,
     included: [
-      "Figma-to-Code with 100% pixel fidelity",
-      "Custom Next.js, React & Tailwind CSS architecture",
-      "98+ Google PageSpeed mobile score baseline",
-      "Smooth Framer Motion micro-interactions & UI",
-      "Dynamic lead capture & booking form integration",
-      "On-page semantic SEO & metadata structure",
-      "Cross-device QA testing across iOS, Android & Desktop",
-      "Zero-downtime Vercel or custom cloud deployment",
+      "Figma-to-code with pixel-accurate responsiveness",
+      "Custom Next.js, React & Tailwind CSS builds",
+      "Tuned for Core Web Vitals & fast mobile load times",
+      "Clean Framer Motion animations & UI interactions",
+      "Lead capture & direct booking form integrations",
+      "On-page technical SEO & metadata setup",
+      "Cross-device QA across iOS, Android & Desktop",
+      "Zero-downtime Vercel or cloud deployment",
     ],
   },
   {
     number: "02",
+    slug: "ai-agents-voice-crm",
     title: "AI Agents, Voice Systems & CRM Automation",
     description:
-      "Help your clients capture, qualify, and book leads 24/7 without manual staff overhead. We engineer custom AI voice and chat agents wired directly into GoHighLevel and live CRMs.",
-    image: "/images/service-2.jpg",
-    investmentCopy:
-      "Turnkey AI agent deployments start at $1,500 flat, including prompt-injection guardrails, CRM webhook sync, and 4 to 7 day sprint delivery so you can command 50–70% agency margins.",
+      "Help your clients capture, qualify, and book leads 24/7 without adding headcount. We build custom AI voice and chat agents wired straight into GoHighLevel and live CRMs.",
+    Mockup: AiCrmMockup,
     included: [
-      "Intelligent 24/7 AI chat & neural voice intake agents",
+      "24/7 AI chat & voice intake agents",
       "Live CRM order, booking & lead status lookups",
       "Two-way GoHighLevel (GHL) calendar & pipeline sync",
       "Automated SMS & email follow-up workflows",
-      "Prompt-injection hardening & guardrail sandboxing",
-      "Human manager escalation & direct phone handoff",
-      "Real-time telemetry & conversation logging",
-      "White-labeled admin dashboard for your client",
+      "Prompt-injection guardrails & sandboxed testing",
+      "Human manager escalation & direct call handoff",
+      "Live conversation logs & performance tracking",
+      "White-label admin dashboard for your client",
     ],
   },
   {
     number: "03",
+    slug: "custom-software-portals",
     title: "Custom Software, Portals & Mobile Frontends",
     description:
-      "When off-the-shelf SaaS breaks down, we engineer tailored client portals, internal CRMs, and multi-tenant web applications fitted to your client's exact operational workflow.",
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&h=750&q=85",
-    investmentCopy:
-      "Custom portal & SaaS builds are scoped with fixed milestones within 24-48 hours, with 1 to 3 week sprint execution and full IP/GitHub ownership transferred at launch.",
+      "When off-the-shelf SaaS falls short, we build custom client portals, internal CRMs, and multi-tenant web apps matched to your client's exact workflow.",
+    Mockup: PortalMockup,
     included: [
-      "Bespoke CRMs, client portals & admin dashboards",
+      "Custom CRMs, client portals & admin dashboards",
       "Role-based access control (RBAC) & secure auth",
       "Stripe Connect, invoicing & subscription billing",
-      "Rock-solid Node.js, PostgreSQL or MongoDB backends",
+      "Node.js, PostgreSQL & MongoDB backends",
       "Third-party REST, GraphQL & ERP API integrations",
-      "Responsive cross-device web & PWA frontends",
-      "Automated error monitoring & structured logging",
+      "Responsive web & PWA mobile frontends",
+      "Automated error tracking & structured logging",
       "Full source code & documentation handoff",
     ],
   },
   {
     number: "04",
+    slug: "audits-security-deployment",
     title: "Audits, Security & White-Glove Deployment",
     description:
-      "Guarantee every project you hand over to a client is bulletproof. We run deep vulnerability scans, Row-Level Security checks, and speed diagnostics before your client ever sees a link.",
-    image:
-      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&h=750&q=85",
-    investmentCopy:
-      "15-point technical & security audits are delivered in 48 hours as a neutral, white-label PDF, ready to forward to your client or pair with a flat-rate $420+ remediation sprint.",
+      "Make sure every build you hand over holds up under real traffic. We run vulnerability checks, database security audits, and speed diagnostics before your client ever sees a staging link.",
+    Mockup: SecurityAuditMockup,
     included: [
-      "Client bundle API key & environment leak inspection",
+      "Exposed API key & environment variable checks",
       "Database Row-Level Security (RLS) permission audits",
       "AI agent prompt-injection & jailbreak testing",
-      "Core Web Vitals & render-blocking script remediation",
+      "Core Web Vitals & render-blocking script fixes",
       "End-to-end cross-browser & mobile QA testing",
       "Domain DNS, SSL & staging environment setup",
-      "CI/CD pipeline configuration on Vercel, AWS or Netlify",
-      "White-labeled executive health report for your client",
+      "CI/CD deployment on Vercel, AWS or Netlify",
+      "White-label health report ready for your client",
     ],
   },
   {
     number: "05",
-    title: "Vibe Code Clean Up & Prototype Refactoring",
+    slug: "vibe-code-cleanup",
+    title: "Vibe Code Clean Up & Refactoring",
     description:
-      "Rescuing messy, fragile AI-generated prototypes into clean, modular, production-grade software. We untangle monolithic files and patch security holes without rewriting from scratch.",
-    image:
-      "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&h=750&q=85",
-    investmentCopy:
-      "Codebase rescue sprints start at $950 flat with a 2 to 5 day turnaround, turning unstable Cursor, Lovable, or Bolt prototypes into scalable production apps.",
+      "We turn messy AI-generated prototypes into clean, maintainable software, untangling bloated files and patching security gaps without starting from scratch.",
+    Mockup: VibeCleanupMockup,
     included: [
-      "Anti-'vibe-code' diagnostics & edge-case stabilization",
+      "Full codebase diagnostics & edge-case fixes",
       "Breaking 1,000+ line files into modular components",
-      "Strict TypeScript typing & Zod API schema validation",
+      "Strict TypeScript typing & Zod API validation",
       "Memory leak, hydration & infinite re-render fixes",
-      "Database query optimization & state decoupling",
+      "Database query optimization & state cleanup",
       "Removing hardcoded secrets & unsafe client calls",
-      "Clean Git history & maintainable folder structure",
+      "Clean Git history & organized folder structure",
       "Optional monthly maintenance retainer handoff",
     ],
   },
   {
     number: "06",
+    slug: "legacy-migrations",
     title: "Legacy to Modern Migrations",
     description:
-      "Modernize slow, plugin-bloated WordPress, PHP, and legacy storefronts into sub-second Next.js and headless architectures while preserving 100% of search rankings and data.",
-    image: "/images/service-6.jpg",
-    investmentCopy:
-      "Zero-downtime migrations are scoped within 24 hours at fixed partner pricing, delivering 99+ mobile PageSpeed scores and lower hosting overhead.",
+      "Move slow, plugin-heavy WordPress, PHP, and legacy stores to fast Next.js and headless builds while protecting search rankings and customer data.",
+    Mockup: MigrationMockup,
     included: [
-      "WordPress & PHP to static/SSR Next.js migrations",
+      "WordPress & PHP to Next.js migrations",
       "Headless Shopify & custom Storefront API checkouts",
-      "100% SEO preservation & automated 301 redirect maps",
+      "SEO preservation & automated 301 redirect mapping",
       "Zero-downtime customer & product data transfer",
-      "Elimination of vulnerable third-party plugins",
-      "Sub-second page transitions & edge caching",
+      "Removal of bloated, vulnerable third-party plugins",
+      "Fast page transitions & edge caching",
       "Clean headless CMS setup for easy client edits",
-      "Post-launch monitoring & 2–4 hour priority support",
+      "Post-launch monitoring & priority partner support",
     ],
   },
 ];
 
 export default function ServicesPage() {
-  const [slideIdx, setSlideIdx] = useState(0);
-
   return (
     <>
       <SvgSprites />
@@ -139,483 +443,736 @@ export default function ServicesPage() {
                 background: #000000;
                 min-height: 100vh;
                 padding-top: 132px;
-                padding-bottom: 84px;
+                padding-bottom: 100px;
                 font-family: var(--font-main), 'Satoshi', sans-serif;
-              }
-              .srv-container {
-                max-width: 1120px;
-                margin: 0 auto;
-                padding: 0 24px;
+                color: #f4f4f5;
+                position: relative;
+                overflow: hidden;
               }
               .srv-hero {
+                max-width: 820px;
+                margin: 0 auto 88px;
+                padding: 0 24px;
                 text-align: center;
-                max-width: 760px;
-                margin: 0 auto 72px;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                gap: 14px;
+                position: relative;
+                z-index: 2;
               }
               .srv-hero h1 {
                 margin: 0;
-              }
-              .srv-hero .subtext {
-                margin: 0;
-              }
-
-              /* Alternating Service Rows */
-              .srv-list {
-                display: flex;
-                flex-direction: column;
-                gap: 88px;
-              }
-              .srv-row {
-                display: grid;
-                grid-template-columns: 0.92fr 1.08fr;
-                gap: 56px;
-                align-items: center;
-              }
-              .srv-row.reversed .srv-card-col {
-                order: 2;
-              }
-              .srv-row.reversed .srv-info-col {
-                order: 1;
-              }
-
-              /* Left/Right Glassmorphic Investment Card */
-              .srv-invest-card {
-                position: relative;
-                background: linear-gradient(
-                  180deg,
-                  rgba(24, 26, 35, 0.72) 0%,
-                  rgba(10, 11, 16, 0.92) 100%
-                );
-                backdrop-filter: blur(22px);
-                -webkit-backdrop-filter: blur(22px);
-                border: 1px solid rgba(255, 255, 255, 0.12);
-                border-radius: 18px;
-                overflow: hidden;
-                box-shadow:
-                  0 26px 64px rgba(0, 0, 0, 0.7),
-                  inset 0 1px 0 rgba(255, 255, 255, 0.16);
-                transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
-              }
-              .srv-invest-card::before {
-                content: "";
-                position: absolute;
-                top: -70px;
-                left: 50%;
-                transform: translateX(-50%);
-                width: 280px;
-                height: 160px;
-                border-radius: 50%;
-                background: radial-gradient(
-                  circle,
-                  rgba(255, 69, 51, 0.18) 0%,
-                  rgba(56, 189, 248, 0.08) 55%,
-                  transparent 75%
-                );
-                filter: blur(42px);
-                pointer-events: none;
-              }
-              .srv-invest-card:hover {
-                transform: translateY(-3px);
-                border-color: rgba(255, 255, 255, 0.2);
-                box-shadow:
-                  0 32px 76px rgba(0, 0, 0, 0.78),
-                  inset 0 1px 0 rgba(255, 255, 255, 0.22);
-              }
-              .srv-invest-img-wrap {
-                position: relative;
-                width: 100%;
-                aspect-ratio: 16 / 10;
-                overflow: hidden;
-                background: #08090d;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-              }
-              .srv-invest-img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                display: block;
-                transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-              }
-              .srv-invest-card:hover .srv-invest-img {
-                transform: scale(1.04);
-              }
-              .srv-slider-btn {
-                position: absolute;
-                top: 50%;
-                transform: translateY(-50%);
-                z-index: 4;
-                width: 34px;
-                height: 34px;
-                border-radius: 50%;
-                background: rgba(10, 11, 16, 0.72);
-                border: 1px solid rgba(255, 255, 255, 0.22);
-                color: #ffffff;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                cursor: pointer;
-                backdrop-filter: blur(10px);
-                -webkit-backdrop-filter: blur(10px);
-                transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-              }
-              .srv-slider-btn:hover {
-                background: #ff4533;
-                border-color: #ff4533;
-                transform: translateY(-50%) scale(1.06);
-              }
-              .srv-slider-btn.prev {
-                left: 12px;
-              }
-              .srv-slider-btn.next {
-                right: 12px;
-              }
-              .srv-slider-dots {
-                position: absolute;
-                bottom: 12px;
-                left: 50%;
-                transform: translateX(-50%);
-                z-index: 4;
-                display: inline-flex;
-                align-items: center;
-                gap: 6px;
-                padding: 5px 10px;
-                border-radius: 999px;
-                background: rgba(10, 11, 16, 0.75);
-                border: 1px solid rgba(255, 255, 255, 0.16);
-                backdrop-filter: blur(10px);
-                -webkit-backdrop-filter: blur(10px);
-              }
-              .srv-slider-dot {
-                padding: 2px 8px;
-                border-radius: 999px;
-                border: none;
-                background: transparent;
-                color: rgba(255, 255, 255, 0.6);
-                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-                font-size: 11px;
-                font-weight: 600;
-                cursor: pointer;
-                transition: all 0.2s ease;
-              }
-              .srv-slider-dot.active {
-                background: #ff4533;
-                color: #ffffff;
-              }
-              .srv-invest-body {
-                position: relative;
-                z-index: 2;
-                padding: 30px 28px 32px;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                text-align: center;
-                gap: 14px;
-              }
-              .srv-invest-meta {
-                display: inline-flex;
-                align-items: center;
-                gap: 8px;
-                padding: 5px 12px;
-                border-radius: 999px;
-                background: rgba(255, 255, 255, 0.05);
-                border: 1px solid rgba(255, 255, 255, 0.1);
-                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-                font-size: 11px;
-                font-weight: 600;
-                letter-spacing: 0.05em;
-                text-transform: uppercase;
-                color: rgba(255, 255, 255, 0.78);
-                margin-bottom: 4px;
-              }
-              .srv-invest-meta-dot {
-                width: 6px;
-                height: 6px;
-                border-radius: 50%;
-                background: #ff4533;
-                box-shadow: 0 0 8px rgba(255, 69, 51, 0.8);
-              }
-              .srv-invest-title {
-                font-size: 24px;
-                font-weight: 500;
-                letter-spacing: -0.025em;
-                color: #ffffff;
-                margin: 0;
-              }
-              .srv-invest-copy {
-                font-size: 14px;
-                line-height: 1.62;
-                color: rgba(255, 255, 255, 0.62);
-                margin: 0 0 6px 0;
-                max-width: 390px;
-              }
-              .srv-book-btn {
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                padding: 11px 24px;
-                border-radius: 7px;
-                background: #ff4533;
-                color: #ffffff;
-                font-size: 14px;
-                font-weight: 600;
-                text-decoration: none;
-                transition: background 0.2s ease, transform 0.2s ease;
-              }
-              .srv-book-btn:hover {
-                background: #ff5b4a;
-                transform: translateY(-1px);
-              }
-
-              /* Service Details Column */
-              .srv-info-col {
-                display: flex;
-                flex-direction: column;
-                align-items: flex-start;
-              }
-              .srv-title-wrap {
-                position: relative;
-                padding-left: 18px;
-                margin: 0 0 16px 0;
-              }
-              .srv-title-wrap::before {
-                content: "";
-                position: absolute;
-                left: 0;
-                top: 4px;
-                bottom: 4px;
-                width: 3px;
-                border-radius: 999px;
-                background: linear-gradient(
-                  180deg,
-                  #ff4533 0%,
-                  rgba(255, 69, 51, 0.4) 70%,
-                  transparent 100%
-                );
-              }
-              .srv-title-index {
-                display: block;
-                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-                font-size: 11px;
-                font-weight: 600;
-                letter-spacing: 0.14em;
-                text-transform: uppercase;
-                color: rgba(255, 255, 255, 0.45);
-                margin-bottom: 6px;
-              }
-              .srv-title {
-                font-size: clamp(28px, 3.2vw, 40px);
+                font-size: clamp(2.4rem, 5.4vw, 4.1rem);
                 font-weight: 600;
                 letter-spacing: -0.035em;
-                line-height: 1.14;
-                margin: 0;
-                text-align: left;
-                background: linear-gradient(135deg, #ffffff 0%, #e4e4e7 58%, #9ca3af 100%);
-                -webkit-background-clip: text;
-                background-clip: text;
-                -webkit-text-fill-color: transparent;
+                line-height: 1.08;
                 color: #ffffff;
               }
-              .srv-desc {
-                font-size: 15px;
+              .srv-hero h1 .serif {
+                display: block;
+                font-family: var(--font-serif), 'Instrument Serif', serif;
+                font-style: italic;
+                font-weight: 400;
+                font-size: clamp(2.7rem, 6vw, 4.6rem);
+                color: #e4e4e7;
+                margin-top: 4px;
+              }
+              .srv-hero .subtext {
+                margin: 22px auto 0;
+                max-width: 580px;
+                font-size: 16.5px;
+                color: #a1a1aa;
                 line-height: 1.65;
-                color: rgba(255, 255, 255, 0.65);
+              }
+
+              .v1-services {
+                max-width: 1180px;
+                margin: 0 auto;
+                padding: 0 24px 96px;
+                display: flex;
+                flex-direction: column;
+                gap: 104px;
+                position: relative;
+                z-index: 2;
+              }
+              .v1-row {
+                display: grid;
+                grid-template-columns: 1fr 1.05fr;
+                gap: 64px;
+                align-items: center;
+                scroll-margin-top: 110px;
+              }
+              .v1-row.reverse .v1-visual {
+                order: -1;
+              }
+              .v1-title-wrap {
+                display: flex;
+                align-items: flex-start;
+                gap: 14px;
+                margin-bottom: 16px;
+              }
+              .v1-red-bar {
+                width: 3px;
+                height: 36px;
+                background: #ef4444;
+                border-radius: 2px;
+                margin-top: 4px;
+                flex-shrink: 0;
+              }
+              .v1-content h2 {
+                margin: 0;
+                font-family: var(--font-main), 'Satoshi', sans-serif;
+                font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+                font-weight: 600;
+                letter-spacing: -0.025em;
+                line-height: 1.2;
+                color: #ffffff;
+              }
+              .v1-desc {
+                font-size: 16px;
+                color: rgba(255, 255, 255, 0.82);
+                line-height: 1.7;
                 margin: 0 0 26px 0;
               }
-              .srv-included-heading {
-                font-size: 22px;
-                font-weight: 500;
-                letter-spacing: -0.02em;
+              .v1-inc-label {
+                font-family: var(--font-main), 'Satoshi', sans-serif;
+                font-size: 18px;
+                font-weight: 600;
+                letter-spacing: -0.015em;
                 color: #ffffff;
                 margin: 0 0 16px 0;
               }
-              .srv-included-list {
+              .v1-list {
                 list-style: none;
                 padding: 0;
                 margin: 0;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 13px 22px;
+              }
+              .v1-list li {
+                font-size: 14.5px;
+                color: rgba(255, 255, 255, 0.9);
+                display: flex;
+                align-items: flex-start;
+                gap: 10px;
+                line-height: 1.55;
+              }
+              .v1-list li::before {
+                content: "";
+                width: 5px;
+                height: 5px;
+                border-radius: 50%;
+                background: #ef4444;
+                margin-top: 8px;
+                flex-shrink: 0;
+              }
+
+              /* Architectural Mockup Frames */
+              .mockup-frame {
+                background: #0a0a0c;
+                border: 1px solid rgba(255, 255, 255, 0.09);
+                border-radius: 12px;
+                overflow: hidden;
+                color: #e4e4e7;
+                font-family: var(--font-main), 'Satoshi', sans-serif;
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+                width: 100%;
+              }
+              .mockup-topbar {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 10px 14px;
+                background: rgba(255, 255, 255, 0.025);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                font-size: 11px;
+                color: #71717a;
+              }
+              .mockup-dots {
+                display: flex;
+                gap: 6px;
+              }
+              .mockup-dots span {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.14);
+              }
+              .mockup-dots span:first-child {
+                background: rgba(239, 68, 68, 0.75);
+              }
+              .mockup-body {
+                padding: 18px;
+              }
+
+              /* Mockup 1: Web Experiences & UI/UX */
+              .m1-grid {
+                display: grid;
+                grid-template-columns: 1.25fr 0.75fr;
+                gap: 12px;
+              }
+              .m1-canvas {
+                background: #111114;
+                border: 1px solid rgba(255, 255, 255, 0.07);
+                border-radius: 8px;
+                padding: 14px;
                 display: flex;
                 flex-direction: column;
-                gap: 11px;
+                gap: 10px;
               }
-              .srv-included-list li {
-                position: relative;
-                padding-left: 16px;
-                font-size: 14.5px;
-                line-height: 1.5;
-                color: rgba(255, 255, 255, 0.86);
+              .m1-wire-nav {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
               }
-              .srv-included-list li::before {
-                content: "";
-                position: absolute;
-                left: 0;
-                top: 9px;
-                width: 4px;
-                height: 4px;
+              .m1-pill {
+                height: 6px;
+                border-radius: 3px;
+                background: rgba(255, 255, 255, 0.14);
+              }
+              .m1-hero-box {
+                background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%);
+                border: 1px dashed rgba(255, 255, 255, 0.12);
+                border-radius: 6px;
+                padding: 12px;
+              }
+              .m1-cards {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+              }
+              .m1-card-mini {
+                height: 36px;
+                border-radius: 5px;
+                background: rgba(255, 255, 255, 0.035);
+                border: 1px solid rgba(255, 255, 255, 0.06);
+              }
+              .m1-side {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+              }
+              .m1-score-card {
+                background: #111114;
+                border: 1px solid rgba(34, 197, 94, 0.25);
+                border-radius: 8px;
+                padding: 12px;
+                text-align: center;
+              }
+              .m1-ring {
+                width: 52px;
+                height: 52px;
                 border-radius: 50%;
-                background: rgba(255, 255, 255, 0.72);
+                border: 3px solid #22c55e;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 6px;
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                font-size: 16px;
+                font-weight: 600;
+                color: #4ade80;
+                background: rgba(34, 197, 94, 0.08);
+              }
+              .m1-score-label {
+                font-size: 10.5px;
+                color: #a1a1aa;
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+              }
+              .m1-tokens {
+                background: #111114;
+                border: 1px solid rgba(255, 255, 255, 0.07);
+                border-radius: 8px;
+                padding: 10px;
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                font-size: 10px;
+                color: #a1a1aa;
+              }
+              .m1-swatch-row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+              }
+              .m1-swatch {
+                width: 12px;
+                height: 12px;
+                border-radius: 3px;
+              }
+
+              /* Mockup 2: AI Agents & CRM Automation */
+              .m2-flow {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+              }
+              .m2-node {
+                background: #111114;
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 8px;
+                padding: 11px 13px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+              }
+              .m2-node.active-node {
+                border-color: rgba(239, 68, 68, 0.35);
+                background: rgba(239, 68, 68, 0.04);
+              }
+              .m2-title {
+                font-size: 12.5px;
+                font-weight: 600;
+                color: #ffffff;
+              }
+              .m2-meta {
+                font-size: 10.5px;
+                color: #a1a1aa;
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                margin-top: 2px;
+              }
+              .m2-wave {
+                display: flex;
+                align-items: center;
+                gap: 3px;
+                height: 18px;
+              }
+              .m2-wave span {
+                width: 2.5px;
+                background: #ef4444;
+                border-radius: 2px;
+              }
+              .m2-connector {
+                width: 1px;
+                height: 12px;
+                background: rgba(255, 255, 255, 0.16);
+                margin: -4px auto;
+              }
+              .m2-badge {
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                font-size: 10px;
+                padding: 3px 7px;
+                border-radius: 4px;
+                background: rgba(34, 197, 94, 0.12);
+                color: #4ade80;
+                border: 1px solid rgba(34, 197, 94, 0.25);
+                white-space: nowrap;
+              }
+              .m2-badge.red {
+                background: rgba(239, 68, 68, 0.12);
+                color: #f87171;
+                border-color: rgba(239, 68, 68, 0.28);
+              }
+
+              /* Mockup 3: Custom Software & Portals */
+              .m3-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 12px;
+                flex-wrap: wrap;
+                gap: 8px;
+              }
+              .m3-roles {
+                display: flex;
+                gap: 6px;
+              }
+              .m3-role {
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                font-size: 10px;
+                padding: 3px 7px;
+                border-radius: 4px;
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.09);
+                color: #d4d4d8;
+              }
+              .m3-role.owner {
+                border-color: rgba(239, 68, 68, 0.35);
+                color: #fca5a5;
+              }
+              .m3-chart-box {
+                background: #111114;
+                border: 1px solid rgba(255, 255, 255, 0.07);
+                border-radius: 8px;
+                padding: 12px;
+                margin-bottom: 10px;
+              }
+              .m3-chart-head {
+                display: flex;
+                justify-content: space-between;
+                font-size: 11px;
+                color: #a1a1aa;
+                margin-bottom: 8px;
+              }
+              .m3-delta {
+                color: #4ade80;
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+              }
+              .m3-stats {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+              }
+              .m3-stat {
+                background: #111114;
+                border: 1px solid rgba(255, 255, 255, 0.07);
+                border-radius: 6px;
+                padding: 8px 10px;
+              }
+              .m3-stat-label {
+                font-size: 10px;
+                color: #71717a;
+              }
+              .m3-stat-val {
+                font-size: 13px;
+                font-weight: 600;
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                color: #ffffff;
+                margin-top: 2px;
+              }
+
+              /* Mockup 4: Audits & Security */
+              .m4-term {
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                font-size: 11px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+              }
+              .m4-banner {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 9px 12px;
+                border-radius: 6px;
+                background: rgba(34, 197, 94, 0.08);
+                border: 1px solid rgba(34, 197, 94, 0.25);
+                color: #4ade80;
+                font-weight: 600;
+                gap: 8px;
+              }
+              .m4-row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 7px 10px;
+                border-radius: 6px;
+                background: #111114;
+                border: 1px solid rgba(255, 255, 255, 0.06);
+                color: #d4d4d8;
+                gap: 8px;
+              }
+              .m4-pass {
+                color: #4ade80;
+                font-size: 10px;
+                flex-shrink: 0;
+              }
+
+              /* Mockup 5: Vibe Code Clean Up */
+              .m5-split {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                font-size: 10.5px;
+              }
+              .m5-pane {
+                background: #111114;
+                border: 1px solid rgba(255, 255, 255, 0.07);
+                border-radius: 8px;
+                padding: 11px;
+                display: flex;
+                flex-direction: column;
+                gap: 7px;
+              }
+              .m5-pane.before {
+                border-color: rgba(239, 68, 68, 0.25);
+              }
+              .m5-pane.after {
+                border-color: rgba(34, 197, 94, 0.25);
+              }
+              .m5-line {
+                padding: 4px 6px;
+                border-radius: 4px;
+                line-height: 1.35;
+              }
+              .m5-line.err {
+                background: rgba(239, 68, 68, 0.1);
+                color: #fca5a5;
+              }
+              .m5-line.ok {
+                background: rgba(34, 197, 94, 0.1);
+                color: #86efac;
+              }
+
+              /* Mockup 6: Legacy to Modern Migrations */
+              .m6-compare {
+                display: grid;
+                grid-template-columns: 1fr auto 1fr;
+                align-items: center;
+                gap: 10px;
+              }
+              .m6-col {
+                background: #111114;
+                border: 1px solid rgba(255, 255, 255, 0.07);
+                border-radius: 8px;
+                padding: 12px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+              }
+              .m6-col.modern {
+                border-color: rgba(34, 197, 94, 0.3);
+                background: rgba(34, 197, 94, 0.03);
+              }
+              .m6-metric {
+                display: flex;
+                justify-content: space-between;
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                font-size: 10.5px;
+                padding-top: 6px;
+                border-top: 1px solid rgba(255, 255, 255, 0.06);
+                gap: 8px;
+              }
+              .m6-arrow {
+                width: 26px;
+                height: 26px;
+                border-radius: 50%;
+                background: rgba(239, 68, 68, 0.15);
+                border: 1px solid rgba(239, 68, 68, 0.35);
+                color: #f87171;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 12px;
+              }
+
+              /* Bottom CTA (Consistent with Security & other pages) */
+              .v1-cta {
+                max-width: 1180px;
+                margin: 0 auto;
+                padding: 0 24px;
+                position: relative;
+                z-index: 2;
+              }
+              .editorial-cta-box {
+                padding: 56px 36px;
+                background: rgba(9, 9, 11, 0.72);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 20px;
+                text-align: center;
+                position: relative;
+                overflow: hidden;
+              }
+              .editorial-cta-inner {
+                position: relative;
+                z-index: 2;
+              }
+              .editorial-cta-box h3 {
+                font-size: clamp(26px, 3.2vw, 36px);
+                font-weight: 600;
+                letter-spacing: -0.025em;
+                color: #ffffff;
+                margin: 0 0 16px 0;
+              }
+              .editorial-cta-box h3 .serif-italic {
+                font-family: var(--font-serif), 'Instrument Serif', serif;
+                font-style: italic;
+                font-weight: 400;
+              }
+              .editorial-cta-box p {
+                font-size: 16.5px;
+                line-height: 1.68;
+                color: rgba(255, 255, 255, 0.84);
+                max-width: 600px;
+                margin: 0 auto 28px;
+              }
+              .editorial-cta-actions {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 12px;
+                flex-wrap: wrap;
+              }
+              .editorial-cta-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                background: #ff4533;
+                color: #ffffff;
+                font-size: 15px;
+                font-weight: 600;
+                padding: 13px 26px;
+                border-radius: 10px;
+                text-decoration: none;
+                transition: background 0.2s ease;
+              }
+              .editorial-cta-btn:hover {
+                background: #ff5a4a;
+              }
+              .editorial-cta-btn-sec {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                color: #ffffff;
+                font-size: 15px;
+                font-weight: 600;
+                padding: 13px 24px;
+                border-radius: 10px;
+                text-decoration: none;
+                transition: background 0.2s ease, border-color 0.2s ease;
+              }
+              .editorial-cta-btn-sec:hover {
+                background: rgba(255, 255, 255, 0.1);
+                border-color: rgba(255, 255, 255, 0.28);
               }
 
               @media (max-width: 900px) {
-                .srv-list {
+                .v1-services {
                   gap: 64px;
                 }
-                .srv-row {
+                .v1-row {
                   grid-template-columns: 1fr;
-                  gap: 28px;
+                  gap: 32px;
                 }
-                .srv-row.reversed .srv-card-col {
-                  order: 2;
+                .v1-row.reverse .v1-visual {
+                  order: 0;
                 }
-                .srv-row.reversed .srv-info-col {
-                  order: 1;
-                }
-                .srv-card-col {
-                  order: 2;
-                }
-                .srv-info-col {
-                  order: 1;
+                .v1-list {
+                  grid-template-columns: 1fr;
                 }
               }
               @media (max-width: 640px) {
+                .sec-hero-orb {
+                  top: -210px !important;
+                  width: 420px !important;
+                  height: 420px !important;
+                  opacity: 0.5 !important;
+                  transform: translateX(-50%) scale(0.88) !important;
+                  display: block !important;
+                }
                 .srv-page {
                   padding-top: 108px;
-                  padding-bottom: 56px;
-                }
-                .srv-container {
-                  padding: 0 16px;
+                  padding-bottom: 64px;
                 }
                 .srv-hero {
-                  margin-bottom: 48px;
+                  margin-bottom: 56px;
+                  padding: 0 16px;
                 }
-                .srv-invest-body {
-                  padding: 24px 18px 26px;
+                .v1-services {
+                  padding: 0 16px 64px;
                 }
-                .srv-book-btn {
-                  width: 100%;
+                .v1-cta {
+                  padding: 0 16px;
+                }
+                .v1-cta-box {
+                  padding: 40px 20px;
+                }
+              }
+              @media (max-width: 560px) {
+                .m1-grid,
+                .m5-split,
+                .m6-compare {
+                  grid-template-columns: 1fr;
+                }
+                .m6-arrow {
+                  margin: 0 auto;
+                  transform: rotate(90deg);
                 }
               }
             `,
           }}
         />
 
-        <div className="srv-container">
-          <div className="srv-hero">
-            <span className="badge">WHITE-LABEL SERVICES</span>
-            <h1>
-              Engineering Built to{" "}
-              <span className="serif">Scale Your Agency.</span>
-            </h1>
-            <p className="subtext">
-              Fixed partner pricing, 24-48 hour scoping, and 100% white-label delivery across web platforms, AI agents, and custom software.
-            </p>
-          </div>
-
-          <div className="srv-list">
-            {SERVICES.map((service, idx) => {
-              const isReversed = idx % 2 === 1;
-              return (
-                <article
-                  key={service.number}
-                  className={`srv-row ${isReversed ? "reversed" : ""}`}
-                >
-                  <div className="srv-card-col">
-                    <div className="srv-invest-card">
-                      <div className="srv-invest-img-wrap">
-                        {service.images ? (
-                          <>
-                            <img
-                              src={service.images[slideIdx % service.images.length]}
-                              alt={`${service.title} - Slide ${slideIdx + 1}`}
-                              className="srv-invest-img"
-                            />
-                            <button
-                              type="button"
-                              className="srv-slider-btn prev"
-                              aria-label="Previous image"
-                              onClick={() =>
-                                setSlideIdx(
-                                  (prev) =>
-                                    (prev - 1 + service.images.length) %
-                                    service.images.length
-                                )
-                              }
-                            >
-                              ‹
-                            </button>
-                            <button
-                              type="button"
-                              className="srv-slider-btn next"
-                              aria-label="Next image"
-                              onClick={() =>
-                                setSlideIdx(
-                                  (prev) => (prev + 1) % service.images.length
-                                )
-                              }
-                            >
-                              ›
-                            </button>
-                            <div className="srv-slider-dots">
-                              {service.images.map((_, i) => (
-                                <button
-                                  key={i}
-                                  type="button"
-                                  className={`srv-slider-dot ${
-                                    slideIdx === i ? "active" : ""
-                                  }`}
-                                  onClick={() => setSlideIdx(i)}
-                                >
-                                  #{i + 1}
-                                </button>
-                              ))}
-                            </div>
-                          </>
-                        ) : (
-                          <img
-                            src={service.image}
-                            alt={service.title}
-                            className="srv-invest-img"
-                            loading="lazy"
-                          />
-                        )}
-                      </div>
-                      <div className="srv-invest-body">
-                        <span className="srv-invest-meta">
-                          <span className="srv-invest-meta-dot" aria-hidden="true" />
-                          Service {service.number}
-                        </span>
-                        <h3 className="srv-invest-title">Project Investment</h3>
-                        <p className="srv-invest-copy">
-                          {service.investmentCopy}
-                        </p>
-                        <Link href="/book" className="srv-book-btn">
-                          Book a call
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="srv-info-col">
-                    <div className="srv-title-wrap">
-                      <h2 className="srv-title">{service.title}</h2>
-                    </div>
-                    <p className="srv-desc">{service.description}</p>
-                    <h3 className="srv-included-heading">
-                      What&apos;s included?
-                    </h3>
-                    <ul className="srv-included-list">
-                      {service.included.map((item, i) => (
-                        <li key={i}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+        {/* Hero-Style Spinning Orb Behind Top Header */}
+        <div
+          className="glow-box sec-hero-orb"
+          style={{
+            top: "-270px",
+            bottom: "auto",
+            left: "50%",
+            transform: "translateX(-50%) scale(0.82)",
+            opacity: 0.36,
+            zIndex: 0,
+          }}
+        >
+          <div className="glow-layer glow-1"></div>
+          <div className="glow-layer glow-2"></div>
         </div>
+
+        <section className="srv-hero">
+          <h1>
+            White-Label Engineering
+            <span className="serif">Built for Agencies.</span>
+          </h1>
+          <p className="subtext">
+            Everything your agency needs to deliver websites, AI agents, and custom apps without hiring developers.
+          </p>
+        </section>
+
+        <section className="v1-services">
+          {SERVICES.map((service, idx) => {
+            const isReversed = idx % 2 === 1;
+            const Mockup = service.Mockup;
+            return (
+              <article
+                key={service.number}
+                id={service.slug}
+                className={`v1-row ${isReversed ? "reverse" : ""}`}
+              >
+                <div className="v1-content">
+                  <div className="v1-title-wrap">
+                    <span className="v1-red-bar" aria-hidden="true" />
+                    <h2>{service.title}</h2>
+                  </div>
+                  <p className="v1-desc">{service.description}</p>
+                  <h3 className="v1-inc-label">What&apos;s included?</h3>
+                  <ul className="v1-list">
+                    {service.included.map((item, i) => (
+                      <li key={i}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="v1-visual">
+                  <Mockup />
+                </div>
+              </article>
+            );
+          })}
+        </section>
+
+        <section className="v1-cta">
+          <div className="editorial-cta-box">
+            <div className="editorial-cta-inner">
+              <h3>
+                Scale Your Fulfillment{" "}
+                <span className="serif-italic">Without Scaling Payroll.</span>
+              </h3>
+              <p>
+                Plug senior engineering directly into your agency workflow. Invisible to your clients, built for your margins.
+              </p>
+              <div className="editorial-cta-actions">
+                <Link href="/book" className="editorial-cta-btn">
+                  <span>Book a Scoping Call</span>
+                  <span>→</span>
+                </Link>
+                <Link href="/book" className="editorial-cta-btn-sec">
+                  <span>Request 15-Point Audit</span>
+                  <span>→</span>
+                </Link>
+              </div>
+            </div>
+            <div className="glow-box">
+              <div className="glow-layer glow-1"></div>
+            </div>
+          </div>
+        </section>
       </main>
       <Footer />
       <ChatWidget />

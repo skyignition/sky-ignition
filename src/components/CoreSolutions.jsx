@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export default function CoreSolutions() {
+  const router = useRouter();
   const handleCardMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
     e.currentTarget.style.setProperty("--mx", `${e.clientX - rect.left}px`);
@@ -12,6 +14,7 @@ export default function CoreSolutions() {
   const pillars = [
     {
       number: "01",
+      slug: "web-experiences-ui-ux",
       title: "High-Converting Web Experiences & UI/UX",
       pitch:
         "Fast, responsive websites and landing pages built to turn visitors into leads.",
@@ -43,6 +46,7 @@ export default function CoreSolutions() {
     },
     {
       number: "02",
+      slug: "ai-agents-voice-crm",
       title: "AI Agents, Voice Systems & CRM Automation",
       pitch:
         "Custom agents that answer inquiries, update CRMs, and book client calls around the clock.",
@@ -75,6 +79,7 @@ export default function CoreSolutions() {
     },
     {
       number: "03",
+      slug: "custom-software-portals",
       title: "Custom Software, Portals & Mobile Frontends",
       pitch:
         "Built from scratch for complex workflows and cases that standard SaaS tools can't handle.",
@@ -105,6 +110,7 @@ export default function CoreSolutions() {
     },
     {
       number: "04",
+      slug: "audits-security-deployment",
       title: "Audits, Security & White-Glove Deployment",
       pitch:
         "We handle QA testing, vulnerability fixes, and production hosting so you never sweat a client launch.",
@@ -135,6 +141,7 @@ export default function CoreSolutions() {
     },
     {
       number: "05",
+      slug: "vibe-code-cleanup",
       title: "Vibe Code Clean Up & Refactoring",
       pitch:
         "Fixing messy code, broken auth, and fragile databases in AI-built apps so they hold up in production.",
@@ -165,6 +172,7 @@ export default function CoreSolutions() {
     },
     {
       number: "06",
+      slug: "legacy-migrations",
       title: "Legacy to Modern Migrations",
       pitch:
         "Rebuild bloated WordPress and Shopify sites on Next.js to boost speed and Core Web Vitals.",
@@ -555,6 +563,7 @@ export default function CoreSolutions() {
               key={idx}
               className="cs-card-monolith"
               onMouseMove={handleCardMouseMove}
+              onClick={() => router.push(`/services#${pillar.slug}`)}
             >
               <span className="mono-corner tl" aria-hidden="true" />
               <span className="mono-corner tr" aria-hidden="true" />
@@ -567,7 +576,11 @@ export default function CoreSolutions() {
               <h3 className="mono-title">{pillar.title}</h3>
               <p className="mono-pitch">{pillar.pitch}</p>
               <div className="mono-footer">
-                <Link href="/services" className="cs-action-link">
+                <Link
+                  href={`/services#${pillar.slug}`}
+                  className="cs-action-link"
+                  onClick={(e) => e.stopPropagation()}
+                >
                   <span className="cs-action-text">View service</span>
                   <span className="cs-action-arrow">→</span>
                 </Link>

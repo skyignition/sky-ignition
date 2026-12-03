@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SvgSprites, Navbar, Footer } from "@/components";
 
 export const metadata = {
@@ -10,18 +11,18 @@ export default function SecurityPage() {
   const risks = [
     {
       title: "1. The Traffic Crash",
-      pain: "A client runs a big ad campaign, traffic spikes, and the site freezes or throws errors because the code wasn't built to scale.",
+      pain: "A client runs a big ad campaign, traffic spikes, and the site freezes or throws errors because the code wasn't built for real traffic.",
       cost: "Refunded retainers, wasted ad spend, and an angry client blaming your agency.",
     },
     {
       title: "2. The Silent Data Leak",
       pain: "Cheap builds often leave database doors unlocked or expose private API keys right in the browser code.",
-      cost: "Customer emails, leads, and payment details get scraped, turning a $5,000 web project into a legal nightmare.",
+      cost: "Customer emails, leads, and payment details get scraped, turning a routine client build into a legal headache.",
     },
     {
       title: "3. The \"Spaghetti Code\" Trap",
       pain: "AI-pasted code works until you need one small change, at which point three other features break.",
-      cost: "Simple updates take weeks, or you end up paying to rebuild the entire site from scratch.",
+      cost: "Simple updates drag on for weeks, or you end up paying to rebuild the entire site from scratch.",
     },
   ];
 
@@ -36,11 +37,11 @@ export default function SecurityPage() {
     },
     {
       title: "Clean, Maintainable Architecture",
-      desc: "No messy shortcuts. Talha and our engineering team write structured, documented code so future features can be added cleanly without breaking what already works.",
+      desc: "No messy shortcuts. Talha personally structures and reviews every codebase so future features can be added cleanly without breaking what already works.",
     },
     {
       title: "Pre-Launch Security & Stress Audit",
-      desc: "Before we ever hand you a staging link, we test forms, logins, permissions, and mobile responsiveness so you look like a hero on launch day.",
+      desc: "Before we ever hand you a staging link, we test forms, logins, permissions, and mobile responsiveness so launch day goes smoothly.",
     },
   ];
 
@@ -48,12 +49,12 @@ export default function SecurityPage() {
     {
       tag: "Pillar 01",
       title: "Exposed Keys, Data Leaks & Infrastructure Security",
-      desc: "Protecting your agency from data breaches, hijacked webhooks, and compliance nightmares.",
+      desc: "Protecting your agency from data breaches, hijacked webhooks, and client blowback.",
       points: [
         {
           num: "01",
           title: "Frontend Secret & API Key Exposure",
-          desc: "We inspect compiled production bundles and network payloads to ensure OpenAI keys, Supabase service-role tokens, and private Make/Zapier webhooks aren’t exposed in the browser where anyone can steal them.",
+          desc: "We inspect compiled production bundles and network payloads to make sure OpenAI keys, Supabase service-role tokens, and private Make/Zapier webhooks aren’t exposed in the browser where anyone can steal them.",
         },
         {
           num: "02",
@@ -63,7 +64,7 @@ export default function SecurityPage() {
         {
           num: "03",
           title: "Database Access & Row-Level Security (RLS)",
-          desc: "We verify that your database tables and API endpoints strictly enforce authentication rules, ensuring an unauthorized user can’t query, scrape, or overwrite your client’s customer records from the browser console.",
+          desc: "We verify that your database tables and API endpoints strictly enforce authentication rules, making sure an unauthorized user can’t query, scrape, or overwrite your client’s customer records from the browser console.",
         },
         {
           num: "04",
@@ -80,7 +81,7 @@ export default function SecurityPage() {
         {
           num: "05",
           title: "Above-the-Fold Render & LCP Bottlenecks",
-          desc: "We analyze hero media compression, server response times (TTFB), and asset priority to ensure the primary landing view renders in under 2.5 seconds, before paid mobile traffic bounces.",
+          desc: "We analyze hero media compression, server response times (TTFB), and asset priority so the primary landing view renders in under 2.5 seconds, before paid mobile traffic bounces.",
         },
         {
           num: "06",
@@ -95,41 +96,41 @@ export default function SecurityPage() {
         {
           num: "08",
           title: "Mobile Main-Thread & Interaction Responsiveness (INP)",
-          desc: "We profile JavaScript execution weight and heavy DOM animations to ensure butter-smooth scrolling and instant button response times on mid-range iOS and Android devices.",
+          desc: "We profile JavaScript execution weight and heavy DOM animations to ensure smooth scrolling and instant button response times on mid-range iOS and Android devices.",
         },
       ],
     },
     {
       tag: "Pillar 03",
       title: "AI Agent Guardrails & Prompt-Injection Defense",
-      desc: "Making sure your client’s AI chatbot doesn't hallucinate fake discounts, leak system prompts, or drain your API wallet.",
+      desc: "Making sure your client’s AI chatbot doesn't hallucinate fake discounts, leak system prompts, or drain your API budget.",
       points: [
         {
           num: "09",
           title: "Prompt Injection & System Instruction Extraction",
-          desc: "We run adversarial jailbreak attempts against your live AI agent to verify that users cannot trick the bot into ignoring its rules or revealing your proprietary system prompt.",
+          desc: "We run real jailbreak attempts against your live AI agent to verify that users cannot trick the bot into ignoring its rules or revealing your proprietary system prompt.",
         },
         {
           num: "10",
           title: "Brand Safety, Competitor & Discount Hallucinations",
-          desc: "We stress-test the agent with off-script edge cases, attempting to get it to recommend competitors, invent unauthorized pricing/discounts, or make legally binding promises.",
+          desc: "We stress-test the agent with off-script edge cases, trying to get it to recommend competitors, invent unauthorized pricing or discounts, or make binding promises.",
         },
         {
           num: "11",
           title: "API Token-Drain & Rate-Limit Protection",
-          desc: "We inspect the chat endpoint for payload size caps and IP rate-limiting, ensuring a malicious script can’t flood your widget with massive prompts and drain thousands of dollars in OpenAI/Anthropic credits overnight.",
+          desc: "We inspect the chat endpoint for payload size caps and IP rate-limiting, making sure a malicious script can’t flood your widget with massive prompts and rack up huge OpenAI or Anthropic bills overnight.",
         },
         {
           num: "12",
           title: "Dead-End Recovery & Human Handoff Routing",
-          desc: "We verify how the agent handles frustrated prospects or complex edge cases, ensuring it cleanly captures lead data and triggers an instant CRM/Slack alert instead of trapping the lead in a repetitive loop.",
+          desc: "We verify how the agent handles frustrated prospects or complex edge cases, making sure it cleanly captures lead data and triggers an instant CRM or Slack alert instead of trapping the lead in a repetitive loop.",
         },
       ],
     },
     {
       tag: "Pillar 04",
       title: "Mobile QA, Lead Capture & Conversion Integrity",
-      desc: "Ensuring every click, form submission, and calendar booking actually lands in your client's CRM.",
+      desc: "Making sure every click, form submission, and calendar booking actually lands in your client's CRM.",
       points: [
         {
           num: "13",
@@ -195,8 +196,8 @@ export default function SecurityPage() {
               }
               .editorial-lead {
                 font-size: 19px;
-                line-height: 1.7;
-                color: rgba(255, 255, 255, 0.68);
+                line-height: 1.72;
+                color: rgba(255, 255, 255, 0.84);
                 margin-bottom: 48px;
               }
 
@@ -229,9 +230,9 @@ export default function SecurityPage() {
                 font-weight: 400;
               }
               .editorial-sub {
-                font-size: 17px;
-                line-height: 1.68;
-                color: rgba(255, 255, 255, 0.62);
+                font-size: 17.5px;
+                line-height: 1.72;
+                color: rgba(255, 255, 255, 0.82);
                 margin-bottom: 34px;
               }
 
@@ -255,9 +256,9 @@ export default function SecurityPage() {
                 margin-bottom: 32px;
               }
               .editorial-item p {
-                font-size: 15.5px;
-                line-height: 1.68;
-                color: rgba(255, 255, 255, 0.65);
+                font-size: 16px;
+                line-height: 1.72;
+                color: rgba(255, 255, 255, 0.84);
                 margin: 8px 0;
               }
               .editorial-item strong {
@@ -278,7 +279,7 @@ export default function SecurityPage() {
                 font-size: 11px;
                 letter-spacing: 0.1em;
                 text-transform: uppercase;
-                color: rgba(255, 255, 255, 0.4);
+                color: rgba(255, 255, 255, 0.62);
                 margin-bottom: 14px;
               }
               .editorial-index-list {
@@ -290,9 +291,9 @@ export default function SecurityPage() {
                 gap: 10px;
               }
               .editorial-index-list a {
-                color: rgba(255, 255, 255, 0.75);
+                color: rgba(255, 255, 255, 0.88);
                 text-decoration: none;
-                font-size: 14.5px;
+                font-size: 15px;
                 transition: color 0.15s ease;
               }
               .editorial-index-list a:hover {
@@ -320,9 +321,9 @@ export default function SecurityPage() {
                 letter-spacing: -0.01em;
               }
               .editorial-check-content p {
-                font-size: 15px;
-                line-height: 1.65;
-                color: rgba(255, 255, 255, 0.65);
+                font-size: 15.5px;
+                line-height: 1.7;
+                color: rgba(255, 255, 255, 0.84);
                 margin: 0;
               }
 
@@ -350,9 +351,9 @@ export default function SecurityPage() {
                 font-weight: 700;
               }
               .pillar-desc {
-                font-size: 15px;
-                line-height: 1.65;
-                color: rgba(255, 255, 255, 0.58);
+                font-size: 16px;
+                line-height: 1.7;
+                color: rgba(255, 255, 255, 0.8);
                 margin: 0 0 28px 0;
                 text-align: left;
                 max-width: 760px;
@@ -373,9 +374,9 @@ export default function SecurityPage() {
                 margin-right: 8px;
               }
               .point-desc {
-                font-size: 14.5px;
-                line-height: 1.65;
-                color: rgba(255, 255, 255, 0.65);
+                font-size: 15.5px;
+                line-height: 1.72;
+                color: rgba(255, 255, 255, 0.84);
                 margin: 0;
               }
 
@@ -407,11 +408,18 @@ export default function SecurityPage() {
                 font-weight: 400;
               }
               .editorial-cta-box p {
-                font-size: 15.5px;
-                line-height: 1.62;
-                color: rgba(255, 255, 255, 0.65);
+                font-size: 16.5px;
+                line-height: 1.68;
+                color: rgba(255, 255, 255, 0.84);
                 max-width: 600px;
                 margin: 0 auto 28px;
+              }
+              .editorial-cta-actions {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 12px;
+                flex-wrap: wrap;
               }
               .editorial-cta-btn {
                 display: inline-flex;
@@ -429,6 +437,25 @@ export default function SecurityPage() {
               }
               .editorial-cta-btn:hover {
                 background: #ff5a4a;
+              }
+              .editorial-cta-btn-sec {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                color: #ffffff;
+                font-size: 15px;
+                font-weight: 600;
+                padding: 13px 24px;
+                border-radius: 10px;
+                text-decoration: none;
+                transition: background 0.2s ease, border-color 0.2s ease;
+              }
+              .editorial-cta-btn-sec:hover {
+                background: rgba(255, 255, 255, 0.1);
+                border-color: rgba(255, 255, 255, 0.28);
               }
               @media (max-width: 640px) {
                 .editorial-page {
@@ -475,7 +502,8 @@ export default function SecurityPage() {
                   line-height: 1.55;
                   margin-bottom: 22px;
                 }
-                .editorial-cta-btn {
+                .editorial-cta-btn,
+                .editorial-cta-btn-sec {
                   width: 100%;
                   padding: 13px 18px;
                   font-size: 14.5px;
@@ -517,8 +545,7 @@ export default function SecurityPage() {
             <ul className="editorial-index-list">
               <li><a href="#hidden-risks">1. The Hidden Risk of &ldquo;Vibe-Coded&rdquo; Fulfillment</a></li>
               <li><a href="#how-we-protect">2. How Sky Ignition Labs Protects Every Build</a></li>
-              <li><a href="#audit-protocol">3. 15-Point Architecture &amp; Security Protocol</a></li>
-              <li><a href="#partnership">4. Built for Agencies Who Care About Reputation</a></li>
+              <li><a href="#audit-protocol">3. The 15-Point Security &amp; QA Protocol</a></li>
             </ul>
           </div>
 
@@ -544,7 +571,7 @@ export default function SecurityPage() {
           <section id="how-we-protect">
             <h2 className="editorial-h2">How Sky Ignition Labs Protects Every Build</h2>
             <p className="editorial-sub">
-              Zero jargon, 100% peace of mind. We build websites, portals, and AI systems with the same security rigour used in enterprise web applications.
+              We build websites, portals, and AI systems with the same security standards used in production enterprise software, without slowing down your delivery.
             </p>
 
             {standards.map((std, idx) => (
@@ -563,10 +590,10 @@ export default function SecurityPage() {
           {/* Section 3: 15-Point Diagnostic Breakdown */}
           <section id="audit-protocol">
             <h2 className="editorial-h2">
-              Every blind spot cheap devs miss. <span className="serif-italic">Checked by hand.</span>
+              The 15-Point Security &amp; QA Protocol
             </h2>
             <p className="editorial-sub">
-              Automated scanners only catch surface-level fluff. Our engineering leads manually stress-test your client’s live website, booking flows, and AI agents across 15 critical failure points, delivering a plain-English, white-label diagnostic report in 48 hours.
+              Automated scanners only catch surface-level issues. We run this 15-point manual check before every build we launch, and we&apos;ll run the exact same audit on any live client site, booking flow, or AI agent you want inspected, delivered as a plain-English, white-label report.
             </p>
 
             {pillars.map((pillar, pIdx) => (
@@ -598,12 +625,18 @@ export default function SecurityPage() {
                 <span className="serif-italic">Never Lets You Down.</span>
               </h3>
               <p>
-                You shouldn&apos;t have to become a cybersecurity expert just to offer web development, custom portals, or AI agents. Partner with a technical pod that treats your clients&apos; data and uptime as seriously as you do.
+                Want to test our standards on a live project? Send over a client site or AI agent for a free 15-point white-label audit, or hop on a quick call to talk through an upcoming build.
               </p>
-              <a href="mailto:hello@skyignitionlabs.com" className="editorial-cta-btn">
-                <span>Book a 30-Minute Partner Call</span>
-                <span>→</span>
-              </a>
+              <div className="editorial-cta-actions">
+                <Link href="/book" className="editorial-cta-btn">
+                  <span>Request 15-Point Audit</span>
+                  <span>→</span>
+                </Link>
+                <Link href="/book" className="editorial-cta-btn-sec">
+                  <span>Schedule a quick call</span>
+                  <span>→</span>
+                </Link>
+              </div>
             </div>
             <div className="glow-box">
               <div className="glow-layer glow-1"></div>

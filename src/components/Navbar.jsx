@@ -571,7 +571,7 @@ export default function Navbar() {
                 aria-expanded={showcaseOpen}
                 aria-haspopup="menu"
               >
-                <span>Showcase</span>
+                <span>Case Studies</span>
                 <svg
                   className="nav-showcase-chevron"
                   width="12"
@@ -735,7 +735,7 @@ export default function Navbar() {
               <div className="nav-fs-left">
                 <span className="nav-fs-num">04</span>
                 <span className="nav-fs-title">
-                  Showcase
+                  Case Studies
                 </span>
               </div>
               <svg

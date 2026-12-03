@@ -13,9 +13,9 @@ export default function FurniroCaseStudyPage() {
   const galleryImages = [
     {
       src: "/images/furniro1.png",
-      title: "Furniro - Modern Furniture E-Commerce Storefront",
+      title: "Furniro: Modern Furniture E-Commerce Storefront",
       caption:
-        "Pixel-accurate Figma-to-Tailwind CSS e-commerce storefront featuring #b88f30 gold accents and #faf3eb soft ivory product cards.",
+        "Pixel-accurate Figma-to-Tailwind CSS e-commerce concept featuring #B88F30 gold accents and #FAF3EB soft ivory product cards.",
     },
     {
       src: "/images/furniro-main.png",
@@ -571,22 +571,84 @@ export default function FurniroCaseStudyPage() {
             </div>
           </section>
 
+          <div style={{ marginBottom: "36px", textAlign: "left" }}>
+            <div
+              style={{
+                fontFamily: "monospace",
+                fontSize: "11.5px",
+                fontWeight: 700,
+                letterSpacing: "0.1em",
+                color: "#B88F30",
+                textTransform: "uppercase",
+                marginBottom: "10px",
+              }}
+            >
+              CONCEPT BUILD • FURNITURE E-COMMERCE STOREFRONT
+            </div>
+            <h1
+              style={{
+                fontSize: "clamp(32px, 4.4vw, 50px)",
+                fontWeight: 700,
+                letterSpacing: "-0.03em",
+                lineHeight: 1.1,
+                color: "#ffffff",
+                margin: "0 0 12px 0",
+                textAlign: "left",
+              }}
+            >
+              Furniro Furniture
+            </h1>
+            <p
+              style={{
+                fontSize: "16px",
+                lineHeight: 1.65,
+                color: "rgba(255, 255, 255, 0.78)",
+                maxWidth: "760px",
+                margin: 0,
+              }}
+            >
+              Built in-house as a UI and engineering concept for modern furniture retailers, demonstrating clean, responsive Figma-to-code execution in Next.js and Tailwind CSS.
+            </p>
+          </div>
+
           {/* ========================================================
               SECTION 2: THE VISION
              ======================================================== */}
           <section className="fn-vision-section">
-            <div className="fn-col-kicker">THE VISION</div>
-            <h1 className="fn-vision-title">
-              From Figma to Responsive Reality
-            </h1>
+            <div className="fn-col-kicker">THE CONCEPT</div>
+            <h2 className="fn-vision-title" style={{ textAlign: "left" }}>
+              PIXEL-ACCURATE FIGMA TO RESPONSIVE CODE.
+            </h2>
             <p className="fn-vision-body">
-              I developed this professional, clean e-commerce interface for a
-              hackathon based directly on a Figma design. Writing the code
-              manually, line by line, I ensured it was fully responsive across
-              all devices. This project also served as my deep dive into
-              learning Tailwind CSS for the first time, resulting in a highly
-              polished and performant frontend architecture.
+              We built Furniro as an in-house e-commerce concept to show how cleanly we translate detailed Figma designs into production-ready code. Hand-coded with Tailwind CSS and Next.js without bloated templates or page builders, the storefront stays fast and fully responsive across desktop, tablet, and mobile screens while keeping product browsing clean and uncluttered.
             </p>
+            <div
+              style={{
+                marginTop: "18px",
+                padding: "14px 16px",
+                borderRadius: "10px",
+                background: "rgba(255, 255, 255, 0.03)",
+                border: "1px solid rgba(255, 255, 255, 0.1)",
+                fontSize: "13.5px",
+                lineHeight: 1.6,
+                color: "rgba(255, 255, 255, 0.78)",
+                maxWidth: "760px",
+              }}
+            >
+              <strong style={{ color: "#ffffff" }}>Live Demo Note:</strong> You can explore the live interactive build here:{" "}
+              <a
+                href="https://labs-store-next.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  color: "#B88F30",
+                  fontWeight: 600,
+                  textDecoration: "underline",
+                }}
+              >
+                https://labs-store-next.vercel.app/
+              </a>
+            </div>
           </section>
 
           {/* ========================================================
@@ -617,14 +679,12 @@ export default function FurniroCaseStudyPage() {
                       </span>
                     </div>
                     <p className="fn-swatch-desc">
-                      A sophisticated, warm gold chosen for the primary buttons.
-                      It establishes an immediate sense of premium quality and
-                      luxury, driving focus to the main calls to action.
+                      A warm gold accent used for primary buttons and active indicators, giving key shopping actions clear visual weight against the light storefront layout.
                     </p>
                     <div className="fn-swatch-specs-grid">
                       <div className="fn-spec-item">
                         <span className="fn-spec-label">HEX CODE</span>
-                        <span className="fn-spec-value">#b88f30</span>
+                        <span className="fn-spec-value">#B88F30</span>
                       </div>
                       <div className="fn-spec-item">
                         <span className="fn-spec-label">RGB SPEC</span>
@@ -636,8 +696,7 @@ export default function FurniroCaseStudyPage() {
                       </div>
                     </div>
                     <div className="fn-swatch-apps">
-                      <strong>APPLICATIONS:</strong> Primary buttons, key UI
-                      highlights, and active state markers.
+                      <strong>APPLICATIONS:</strong> Primary buttons, key UI highlights, and active state markers.
                     </div>
                   </div>
                 </div>
@@ -656,15 +715,12 @@ export default function FurniroCaseStudyPage() {
                       </span>
                     </div>
                     <p className="fn-swatch-desc">
-                      A soft, creamy ivory utilized for highlighting background
-                      sections. It provides a warm contrast against the
-                      products, making the furniture pieces visually pop while
-                      maintaining a clean aesthetic.
+                      A warm off-white surface used behind product cards and featured sections, keeping furniture photography clear and easy to browse without stark white glare.
                     </p>
                     <div className="fn-swatch-specs-grid">
                       <div className="fn-spec-item">
                         <span className="fn-spec-label">HEX CODE</span>
-                        <span className="fn-spec-value">#faf3eb</span>
+                        <span className="fn-spec-value">#FAF3EB</span>
                       </div>
                       <div className="fn-spec-item">
                         <span className="fn-spec-label">RGB SPEC</span>
@@ -676,8 +732,7 @@ export default function FurniroCaseStudyPage() {
                       </div>
                     </div>
                     <div className="fn-swatch-apps">
-                      <strong>APPLICATIONS:</strong> Product card backdrops,
-                      section highlighters, and soft UI spacing.
+                      <strong>APPLICATIONS:</strong> Product card backdrops, featured section backgrounds, and soft UI spacing.
                     </div>
                   </div>
                 </div>
@@ -696,15 +751,12 @@ export default function FurniroCaseStudyPage() {
                       </span>
                     </div>
                     <p className="fn-swatch-desc">
-                      A rich, deep oak brown applied to hover states. It
-                      provides excellent tactile feedback for users interacting
-                      with buttons, grounding the design with an earthy, solid
-                      feel.
+                      A dark oak brown applied to button hover states and deep accents, giving interactive elements clear contrast and feedback on click.
                     </p>
                     <div className="fn-swatch-specs-grid">
                       <div className="fn-spec-item">
                         <span className="fn-spec-label">HEX CODE</span>
-                        <span className="fn-spec-value">#6e561f</span>
+                        <span className="fn-spec-value">#6E561F</span>
                       </div>
                       <div className="fn-spec-item">
                         <span className="fn-spec-label">RGB SPEC</span>
@@ -716,8 +768,7 @@ export default function FurniroCaseStudyPage() {
                       </div>
                     </div>
                     <div className="fn-swatch-apps">
-                      <strong>APPLICATIONS:</strong> Interactive button hover
-                      states and deep text accents.
+                      <strong>APPLICATIONS:</strong> Button hover states and high-contrast text accents.
                     </div>
                   </div>
                 </div>
@@ -802,31 +853,6 @@ export default function FurniroCaseStudyPage() {
           {/* ========================================================
               SECTION 5: BOTTOM ORB CTA BANNER
              ======================================================== */}
-          <section className="fn-bottom-cta">
-            <div className="fn-bottom-cta-inner">
-              <h3>
-                Need a High-Converting Engine Like This For{" "}
-                <span className="serif-italic">Your Clients?</span>
-              </h3>
-              <p>
-                Talk directly with Faizan &amp; Talha at Sky Ignition Labs. We
-                engineer production Next.js websites, responsive e-commerce
-                storefronts, and custom web platforms under your agency brand.
-              </p>
-              <div className="fn-cta-btn-row">
-                <Link href="/#contact" className="fn-primary-cta">
-                  <span>Book a 30-Minute Partner Call</span>
-                  <span>→</span>
-                </Link>
-                <Link href="/case-studies" className="fn-secondary-cta">
-                  <span>Explore More Case Studies</span>
-                </Link>
-              </div>
-            </div>
-            <div className="glow-box">
-              <div className="glow-layer glow-1" />
-            </div>
-          </section>
         </div>
       </main>
 

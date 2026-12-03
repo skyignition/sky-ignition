@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function CTA() {
   return (
     <section className="cta-sec" id="scope" style={{ padding: "56px 24px 80px" }}>
@@ -67,13 +69,13 @@ export default function CTA() {
           <p className="subtext">
             Send your brief and we&apos;ll reply within 24 hours with a clear technical plan, timeline, and flat white-label quote.
           </p>
-          <a href="mailto:hello@skyignitionlabs.com" className="btn btn-primary">
+          <Link href="/book" className="btn btn-primary">
             Scope a project with us
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="12 5 19 12 12 19" />
             </svg>
-          </a>
+          </Link>
         </div>
         <div className="glow-box">
           <div className="glow-layer glow-1"></div>

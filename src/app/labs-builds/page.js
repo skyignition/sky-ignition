@@ -79,6 +79,12 @@ export default function LabsBuildsPage() {
                 padding: 108px 48px 128px;
                 font-family: var(--font-main), 'Satoshi', sans-serif;
                 position: relative;
+                overflow: hidden;
+              }
+              .labs-container {
+                position: relative;
+                z-index: 2;
+                position: relative;
               }
               .labs-container {
                 max-width: 1280px;
@@ -413,6 +419,22 @@ export default function LabsBuildsPage() {
             `,
           }}
         />
+
+        {/* Hero-Style Spinning Orb Behind Top Header */}
+        <div
+          className="glow-box sec-hero-orb"
+          style={{
+            top: "-270px",
+            bottom: "auto",
+            left: "50%",
+            transform: "translateX(-50%) scale(0.82)",
+            opacity: 0.36,
+            zIndex: 0,
+          }}
+        >
+          <div className="glow-layer glow-1"></div>
+          <div className="glow-layer glow-2"></div>
+        </div>
 
         <div className="labs-container">
           <div className="labs-header">

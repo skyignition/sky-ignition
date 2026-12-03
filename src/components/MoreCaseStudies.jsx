@@ -19,15 +19,15 @@ const CLIENT_CASE_STUDIES = [
   },
   {
     slug: "/case-studies/guaranteed-rent",
-    kicker: "PROPERTY MANAGEMENT PLATFORM",
-    title: "GUARANTEED RENT",
-    image: "/images/almass1.png",
+    kicker: "WHITE-LABEL REAL ESTATE AI",
+    title: "PROPERTYLEAD AI",
+    image: "/images/property-lead-ai-1.png",
   },
   {
     slug: "/case-studies/job-venture",
     kicker: "RECRUITMENT & TALENT PLATFORM",
     title: "JOB VENTURE",
-    image: "/images/dejob-main.png",
+    image: "/images/job-venture-main.png",
   },
   {
     slug: "/case-studies/revenue-room",

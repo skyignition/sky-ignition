@@ -12,19 +12,19 @@ export default function GuaranteedRentCaseStudyPage() {
 
   const galleryImages = [
     {
-      src: "/images/almass1.png",
-      title: "PropertyLead AI - Live Rent & Qualification Funnel",
+      src: "/images/property-lead-ai-1.png",
+      title: "PropertyLead AI: Live Rent & Qualification Funnel",
       caption:
-        "Captures landlord/tenant requirements, compares against live database inventory, and returns instant rent estimates.",
+        "Captures landlord and tenant requirements, checks them against live database inventory, and returns instant rent estimates.",
     },
     {
-      src: "/images/almass2.png",
+      src: "/images/property-lead-ai-2.png",
       title: "Automated Pipeline & Match Engine",
       caption:
         "Routes incoming leads into the automated pipeline, triggering instant match emails or continuous background scans.",
     },
     {
-      src: "/images/almass3.png",
+      src: "/images/property-lead-ai-3.png",
       title: "Audited Payouts & Real-Time Property Matching",
       caption:
         "Showcases verified landlord payouts alongside automated property requirement matching.",
@@ -146,6 +146,7 @@ export default function GuaranteedRentCaseStudyPage() {
                 letter-spacing: -0.025em;
                 line-height: 1.12;
                 margin: 0 0 14px 0;
+                text-align: left;
               }
               .gr-sec-sub {
                 font-size: 15.5px;
@@ -654,13 +655,27 @@ export default function GuaranteedRentCaseStudyPage() {
               WHITE-LABEL REAL ESTATE AI // PROPERTYLEAD AI
             </span>
             <h1 className="gr-sec-title gr-grad-heading">
-              WITHOUT THIS SYSTEM VS WITH THIS SYSTEM
+              MANUAL FOLLOW-UP VS. AUTOMATED MATCHING.
             </h1>
             <p className="gr-sec-sub">
-              A white-label AI property qualification and automated lead
-              matching engine engineered for real estate agencies - comparing
-              user requirements against live database inventory in real time.
+              A white-label AI property qualification and automated lead-matching engine built for a real estate agency, comparing prospect requirements against live database inventory in real time.
             </p>
+            <div
+              style={{
+                marginTop: "-16px",
+                marginBottom: "32px",
+                padding: "14px 16px",
+                borderRadius: "10px",
+                background: "rgba(255, 255, 255, 0.03)",
+                border: "1px solid rgba(255, 255, 255, 0.1)",
+                fontSize: "13.5px",
+                lineHeight: 1.6,
+                color: "rgba(255, 255, 255, 0.78)",
+                maxWidth: "760px",
+              }}
+            >
+              <strong style={{ color: "#ffffff" }}>Client Privacy Note:</strong> To protect our client&apos;s confidentiality under our white-label NDA, the company and brand name have been changed to PropertyLead AI for this showcase.
+            </div>
 
             <div className="gr-compare-grid">
               {/* WITHOUT THIS SYSTEM */}
@@ -671,24 +686,16 @@ export default function GuaranteedRentCaseStudyPage() {
                 </h2>
                 <ul className="gr-list without">
                   <li>
-                    <strong>Static Inquiry Forms:</strong> Visitors submit basic
-                    contact forms with no instant feedback on live property
-                    rents or availability.
+                    <strong>Static Inquiry Forms:</strong> Visitors submit basic contact forms with no instant feedback on live rental pricing or availability.
                   </li>
                   <li>
-                    <strong>Manual Database Cross-Checking:</strong> Agents
-                    manually compare each user&apos;s requirements against
-                    spreadsheets or CRM listings.
+                    <strong>Manual Database Cross-Checking:</strong> Agents manually compare each prospect&apos;s requirements against spreadsheets or CRM listings.
                   </li>
                   <li>
-                    <strong>Lost Unmatched Leads:</strong> When no current
-                    property fits a prospect&apos;s criteria, their contact sits
-                    idle in an inbox and goes cold.
+                    <strong>Lost Unmatched Leads:</strong> When no current property fits a prospect&apos;s criteria, their inquiry sits idle in an inbox and goes cold.
                   </li>
                   <li>
-                    <strong>Zero Automated Follow-Up:</strong> Whenever new
-                    properties are added to the database, staff forget to
-                    re-scan old leads and notify them.
+                    <strong>Zero Automated Follow-Up:</strong> Whenever new properties are added to the database, staff forget to re-scan old leads and follow up.
                   </li>
                 </ul>
               </div>
@@ -701,27 +708,17 @@ export default function GuaranteedRentCaseStudyPage() {
                 </h2>
                 <ul className="gr-list with">
                   <li>
-                    <strong>Live Database Comparison &amp; Rent Sharing:</strong>{" "}
-                    Captures user requests, compares requirements against the
-                    live database, and shares real-time property rents
-                    immediately.
+                    <strong>Live Database Comparison &amp; Rent Estimates:</strong>{" "}
+                    Captures prospect requests, compares requirements against live inventory, and shares real-time rental pricing immediately.
                   </li>
                   <li>
-                    <strong>Silent Pipeline Capture:</strong> Behind the scenes,
-                    every lead is captured and automatically moved into the
-                    agency&apos;s structured pipeline.
+                    <strong>Automatic Pipeline Capture:</strong> Every lead is captured and organized directly into the agency&apos;s structured pipeline behind the scenes.
                   </li>
                   <li>
-                    <strong>Scenario 1 - Instant Match Email:</strong> When a
-                    user&apos;s requirements match an existing property in the
-                    database, the AI automatically emails them with the matching
-                    property details.
+                    <strong>Scenario 1: Instant Match Email:</strong> When a prospect&apos;s requirements match an available property in the database, the system automatically emails them the matching property details.
                   </li>
                   <li>
-                    <strong>Scenario 2 - Continuous Auto-Scan:</strong> If no
-                    match exists yet, the AI keeps their contact in the pipeline
-                    and automatically scans newly added properties, emailing
-                    them the moment a match is found.
+                    <strong>Scenario 2: Continuous Auto-Scan:</strong> If no match exists yet, the system keeps the lead in the pipeline, automatically scans newly added listings, and emails them the moment a match is found.
                   </li>
                 </ul>
               </div>
@@ -760,9 +757,7 @@ export default function GuaranteedRentCaseStudyPage() {
                       </span>
                     </div>
                     <p className="gr-swatch-desc">
-                      A refined, architectural bronze-gold tone chosen to
-                      communicate real estate authority, guaranteed rent
-                      stability, and high-net-worth portfolio trust.
+                      A warm bronze-gold accent chosen for the real estate sector, giving headings, AI match highlights, and primary buttons clear visual weight against the dark layout.
                     </p>
                     <div className="gr-swatch-specs-grid">
                       <div className="gr-spec-item">
@@ -779,9 +774,7 @@ export default function GuaranteedRentCaseStudyPage() {
                       </div>
                     </div>
                     <div className="gr-swatch-apps">
-                      <strong>APPLICATIONS:</strong> Gradient heading accents,
-                      AI match highlights, active step indicators, and primary
-                      real estate CTAs.
+                      <strong>APPLICATIONS:</strong> Gradient heading accents, AI match highlights, active step indicators, and primary CTAs.
                     </div>
                   </div>
                 </div>
@@ -803,9 +796,7 @@ export default function GuaranteedRentCaseStudyPage() {
                       </span>
                     </div>
                     <p className="gr-swatch-desc">
-                      A warm-tinted deep charcoal canvas that pairs naturally
-                      with champagne bronze, giving white-to-gold gradient
-                      headings and property visuals maximum depth.
+                      A warm-tinted dark charcoal canvas that pairs cleanly with champagne bronze, keeping property visuals and comparison cards sharp and easy to scan.
                     </p>
                     <div className="gr-swatch-specs-grid">
                       <div className="gr-spec-item">
@@ -822,8 +813,7 @@ export default function GuaranteedRentCaseStudyPage() {
                       </div>
                     </div>
                     <div className="gr-swatch-apps">
-                      <strong>APPLICATIONS:</strong> Global page background,
-                      comparison cards, and dark editorial containers.
+                      <strong>APPLICATIONS:</strong> Page backgrounds, comparison cards, and dark layout containers.
                     </div>
                   </div>
                 </div>
@@ -908,34 +898,6 @@ export default function GuaranteedRentCaseStudyPage() {
             </div>
           </section>
 
-          {/* ========================================================
-              SECTION 5: BOTTOM ORB CTA BANNER
-             ======================================================== */}
-          <section className="gr-bottom-cta">
-            <div className="gr-bottom-cta-inner">
-              <h3 className="gr-grad-heading">
-                Need a White-Label AI System Like This For{" "}
-                <span className="serif-italic">Your Agency?</span>
-              </h3>
-              <p>
-                Talk directly with Faizan &amp; Talha at Sky Ignition Labs. We
-                engineer production Next.js websites, AI lead qualification
-                pipelines, and custom web platforms under your brand.
-              </p>
-              <div className="gr-cta-btn-row">
-                <Link href="/#contact" className="gr-primary-cta">
-                  <span>Book a 30-Minute Partner Call</span>
-                  <span>→</span>
-                </Link>
-                <Link href="/case-studies" className="gr-secondary-cta">
-                  <span>Explore More Case Studies</span>
-                </Link>
-              </div>
-            </div>
-            <div className="glow-box">
-              <div className="glow-layer glow-1" />
-            </div>
-          </section>
         </div>
       </main>
 

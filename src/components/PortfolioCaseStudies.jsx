@@ -29,13 +29,13 @@ const PORTFOLIO_SLIDES = [
   {
     id: "guaranteed-rent-1",
     count: "03",
-    project: "Guaranteed Rent - Landlord Intake",
+    project: "PropertyLead AI - Landlord Intake",
     category: "AI Qualification Funnel • 2026",
     description:
       "Automated AI intake flow that qualifies landlords, collects property details, and books valuation calls.",
-    image: "/images/almass1.png",
+    image: "/images/property-lead-ai-1.png",
     href: "/case-studies/guaranteed-rent",
-    cta: "Read Guaranteed Rent Case Study",
+    cta: "Read PropertyLead AI Case Study",
   },
   {
     id: "job-venture-1",
@@ -44,7 +44,7 @@ const PORTFOLIO_SLIDES = [
     category: "Next.js + Supabase • 2025",
     description:
       "Two-sided job board with real-time filtering, employer dashboards, and applicant tracking.",
-    image: "/images/dejob1.png",
+    image: "/images/job-venture-1.png",
     href: "/case-studies/job-venture",
     cta: "Read Job-Venture Case Study",
   },

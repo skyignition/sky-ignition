@@ -14,8 +14,8 @@ export default function DluxCaseStudyPage() {
   const galleryImages = [
     {
       src: "/images/dlux1.png",
-      title: "Hero Architecture, Detailing Overview & Trusted Reviews",
-      caption: "Full-page overview featuring brand hero, dynamic Instagram reels, luxury cafe showcase, and 5-star Google reviews feed.",
+      title: "Hero Layout, Detailing Overview & Reviews",
+      caption: "Full-page overview featuring the hero video, Instagram Reels gallery, onsite café showcase, and 5-star Google reviews.",
     },
     {
       src: "/images/dlux2.png",
@@ -1092,14 +1092,7 @@ export default function DluxCaseStudyPage() {
                 THE CORE PROBLEM.
               </h2>
               <p className="dlux-col-body">
-                Previously, the Dlux Hand Car Wash owner had an old website built on
-                WordPress that was severely broken. It lacked a clear hierarchy, was
-                not user-friendly, and did not display individual premium car care
-                services properly. Critical design flaws like col-span errors plagued
-                the layout, causing overlapping elements, and the exact same
-                background image was repeated across all pages. With no clear
-                Call-to-Action (CTA), luxury vehicle owners found the site confusing,
-                which hurt trust and booking conversion rates.
+                Dlux Hand Car Wash was running on an outdated WordPress site that worked against their brand. Broken grid layouts caused overlapping elements on mobile, and the exact same background image repeated across every page. Services were hard to compare, and without a clear booking path, high-end vehicle owners had a hard time figuring out what was offered or how to book.
               </p>
             </div>
 
@@ -1112,11 +1105,7 @@ export default function DluxCaseStudyPage() {
                 THE SOLUTION.
               </h2>
               <p className="dlux-col-body">
-                I re-architected the entire digital presence from the ground up using
-                React to eliminate all WordPress lag and deliver an
-                instantaneous Single Page Application (SPA) experience with
-                ultra-smooth transition animations. I established a premium visual
-                system utilizing his signature brand red (
+                We rebuilt the site from scratch in React to cut out WordPress bloat and deliver fast, smooth page transitions. We built a dark-mode design system around Dlux&apos;s signature red (
                 <span className="dlux-inline-badge">
                   <span
                     className="dlux-inline-color-box"
@@ -1124,7 +1113,7 @@ export default function DluxCaseStudyPage() {
                   />
                   #db3e32
                 </span>
-                ), balanced with clean sand heritage beige (
+                ), warm sand beige (
                 <span className="dlux-inline-badge">
                   <span
                     className="dlux-inline-color-box"
@@ -1132,7 +1121,7 @@ export default function DluxCaseStudyPage() {
                   />
                   #f7f0e4
                 </span>
-                ) and deep obsidian black (
+                ), and deep black (
                 <span className="dlux-inline-badge">
                   <span
                     className="dlux-inline-color-box"
@@ -1140,12 +1129,7 @@ export default function DluxCaseStudyPage() {
                   />
                   #000000
                 </span>
-                ). A dynamic hero video explaining his services is front-and-center,
-                immediately providing clear context. I built dedicated custom pages
-                detailing their luxury waiting café, interactive Reels showcase,
-                summer trading hours panel, dynamic Google reviews social proof,
-                WhatsApp live chat support, and dedicated individual service packages
-                with frictionless &apos;Book Now&apos; CTAs.
+                ). A hero video shows the team detailing vehicles the moment visitors land, giving immediate context. We also built individual service pages with clear &quot;Book Now&quot; buttons, a section for their onsite waiting café, an interactive Reels gallery, a summer hours panel, live Google reviews, and direct WhatsApp chat.
               </p>
 
               <div
@@ -1184,9 +1168,7 @@ export default function DluxCaseStudyPage() {
             <span className="dlux-sec-kicker">PLATFORM EVOLUTION</span>
             <h2 className="dlux-sec-title">LEGACY VS RE-IMAGINED</h2>
             <p className="dlux-sec-sub">
-              A direct side-by-side exploration of the original WordPress platform&apos;s
-              structural pain points compared with my newly engineered responsive
-              React solution.
+              A side-by-side look at the original WordPress site&apos;s layout issues compared with our custom React rebuild.
             </p>
 
             <div className="dlux-comp-grid">
@@ -1236,20 +1218,16 @@ export default function DluxCaseStudyPage() {
                   </div>
                   <ul className="dlux-bullet-list">
                     <li>
-                      Broken structural grid layout with major col-span presentation
-                      errors.
+                      Broken grid layouts causing overlapping elements across screen sizes.
                     </li>
                     <li>
-                      Rigid, unresponsive design template that loaded the exact same
-                      repetitive background image across pages.
+                      Rigid template repeating the exact same background image on every page.
                     </li>
                     <li>
-                      No clear call-to-action (CTA) booking engine, reducing active
-                      user conversion rates.
+                      No clear booking path or call-to-action to capture appointments.
                     </li>
                     <li>
-                      Confusing service definitions with poor readability and nested
-                      blocks.
+                      Cluttered service descriptions that made packages difficult to compare.
                     </li>
                   </ul>
                 </div>
@@ -1285,20 +1263,16 @@ export default function DluxCaseStudyPage() {
                   </div>
                   <ul className="dlux-bullet-list">
                     <li>
-                      Lightning-fast Single Page Application (SPA) loading speeds and
-                      fluid page transitions.
+                      Fast React Single Page Application (SPA) with smooth page transitions.
                     </li>
                     <li>
-                      Sleek dark design utilizing &apos;#db3e32&apos; brand red with
-                      obsidian black &apos;#000000&apos; contrasts.
+                      Custom dark-mode interface pairing #db3e32 brand red with deep #000000 contrast.
                     </li>
                     <li>
-                      High-converting Booking CTA engine, dynamic cafe menus, and
-                      summer hours panel.
+                      Clear &quot;Book Now&quot; flows, onsite café menu showcase, and summer trading hours panel.
                     </li>
                     <li>
-                      Direct WhatsApp floating integration and dynamic Google
-                      Reviews trust blocks.
+                      Floating WhatsApp chat button and live 5-star Google Reviews section.
                     </li>
                   </ul>
                 </div>
@@ -1336,10 +1310,7 @@ export default function DluxCaseStudyPage() {
                       </span>
                     </div>
                     <p className="dlux-swatch-desc">
-                      Selected to evoke energy, excitement, and premium power. This
-                      highly saturated brand crimson demands absolute attention on
-                      screen and commands immediate focus to increase direct
-                      appointment bookings.
+                      Dlux&apos;s core brand red, used sparingly to draw the eye straight to booking buttons, active states, and key highlights without overwhelming the layout.
                     </p>
                     <div className="dlux-swatch-specs-grid">
                       <div className="dlux-spec-item">
@@ -1356,8 +1327,7 @@ export default function DluxCaseStudyPage() {
                       </div>
                     </div>
                     <div className="dlux-swatch-apps">
-                      <strong>APPLICATIONS:</strong> High-converting CTAs, active
-                      highlights, key brand accents, and hover-state triggers.
+                      <strong>APPLICATIONS:</strong> Primary CTAs, active highlights, brand accents, and hover states.
                     </div>
                   </div>
                 </div>
@@ -1378,10 +1348,7 @@ export default function DluxCaseStudyPage() {
                       </span>
                     </div>
                     <p className="dlux-swatch-desc">
-                      A warm, heritage-inspired sand beige that acts as a
-                      sophisticated counterweight to the intense brand red. It
-                      replaces harsh absolute whites, creating a cozy and luxury
-                      aesthetic.
+                      A warm off-white that softens the contrast against the dark background and pairs cleanly with the brand red, avoiding the harsh glare of pure white.
                     </p>
                     <div className="dlux-swatch-specs-grid">
                       <div className="dlux-spec-item">
@@ -1398,8 +1365,7 @@ export default function DluxCaseStudyPage() {
                       </div>
                     </div>
                     <div className="dlux-swatch-apps">
-                      <strong>APPLICATIONS:</strong> Supporting labels, thin division
-                      borders, premium secondary text, and soft grid canvas panels.
+                      <strong>APPLICATIONS:</strong> Supporting labels, thin dividers, secondary text, and soft surface accents.
                     </div>
                   </div>
                 </div>
@@ -1423,10 +1389,7 @@ export default function DluxCaseStudyPage() {
                       </span>
                     </div>
                     <p className="dlux-swatch-desc">
-                      A clean, absolute obsidian black that functions as the deep
-                      core of my dark-mode interface. It ensures a premium
-                      theatrical environment where imagery, video previews, and brand
-                      colors glow natively.
+                      A true black base for our dark-mode layout, keeping the focus on detailing photography, hero video, and red call-to-action buttons.
                     </p>
                     <div className="dlux-swatch-specs-grid">
                       <div className="dlux-spec-item">
@@ -1443,8 +1406,7 @@ export default function DluxCaseStudyPage() {
                       </div>
                     </div>
                     <div className="dlux-swatch-apps">
-                      <strong>APPLICATIONS:</strong> Scaffold canvas, header grids,
-                      page wrappers, and contrast shadow backdrops.
+                      <strong>APPLICATIONS:</strong> Page backgrounds, header grids, section wrappers, and shadow depth.
                     </div>
                   </div>
                 </div>
@@ -1475,10 +1437,9 @@ export default function DluxCaseStudyPage() {
                   </div>
                 </div>
                 <div className="dlux-feat-info">
-                  <h3 className="dlux-feat-title">BRAND COLOR ARCHITECTURE</h3>
+                  <h3 className="dlux-feat-title">BRAND COLOR SYSTEM</h3>
                   <p className="dlux-feat-desc">
-                    Polished, unified look using client&apos;s brand red (#db3e32),
-                    heritage beige (#f7f0e4), and deep black (#000000).
+                    Unified dark-mode visual language built around Dlux&apos;s signature red (#db3e32), warm beige (#f7f0e4), and deep black (#000000).
                   </p>
                 </div>
               </div>
@@ -1494,10 +1455,9 @@ export default function DluxCaseStudyPage() {
                   </div>
                 </div>
                 <div className="dlux-feat-info">
-                  <h3 className="dlux-feat-title">INSTANT PAGE TRANSITIONS</h3>
+                  <h3 className="dlux-feat-title">FAST PAGE TRANSITIONS</h3>
                   <p className="dlux-feat-desc">
-                    Replaced slow WordPress page loading with React-based SPA speeds
-                    and rich, fluid page transition animations.
+                    Replaced slow WordPress reloads with a React Single Page Application for quick, smooth navigation between pages.
                   </p>
                 </div>
               </div>
@@ -1514,10 +1474,9 @@ export default function DluxCaseStudyPage() {
                   </div>
                 </div>
                 <div className="dlux-feat-info">
-                  <h3 className="dlux-feat-title">CINEMATIC SERVICE CONTEXT</h3>
+                  <h3 className="dlux-feat-title">HERO VIDEO CONTEXT</h3>
                   <p className="dlux-feat-desc">
-                    Interactive video immediately displaying Ryan detailing
-                    vehicles, so customers instantly know what services they provide.
+                    Full-width video showing the team detailing vehicles right at the top, so visitors immediately see the quality of work.
                   </p>
                 </div>
               </div>
@@ -1537,8 +1496,7 @@ export default function DluxCaseStudyPage() {
                 <div className="dlux-feat-info">
                   <h3 className="dlux-feat-title">DEDICATED SERVICE PAGES</h3>
                   <p className="dlux-feat-desc">
-                    Divided complex packages into clear individual divisions with
-                    dedicated information pages and easy-to-use &apos;Book Now&apos; buttons.
+                    Split complex detailing packages into separate pages with clear breakdowns and direct &quot;Book Now&quot; buttons.
                   </p>
                 </div>
               </div>
@@ -1558,10 +1516,9 @@ export default function DluxCaseStudyPage() {
                   </div>
                 </div>
                 <div className="dlux-feat-info">
-                  <h3 className="dlux-feat-title">LUXURY WAITING CAFE SECTION</h3>
+                  <h3 className="dlux-feat-title">ONSITE WAITING CAFÉ SECTION</h3>
                   <p className="dlux-feat-desc">
-                    Showcases their premium onsite café lounge where clients can
-                    work or relax while their car is detailed.
+                    Dedicated showcase for their onsite café lounge where clients can work or relax while their vehicle is being detailed.
                   </p>
                 </div>
               </div>
@@ -1580,8 +1537,7 @@ export default function DluxCaseStudyPage() {
                 <div className="dlux-feat-info">
                   <h3 className="dlux-feat-title">MOBILE-FIRST VIDEO REELS</h3>
                   <p className="dlux-feat-desc">
-                    Integrated high-end video reels section directly showing
-                    high-impact detailing transformations.
+                    Embedded Reels gallery highlighting before-and-after detailing transformations on mobile and desktop.
                   </p>
                 </div>
               </div>
@@ -1597,10 +1553,9 @@ export default function DluxCaseStudyPage() {
                   </div>
                 </div>
                 <div className="dlux-feat-info">
-                  <h3 className="dlux-feat-title">SUMMER TRADING HOURS &amp; DIRECT WHATSAPP</h3>
+                  <h3 className="dlux-feat-title">SUMMER HOURS &amp; DIRECT WHATSAPP</h3>
                   <p className="dlux-feat-desc">
-                    Real-time availability indicator combined with a direct-chat
-                    floating integration for frictionless owner contact.
+                    Live trading hours panel paired with a floating WhatsApp button for quick customer questions and bookings.
                   </p>
                 </div>
               </div>
@@ -1618,8 +1573,7 @@ export default function DluxCaseStudyPage() {
                 <div className="dlux-feat-info">
                   <h3 className="dlux-feat-title">GOOGLE REVIEWS SOCIAL PROOF</h3>
                   <p className="dlux-feat-desc">
-                    Dynamic 5-star testimonial feed displaying genuine client
-                    satisfaction to instantly build trust.
+                    Live 5-star review section showcasing real customer feedback to build trust before visitors book.
                   </p>
                 </div>
               </div>
@@ -1630,20 +1584,16 @@ export default function DluxCaseStudyPage() {
               <span className="dlux-outcome-kicker">RESULTS &amp; IMPACT</span>
               <h3 className="dlux-outcome-title">THE STRATEGIC OUTCOME</h3>
               <p className="dlux-outcome-desc">
-                The switch to a custom React architecture completely revitalized their
-                booking funnel. By removing all overlapping layout errors, creating
-                clean individual service cards, and adding multiple direct engagement
-                channels like WhatsApp and prominent CTAs, online inquiries and
-                conversions increased dramatically.
+                Moving from a broken WordPress template to a custom React build gave Dlux a fast, reliable storefront that matched their in-person service. Fixing the overlapping mobile layouts, organizing packages into clear service pages, and adding direct WhatsApp and booking buttons removed the guesswork for customers ready to book.
               </p>
 
               <div className="dlux-outcome-pills">
-                <span className="dlux-outcome-pill">BRAND COLOR ARCHITECTURE</span>
+                <span className="dlux-outcome-pill">BRAND COLOR SYSTEM</span>
                 <span className="dlux-outcome-pill">REACT ARCHITECTURE</span>
-                <span className="dlux-outcome-pill">SERVICE-SPECIFIC DIVISION UI</span>
-                <span className="dlux-outcome-pill">HIGH-CONVERTING BOOKING CTA FLOW</span>
-                <span className="dlux-outcome-pill">ONSITE LUXURY CAFE MARKETING</span>
-                <span className="dlux-outcome-pill">TRUST &amp; SOCIAL PROOF INTEGRATION</span>
+                <span className="dlux-outcome-pill">DEDICATED SERVICE PAGES</span>
+                <span className="dlux-outcome-pill">DIRECT BOOKING FLOW</span>
+                <span className="dlux-outcome-pill">ONSITE CAFÉ SHOWCASE</span>
+                <span className="dlux-outcome-pill">GOOGLE REVIEWS INTEGRATION</span>
               </div>
             </div>
           </section>
@@ -1722,34 +1672,6 @@ export default function DluxCaseStudyPage() {
             </div>
           </section>
 
-          {/* ========================================================
-              SECTION 7: BOTTOM ORB CTA BANNER
-             ======================================================== */}
-          <section className="dlux-bottom-cta">
-            <div className="dlux-bottom-cta-inner">
-              <h3>
-                Need a High-Converting Engine Like This For{" "}
-                <span className="serif-italic">Your Clients?</span>
-              </h3>
-              <p>
-                Talk directly with Faizan &amp; Talha at Sky Ignition Labs. We engineer
-                production React websites, high-ticket booking funnels, and custom
-                web platforms under your agency brand.
-              </p>
-              <div className="dlux-cta-btn-row">
-                <Link href="/#contact" className="dlux-primary-cta">
-                  <span>Book a 30-Minute Partner Call</span>
-                  <span>→</span>
-                </Link>
-                <Link href="/case-studies" className="dlux-secondary-cta">
-                  <span>Explore More Case Studies</span>
-                </Link>
-              </div>
-            </div>
-            <div className="glow-box">
-              <div className="glow-layer glow-1" />
-            </div>
-          </section>
         </div>
       </main>
 
