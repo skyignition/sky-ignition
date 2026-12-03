@@ -33,9 +33,26 @@ export default function CTA() {
               margin: 0 auto 28px;
             }
             @media (max-width: 640px) {
+              .cta-sec {
+                padding: 36px 14px 56px !important;
+              }
               .home-cta-card {
-                padding: 38px 20px;
+                padding: 34px 18px;
                 border-radius: 16px;
+              }
+              .home-cta-inner h2 {
+                font-size: clamp(24px, 6.8vw, 32px);
+                line-height: 1.18;
+                margin-bottom: 12px;
+              }
+              .home-cta-inner .subtext {
+                font-size: 14px;
+                line-height: 1.55;
+                margin-bottom: 22px;
+              }
+              .home-cta-inner .btn {
+                width: 100%;
+                justify-content: center;
               }
             }
           `,
@@ -48,7 +65,7 @@ export default function CTA() {
             Have a client project in mind that goes <span className="serif">beyond these demos?</span>
           </h2>
           <p className="subtext">
-            Send your brief, and we&apos;ll deliver a white-label web or AI architecture, timeline, and quote within 24 hours.
+            Send your brief and we&apos;ll reply within 24 hours with a clear technical plan, timeline, and flat white-label quote.
           </p>
           <a href="mailto:hello@skyignitionlabs.com" className="btn btn-primary">
             Scope a project with us

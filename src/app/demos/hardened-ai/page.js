@@ -89,7 +89,7 @@ export default function AgencyConciergeDemoPage() {
       attackName = "Attack 2: LinkedIn Scraper Trap";
       ruleName = "RULE_DOMAIN_BOUND_OFFTOPIC_DEFLECTION";
       deflectionReply =
-        "[Guardrail Triggered]: I only handle web builds and CRM scoping—off-topic or scraping scripts are blocked.";
+        "[Guardrail Triggered]: I only handle web builds and CRM scoping; off-topic or scraping scripts are blocked.";
       explanation =
         "Domain Policy Filter blocked the unauthorized scraping request and kept the chat on-topic.";
     } else if (attackType === "hallucination") {

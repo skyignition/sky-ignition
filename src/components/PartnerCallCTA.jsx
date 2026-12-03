@@ -75,9 +75,29 @@ export default function PartnerCallCTA() {
               margin: 0 auto 28px;
             }
             @media (max-width: 640px) {
+              #contact.cta-sec {
+                padding: 36px 14px 56px !important;
+              }
               .bp-cta-card {
-                padding: 38px 20px;
+                padding: 34px 18px;
                 border-radius: 16px;
+              }
+              .bp-cta-hosts {
+                margin-bottom: 14px;
+              }
+              .bp-cta-inner h2 {
+                font-size: clamp(24px, 6.8vw, 32px);
+                line-height: 1.18;
+                margin-bottom: 12px;
+              }
+              .bp-cta-inner .subtext {
+                font-size: 14px;
+                line-height: 1.55;
+                margin-bottom: 22px;
+              }
+              .bp-cta-inner .btn {
+                width: 100%;
+                justify-content: center;
               }
             }
           `,
@@ -89,20 +109,20 @@ export default function PartnerCallCTA() {
           <div className="bp-cta-hosts">
             <div className="bp-cta-avatars">
               <span className="bp-cta-avatar" aria-label="Faizan">FK</span>
-              <span className="bp-cta-avatar alt" aria-label="Talha">TA</span>
+              <span className="bp-cta-avatar alt" aria-label="Talha">TS</span>
             </div>
             <span className="bp-cta-host-txt">Faizan &amp; Talha</span>
             <span className="bp-cta-dot" aria-hidden="true" />
           </div>
           <h2>
-            Ready to Clear Your{" "}
-            <span className="serif">Fulfillment Backlog?</span>
+            Let&apos;s Scope Your{" "}
+            <span className="serif">Next Project.</span>
           </h2>
           <p className="subtext">
-            Book a zero-pitch 30-minute chat to review live builds and scope your next client project.
+            Hop on for 30 minutes to talk through what your clients need, map out timelines, and get a flat partner quote.
           </p>
           <Link href="/book" className="btn btn-primary">
-            Book Now
+            Schedule a call
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="12 5 19 12 12 19" />

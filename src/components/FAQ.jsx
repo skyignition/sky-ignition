@@ -4,26 +4,25 @@ const faqs = [
   {
     question: "Will my clients ever know you built the project?",
     answer:
-      "Never. We sign a strict NDA, strip our name from all code and files, and never contact your clients unless you specifically invite us onto a call. To your client, we are simply your in-house team.",
+      "Never. We sign a strict NDA, strip our name from all code and files, and never contact your clients unless you invite us onto a call. To your client, we are simply your in-house team.",
     open: true,
   },
   {
-    question:
-      "What profit margins can our agency make by white-labeling your builds and retainers?",
+    question: "What kind of margins can our agency make?",
     answer:
-      "Partner agencies typically achieve 50% to 70% gross margins on web platforms, AI agents, and monthly upkeep plans without carrying full-time developer payroll. You pay our flat partner rates and package the deliverables under your agency's brand at whatever markup fits your market.",
+      "Most partners clear 50% to 70% margins on websites, AI agents, and monthly retainers without adding developer payroll. You pay our flat partner rate and set your own client pricing.",
     open: false,
   },
   {
-    question: "Can we start with just one small project to test you out?",
+    question: "Can we start with one small project to test you out?",
     answer:
-      "Yes. Most of our agency partners start with a single landing page, an AI booking bot, or a site audit. Once you see how smoothly we deliver, you can scale up to bigger builds or ongoing monthly work.",
+      "Yes. Most agencies start with a single landing page, an AI booking agent, or a site audit. Once you like how we work, you can hand off bigger builds or monthly retainers.",
     open: false,
   },
   {
-    question: "How fast do you scope quotes and start development?",
+    question: "How fast do you quote and start a project?",
     answer:
-      "We deliver white-labeled technical scopes, timelines, and fixed partner quotes within 24 to 48 hours of receiving your brief so you can pitch your client fast. Once approved, our engineers plug directly into your workflow and start sprint execution within 48 to 72 hours.",
+      "You'll get a white-label scope, timeline, and fixed quote within 24 hours of sending your brief. Once you approve it, we start building within 48 to 72 hours.",
     open: false,
   },
   {
@@ -37,9 +36,36 @@ const faqs = [
 export default function FAQ() {
   return (
     <section id="faq">
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
+            @media (max-width: 640px) {
+              #faq .faq-list {
+                gap: 8px !important;
+              }
+              #faq .faq-item {
+                padding: 0 !important;
+                border-radius: 12px !important;
+              }
+              #faq .faq-item summary {
+                font-size: 14px !important;
+                line-height: 1.38 !important;
+                padding: 13px 16px !important;
+                gap: 12px !important;
+              }
+              #faq .faq-item p {
+                font-size: 13px !important;
+                line-height: 1.55 !important;
+                padding: 0 16px 14px !important;
+                margin-top: 0 !important;
+              }
+            }
+          `,
+        }}
+      />
       <div className="container">
         <div className="section-header">
-          <span className="badge">FAQ</span>
+          <span className="badge">FAQs</span>
           <h2>
             Frequently asked <span className="serif">questions.</span>
           </h2>

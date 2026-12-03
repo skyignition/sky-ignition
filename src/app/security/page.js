@@ -200,11 +200,19 @@ export default function SecurityPage() {
                 margin-bottom: 48px;
               }
 
+              .editorial-page section:not(.editorial-cta-box) {
+                padding: 0 !important;
+                margin: 0 !important;
+              }
+              .editorial-item:last-child,
+              .editorial-check-item:last-child {
+                margin-bottom: 0;
+              }
               .editorial-divider {
                 width: 100%;
                 height: 1px;
                 background: rgba(255, 255, 255, 0.1);
-                margin: 48px 0;
+                margin: 36px 0;
               }
 
               .editorial-h2 {
@@ -424,27 +432,53 @@ export default function SecurityPage() {
               }
               @media (max-width: 640px) {
                 .editorial-page {
-                  padding-top: 110px;
-                  padding-bottom: 80px;
+                  padding-top: 104px;
+                  padding-bottom: 64px;
                 }
                 .editorial-container {
-                  padding: 0 18px;
+                  padding: 0 16px;
+                }
+                .sec-hero-orb {
+                  top: -120px !important;
+                  width: 420px !important;
+                  height: 420px !important;
+                  opacity: 0.5 !important;
+                  transform: translateX(-50%) scale(0.88) !important;
+                  display: block !important;
+                }
+                .editorial-h1 {
+                  font-size: clamp(30px, 8.2vw, 38px);
+                  line-height: 1.16;
+                  margin-bottom: 18px;
                 }
                 .editorial-lead {
-                  font-size: 16px;
-                  margin-bottom: 36px;
+                  font-size: 15px;
+                  line-height: 1.6;
+                  margin-bottom: 32px;
                 }
                 .editorial-index-box {
-                  padding: 18px 20px;
-                  margin: 28px 0 40px;
+                  padding: 18px 18px;
+                  margin: 24px 0 36px;
                 }
                 .editorial-cta-box {
-                  padding: 38px 20px;
+                  padding: 32px 18px;
                   border-radius: 16px;
-                  margin-top: 60px;
+                  margin-top: 48px;
+                }
+                .editorial-cta-box h3 {
+                  font-size: clamp(22px, 6.2vw, 28px);
+                  line-height: 1.2;
+                  margin-bottom: 12px;
+                }
+                .editorial-cta-box p {
+                  font-size: 14px;
+                  line-height: 1.55;
+                  margin-bottom: 22px;
                 }
                 .editorial-cta-btn {
                   width: 100%;
+                  padding: 13px 18px;
+                  font-size: 14.5px;
                 }
               }
             `,
@@ -453,7 +487,7 @@ export default function SecurityPage() {
 
         {/* Hero-Style Spinning Orb Behind Top Header */}
         <div
-          className="glow-box"
+          className="glow-box sec-hero-orb"
           style={{
             top: "-270px",
             bottom: "auto",

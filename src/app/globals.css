@@ -55,6 +55,8 @@ html {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-main);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 body {
@@ -62,6 +64,13 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-main);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
 }
 
 a {

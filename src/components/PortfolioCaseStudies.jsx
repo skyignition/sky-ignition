@@ -8,7 +8,9 @@ const PORTFOLIO_SLIDES = [
     id: "dlux-1",
     count: "01",
     project: "Dlux Hand Car Wash",
-    category: "Front End Development • 2025",
+    category: "Frontend Development • 2025",
+    description:
+      "Built from scratch with online booking, interactive detailing menus, and fast mobile load times.",
     image: "/images/dlux1.png",
     href: "/case-studies/dlux-car-wash",
     cta: "Read Dlux Case Study",
@@ -17,7 +19,9 @@ const PORTFOLIO_SLIDES = [
     id: "faizanbanks",
     count: "02",
     project: "FaizanBanks - Trading Mentorship & Execution Archive",
-    category: "Full-Stack Web Platform • 2026",
+    category: "Web Application • 2026",
+    description:
+      "Mentorship platform searchable trade archives, and direct enrollment.",
     image: "/images/faizanbanks.png",
     href: "/case-studies/faizan-banks",
     cta: "Read FaizanBanks Case Study",
@@ -27,6 +31,8 @@ const PORTFOLIO_SLIDES = [
     count: "03",
     project: "Guaranteed Rent - Landlord Intake",
     category: "AI Qualification Funnel • 2026",
+    description:
+      "Automated AI intake flow that qualifies landlords, collects property details, and books valuation calls.",
     image: "/images/almass1.png",
     href: "/case-studies/guaranteed-rent",
     cta: "Read Guaranteed Rent Case Study",
@@ -36,6 +42,8 @@ const PORTFOLIO_SLIDES = [
     count: "04",
     project: "Job-Venture - Full-Stack Job Marketplace",
     category: "Next.js + Supabase • 2025",
+    description:
+      "Two-sided job board with real-time filtering, employer dashboards, and applicant tracking.",
     image: "/images/dejob1.png",
     href: "/case-studies/job-venture",
     cta: "Read Job-Venture Case Study",
@@ -45,6 +53,8 @@ const PORTFOLIO_SLIDES = [
     count: "05",
     project: "Revenue Room - 24/7 Growth & Marketing Agency",
     category: "Agency Platform & Funnel • 2026",
+    description:
+      "High-speed agency site with clear service breakdowns, case study pages, and lead capture flows.",
     image: "/images/revenue1.png",
     href: "/case-studies/revenue-room",
     cta: "Read Revenue Room Case Study",
@@ -54,6 +64,8 @@ const PORTFOLIO_SLIDES = [
     count: "06",
     project: "MindCare - Personalized Therapy Platform",
     category: "Healthcare & Booking • 2025",
+    description:
+      "Accessible therapy website with clear service pages, client intake forms, and direct session scheduling.",
     image: "/images/mindcare1.png",
     href: "/case-studies/mind-care-counselling",
     cta: "Read MindCare Case Study",
@@ -62,7 +74,9 @@ const PORTFOLIO_SLIDES = [
     id: "chronos-1",
     count: "07",
     project: "Chronos - Luxury Timepiece Inventory",
-    category: "E-Commerce & Consignment • 2025",
+    category: "E-Commerce • 2025",
+    description:
+      "Custom watch storefront with filterable stock, direct and fast high-res galleries.",
     image: "/images/chronos1.png",
     href: "/case-studies/chronos",
     cta: "Explore Chronos",
@@ -72,6 +86,8 @@ const PORTFOLIO_SLIDES = [
     count: "08",
     project: "Olympus - Elite Performance & Strength Club",
     category: "Editorial Brand & Membership • 2025",
+    description:
+      "Editorial fitness site built around training programs, facility showcases, and direct membership signups.",
     image: "/images/olympus1.png",
     href: "/case-studies/olympus",
     cta: "Explore Olympus",
@@ -81,6 +97,8 @@ const PORTFOLIO_SLIDES = [
     count: "09",
     project: "Luxe Studio - Interior Architecture",
     category: "Luxury Portfolio • 2026",
+    description:
+      "Minimalist architecture portfolio tuned for fast high-resolution photography, project breakdowns, and consultation requests.",
     image: "/images/luxe1.png",
     href: "/case-studies/luxe",
     cta: "Explore Luxe Studio",
@@ -90,6 +108,8 @@ const PORTFOLIO_SLIDES = [
     count: "10",
     project: "Furniro - Modern Furniture E-Commerce",
     category: "Figma to Tailwind CSS • 2025",
+    description:
+      "Pixel-accurate Figma-to-Tailwind storefront with product filtering, cart logic, and responsive mobile checkout.",
     image: "/images/furniro1.png",
     href: "/case-studies/furniro",
     cta: "Explore Furniro",
@@ -99,6 +119,8 @@ const PORTFOLIO_SLIDES = [
     count: "11",
     project: "Surface One Auto Care - Detailing & Ceramic Coating",
     category: "Automotive Detailing Funnel • 2025",
+    description:
+      "Conversion-focused detailing funnel with ceramic coating packages, service tiers, and instant quote requests.",
     image: "/images/surface1.png",
     href: "/case-studies/surface-one-auto-care",
     cta: "Read Surface One Case Study",
@@ -670,11 +692,11 @@ export default function PortfolioCaseStudies() {
         <div className="section-header">
           <span className="badge">PORTFOLIO &amp; CASE STUDIES</span>
           <h2>
-            Production Builds Crafted to{" "}
-            <span className="serif">Convert &amp; Scale.</span>
+            Client &amp; Internal Builds.{" "}
+            <span className="serif">Zero Templates.</span>
           </h2>
           <p className="subtext">
-            Explore our live client builds, custom dashboards, and high-speed frontends.
+            Live websites, custom dashboards, and fast frontends built for clients and agency partners.
           </p>
         </div>
       </div>
@@ -765,7 +787,7 @@ export default function PortfolioCaseStudies() {
                 {current.project}
               </h3>
               <p className="pcs-bottom-desc">
-                {current.category} - Built from scratch with integrated booking flows, conversion architecture, and clean responsive engineering.
+                {current.category} - {current.description}
               </p>
             </div>
 

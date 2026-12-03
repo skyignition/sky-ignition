@@ -2,67 +2,67 @@ import Link from "next/link";
 import { SvgSprites, Navbar, Footer, ChatWidget } from "@/components";
 
 export const metadata = {
-  title: "FAQ | Sky Ignition Labs - White-Label Engineering & AI Partner",
+  title: "White-Label Web & AI Engineering FAQs | Sky Ignition Labs",
   description:
-    "Answers to the 14 most common questions about white-label engineering, NDAs, profit margins, turnaround times, tech stack, and monthly retainers at Sky Ignition Labs.",
+    "Answers on white-label NDAs, agency profit margins, 24-hour quotes, Next.js & AI tech stack, vibe-code cleanup, and monthly retainers.",
 };
 
 const ALL_FAQS = [
   {
     q: "Will my clients ever know you built the project?",
-    a: "Never. We sign a strict NDA, strip our name from all code and files, and never contact your clients unless you specifically invite us onto a call. To your client, we are simply your in-house team.",
+    a: "Never. We sign a strict NDA, strip our name from all code and files, and never contact your clients unless you invite us onto a call. To your client, we are simply your in-house team.",
   },
   {
     q: "How do we get started on a project?",
-    a: "Just send us your client's brief, Figma designs, or project idea. We'll send back a clear timeline and a fixed partner quote within 24-48 hours so you can add your markup and pitch your client.",
+    a: "Send over your client's brief, Figma designs, or rough project notes. We review the requirements, send back a clear scope and flat partner quote, and kick off as soon as you give the green light.",
   },
   {
-    q: "Can we start with just one small project to test you out?",
-    a: "Yes. Most of our agency partners start with a single landing page, an AI booking bot, or a site audit. Once you see how smoothly we deliver, you can scale up to bigger builds or ongoing monthly work.",
+    q: "Can we start with one small project to test you out?",
+    a: "Yes. Most agencies start with a single landing page, an AI booking agent, or a site audit. Once you like how we work, you can hand off bigger builds or monthly retainers.",
   },
   {
-    q: "What profit margins can our agency make by white-labeling your builds and retainers?",
-    a: "Partner agencies typically achieve 50% to 70% gross margins on web platforms, AI agents, and monthly upkeep plans without carrying full-time developer payroll. You pay our flat partner rates and package the deliverables under your agency's brand at whatever markup fits your market.",
+    q: "What kind of margins can our agency make?",
+    a: "Most partners clear 50% to 70% margins on websites, AI agents, and monthly retainers without adding developer payroll. You pay our flat partner rate and set your own client pricing.",
   },
   {
-    q: "How fast do you scope quotes and start development?",
-    a: "We deliver white-labeled technical scopes, timelines, and fixed partner quotes within 24 to 48 hours of receiving your brief so you can pitch your client fast. Once approved, our engineers plug directly into your workflow and start sprint execution within 48 to 72 hours.",
+    q: "How fast do you quote and start a project?",
+    a: "You'll get a white-label scope, timeline, and fixed quote within 24 hours of sending your brief. Once you approve it, we start building within 48 to 72 hours.",
   },
   {
     q: "How do we communicate during a build?",
-    a: "Wherever you already work. We can hop right into your agency's Slack, Discord, Microsoft Teams, or ClickUp so you get daily updates without juggling extra tools.",
+    a: "Wherever your team already works. We jump into your Slack, Discord, Microsoft Teams, or ClickUp and share regular updates so you never have to juggle extra tools.",
   },
   {
     q: "What if my client asks for changes mid-project?",
-    a: "No problem at all. Minor tweaks are covered in our review rounds, and if they ask for big new features, we'll quote the extra cost to you first so you always stay in control of your profit margin.",
+    a: "Minor tweaks are covered in our review rounds. If your client requests major new features, we quote the extra cost to you first so you always protect your profit margin.",
   },
   {
-    q: "What tech stack do you use for web platforms and AI automation?",
-    a: "We build scalable, high-speed platforms using React, Next.js, TypeScript, Tailwind CSS, Node.js, Express, PostgreSQL, and MongoDB, deployed on Vercel, Firebase, and Netlify. For automation, we engineer custom AI voice and chat booking agents, GoHighLevel (GHL) workflows, and CRM API integrations.",
+    q: "What tech stack do you use for websites and AI automation?",
+    a: "For web builds, we use React, Next.js, TypeScript, Tailwind CSS, Node.js, Express, PostgreSQL, and MongoDB, deployed on Vercel, Firebase, or Netlify. For automation, we build custom AI voice and chat booking agents, GoHighLevel (GHL) workflows, and direct CRM API integrations.",
   },
   {
-    q: "Can you audit, fix, and maintain a \"vibe-coded\" app or site built by another vendor?",
-    a: "Yes. We specialize in security hardening, speed optimization, and refactoring for fragile AI-generated (\"vibe-coded\") MVPs and legacy websites. We start with a full technical audit to patch exposed API keys, fix broken auth or database rules, and stabilize the codebase for production or ongoing monthly upkeep.",
+    q: "Can you audit, fix, and maintain a \"vibe-coded\" app or existing site?",
+    a: "Yes. We regularly clean up fragile AI-generated apps and outdated sites built by other vendors. We start with a full audit to patch exposed API keys, fix broken auth or database rules, and stabilize the code for real traffic.",
   },
   {
     q: "Who owns the website and code when it's done?",
     a: "You do (or your client, depending on your agreement). Once final payment is made, we transfer 100% of the code, accounts, and documentation straight to you with zero strings attached.",
   },
   {
-    q: "Do you offer ongoing support after the site or AI agent goes live?",
-    a: "Yes. Every launch includes a post-launch bug-fix window, and we offer flexible monthly maintenance retainers if you want us to handle updates, security checks, and tweaks for your clients.",
+    q: "Do you offer ongoing support after launch?",
+    a: "Yes. Every project includes a post-launch bug-fix window. After that, you can add a monthly maintenance retainer if you want us handling updates, security checks, and tweaks for your clients.",
   },
   {
     q: "What is included in a monthly maintenance retainer?",
-    a: "Our monthly retainers cover proactive 24/7 uptime monitoring, security patches, dependency updates, bug fixes, minor UI or content tweaks, and a white-labeled monthly health report you can rebrand and send directly to your client. It turns invisible upkeep into visible monthly recurring revenue (MRR).",
+    a: "Retainers include 24/7 uptime monitoring, security patches, dependency updates, bug fixes, minor UI or content edits, and a white-label monthly health report you can send straight to your client under your brand.",
   },
   {
-    q: "How fast do you respond if a client's live website or AI agent goes down?",
-    a: "Critical bugs and live outages receive priority response within 2 to 4 business hours during active coverage windows. Automated monitoring alerts our engineering team the moment an issue or form failure occurs, often allowing us to resolve problems before your client notices.",
+    q: "How fast do you respond if a client's live site or AI agent goes down?",
+    a: "Live outages and critical bugs get priority response within 2 to 4 business hours. Automated monitoring alerts our team the moment a site or form fails, so we can often fix it before your client notices.",
   },
   {
-    q: "What if our client needs a major new feature, and are we locked into long-term contracts?",
-    a: "Routine updates are covered inside your monthly retainer, while major new pages, features, or AI workflows are quoted separately in advance so you always control your margin. All maintenance retainers run month-to-month with a simple 30-day notice and no long-term lock-ins.",
+    q: "Are we locked into long-term contracts, and what about major new features?",
+    a: "No lock-ins: all maintenance retainers run month-to-month with a 30-day cancellation notice. Routine updates are covered in your retainer, while major new pages, features, or AI workflows are quoted in advance so you always control your margin.",
   },
 ];
 
@@ -98,13 +98,12 @@ export default function FAQPage() {
       >
         <div className="container" style={{ maxWidth: "880px" }}>
           <div className="section-header" style={{ marginBottom: "40px" }}>
-            <span className="badge">PARTNER FAQ</span>
             <h1>
-              Everything You Need to{" "}
-              <span className="serif">Know.</span>
+              White-Label{" "}
+              <span className="serif">Partner FAQs.</span>
             </h1>
             <p className="subtext">
-              Transparent answers on NDAs, partner margins, turnaround times, tech stack, and ongoing retainers.
+              Clear answers on NDAs, agency margins, timelines, tech stack, and monthly retainers.
             </p>
           </div>
 
@@ -112,54 +111,53 @@ export default function FAQPage() {
             style={{
               display: "flex",
               flexDirection: "column",
-              gap: "14px",
             }}
           >
             {ALL_FAQS.map((item, idx) => (
               <article
                 key={idx}
                 style={{
-                  background: "#0b0c10",
-                  border: "1px solid rgba(255, 255, 255, 0.08)",
-                  borderRadius: "14px",
-                  padding: "22px 24px",
+                  display: "grid",
+                  gridTemplateColumns: "48px 1fr",
+                  gap: "12px",
+                  padding: "28px 0",
+                  borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
                 }}
               >
-                <h2
+                <span
                   style={{
-                    fontSize: "17.5px",
-                    fontWeight: 600,
-                    letterSpacing: "-0.02em",
-                    lineHeight: 1.35,
-                    color: "#ffffff",
-                    margin: "0 0 10px 0",
-                    display: "flex",
-                    alignItems: "baseline",
-                    gap: "10px",
+                    fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+                    fontSize: "13px",
+                    color: "#ff4533",
+                    paddingTop: "4px",
                   }}
                 >
-                  <span
+                  {String(idx + 1).padStart(2, "0")}.
+                </span>
+                <div>
+                  <h2
                     style={{
-                      fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
-                      fontSize: "12.5px",
-                      color: "#ff4533",
-                      flexShrink: 0,
+                      fontSize: "19px",
+                      fontWeight: 600,
+                      letterSpacing: "-0.02em",
+                      lineHeight: 1.35,
+                      color: "#ffffff",
+                      margin: "0 0 10px 0",
                     }}
                   >
-                    {String(idx + 1).padStart(2, "0")}.
-                  </span>
-                  <span>{item.q}</span>
-                </h2>
-                <p
-                  style={{
-                    fontSize: "14.5px",
-                    lineHeight: 1.65,
-                    color: "rgba(255, 255, 255, 0.68)",
-                    margin: 0,
-                  }}
-                >
-                  {item.a}
-                </p>
+                    {item.q}
+                  </h2>
+                  <p
+                    style={{
+                      fontSize: "15px",
+                      lineHeight: 1.65,
+                      color: "rgba(255, 255, 255, 0.65)",
+                      margin: 0,
+                    }}
+                  >
+                    {item.a}
+                  </p>
+                </div>
               </article>
             ))}
           </div>
@@ -183,7 +181,7 @@ export default function FAQPage() {
                 Ready to test us on a real client project?
               </h3>
               <p style={{ fontSize: "14px", color: "rgba(255,255,255,0.6)", margin: 0 }}>
-                Send your brief and get a fixed white-label quote within 24 to 48 hours.
+                Send your brief and get a fixed white-label quote within 24 hours.
               </p>
             </div>
             <Link
@@ -201,7 +199,7 @@ export default function FAQPage() {
                 textDecoration: "none",
               }}
             >
-              <span>Book a Partner Call</span>
+              <span>Book a Call</span>
               <span>→</span>
             </Link>
           </div>

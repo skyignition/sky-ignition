@@ -559,6 +559,55 @@ export default function FreeAuditBanner() {
               }
             }
 
+            @media (max-width: 640px) {
+              .audit-cta-section {
+                padding: 28px 14px 56px;
+              }
+              .audit-cta-card {
+                padding: 36px 18px 32px;
+                border-radius: 18px;
+              }
+              .audit-badge {
+                padding: 6px 14px;
+                font-size: 12px;
+                margin-bottom: 16px;
+              }
+              .audit-h2 {
+                font-size: clamp(25px, 7vw, 34px);
+                line-height: 1.18;
+                margin-bottom: 14px;
+              }
+              .audit-sub {
+                font-size: 14px;
+                line-height: 1.55;
+                margin-bottom: 24px;
+              }
+              .audit-actions {
+                flex-direction: column;
+                width: 100%;
+                gap: 10px;
+              }
+              .audit-btn,
+              .audit-btn-secondary {
+                width: 100%;
+                padding: 13px 18px;
+                font-size: 14.5px;
+              }
+              .audit-trust-notes {
+                display: grid;
+                grid-template-columns: repeat(2, auto);
+                justify-content: center;
+                gap: 10px 18px;
+                margin-top: 20px;
+              }
+              .audit-trust-item {
+                font-size: 12px;
+              }
+              .v3-modal-backdrop {
+                padding: 10px;
+              }
+            }
+
             @media print {
               body * {
                 visibility: hidden !important;
@@ -593,11 +642,11 @@ export default function FreeAuditBanner() {
               Not sure if your current builds are <span className="serif-italic">holding up?</span>
             </h2>
             <p className="audit-sub">
-              Send us any active client site, funnel, or AI agent. Our engineering team runs a thorough 15-point check for speed bottlenecks, broken flows, and security blind spots with a plain-English report within 48 hours.
+              Send us any client site, web app, or AI agent. We run a 15-point check for slow loads, broken flows, and security gaps and send back a plain-English fix list.
             </p>
             <div className="audit-actions">
               <a href="#contact" className="audit-btn">
-                <span>Claim your free audit</span>
+                <span>Request a free audit</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                   <line x1="5" y1="12" x2="19" y2="12" />
                   <polyline points="12 5 19 12 12 19" />
@@ -623,13 +672,7 @@ export default function FreeAuditBanner() {
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
-                100% Free
-              </span>
-              <span className="audit-trust-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                Zero obligation
+                No strings attached
               </span>
               <span className="audit-trust-item">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

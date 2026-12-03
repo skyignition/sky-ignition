@@ -14,7 +14,7 @@ export default function CoreSolutions() {
       number: "01",
       title: "High-Converting Web Experiences & UI/UX",
       pitch:
-        "Precision-engineered interfaces with tactile micro-interactions that guide visitors straight to action.",
+        "Fast, responsive websites and landing pages built to turn visitors into leads.",
       icon: (
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
           {/* Bold High-Contrast Bento Layout */}
@@ -45,7 +45,7 @@ export default function CoreSolutions() {
       number: "02",
       title: "AI Agents, Voice Systems & CRM Automation",
       pitch:
-        "Help your clients capture, qualify, and close leads 24/7 without lifting a finger, your highest-margin upsell.",
+        "Custom agents that answer inquiries, update CRMs, and book client calls around the clock.",
       icon: (
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
           {/* Bold 5-Bar AI Voice Waveform */}
@@ -77,7 +77,7 @@ export default function CoreSolutions() {
       number: "03",
       title: "Custom Software, Portals & Mobile Frontends",
       pitch:
-        "When off-the-shelf tools aren't enough, we build tailored applications fitted to your client’s exact operational workflow.",
+        "Built from scratch for complex workflows and cases that standard SaaS tools can't handle.",
       icon: (
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
           {/* Crisp Stacked Architecture Planes */}
@@ -107,7 +107,7 @@ export default function CoreSolutions() {
       number: "04",
       title: "Audits, Security & White-Glove Deployment",
       pitch:
-        "Ensure every project you hand over to a client is bulletproof, secure, and ready to scale from day one.",
+        "We handle QA testing, vulnerability fixes, and production hosting so you never sweat a client launch.",
       icon: (
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
           {/* Prominent Split Shield */}
@@ -137,7 +137,7 @@ export default function CoreSolutions() {
       number: "05",
       title: "Vibe Code Clean Up & Refactoring",
       pitch:
-        "Rescuing messy, fragile AI-generated prototypes into clean, modular, production-grade software.",
+        "Fixing messy code, broken auth, and fragile databases in AI-built apps so they hold up in production.",
       icon: (
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
           {/* Open Spacious Code Brackets + Bold Red Slash */}
@@ -167,7 +167,7 @@ export default function CoreSolutions() {
       number: "06",
       title: "Legacy to Modern Migrations",
       pitch:
-        "Modernizing slow, plugin-bloated WordPress, Shopify, and legacy sites into fast Next.js & headless stacks.",
+        "Rebuild bloated WordPress and Shopify sites on Next.js to boost speed and Core Web Vitals.",
       icon: (
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
           {/* Bold Diagonal Launch / Migration Arrow */}
@@ -325,26 +325,43 @@ export default function CoreSolutions() {
           display: flex;
           flex-direction: column;
           overflow: hidden;
+          cursor: pointer;
           transition: border-color 0.28s ease, background 0.28s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
         }
-        /* Interactive Cursor-Tracking Subtle Spotlight (Hero Orb Palette) */
+        /* Interactive Cursor-Tracking Spinning CTA Orb */
         .cs-card-monolith::after {
           content: "";
           position: absolute;
-          inset: 0;
-          background: radial-gradient(300px circle at var(--mx) var(--my), rgba(0, 166, 255, 0.1) 0%, rgba(255, 128, 0, 0.04) 42%, transparent 72%);
+          left: var(--mx);
+          top: var(--my);
+          width: 240px;
+          height: 240px;
+          border-radius: 50%;
+          background: conic-gradient(red 0deg, #ff001a 55deg, #00a6ff 107deg, #4797ff 162deg, #04f 252deg, #ff8000 306deg, red 360deg);
+          filter: blur(62px);
+          transform: translate(-50%, -50%);
+          animation: csCardOrbSpin 10s linear infinite;
           opacity: 0;
           pointer-events: none;
-          transition: opacity 0.3s ease;
+          z-index: 0;
+          transition: opacity 0.35s ease;
+        }
+        @keyframes csCardOrbSpin {
+          from { transform: translate(-50%, -50%) rotate(0deg); }
+          to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        .cs-card-monolith > *:not(.mono-corner):not(.mono-watermark) {
+          position: relative;
+          z-index: 1;
         }
         .cs-card-monolith:hover {
           background: linear-gradient(180deg, rgba(18, 20, 28, 0.88) 0%, rgba(10, 11, 16, 0.95) 100%);
-          border-color: rgba(71, 151, 255, 0.24);
-          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 18px 40px rgba(0, 0, 0, 0.55);
+          border-color: rgba(255, 255, 255, 0.2);
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 40px rgba(0, 0, 0, 0.55);
           transform: translateY(-4px);
         }
         .cs-card-monolith:hover::after {
-          opacity: 1;
+          opacity: 0.32;
         }
         .mono-corner {
           position: absolute;
@@ -466,6 +483,7 @@ export default function CoreSolutions() {
           font-weight: 600;
           letter-spacing: -0.025em;
           line-height: 1.32;
+          min-height: 49px;
           color: #ffffff;
           margin-bottom: 10px;
           position: relative;
@@ -521,10 +539,9 @@ export default function CoreSolutions() {
       <div className="container">
         {/* Section 2 Header */}
         <div className="section-header">
-          <span className="badge">END-TO-END FULFILLMENT</span>
           <h2>
-            Expand what your agency sells without hiring a single developer{" "}
-            <span className="serif">we&apos;ve got the tech covered.</span>
+            Expand what your agency sells without hiring a developer.{" "}
+            <span className="serif">We&apos;ve got the tech.</span>
           </h2>
           <p className="subtext">
             We handle the heavy engineering, security, and launch behind the scenes.
@@ -547,15 +564,11 @@ export default function CoreSolutions() {
                 {pillar.number}
               </span>
               <div className="mono-icon-stage">{pillar.icon}</div>
-              <span className="mono-pill">
-                <span className="mono-pill-dot" aria-hidden="true" />
-                {pillar.tag}
-              </span>
               <h3 className="mono-title">{pillar.title}</h3>
               <p className="mono-pitch">{pillar.pitch}</p>
               <div className="mono-footer">
                 <Link href="/services" className="cs-action-link">
-                  <span className="cs-action-text">Explore service</span>
+                  <span className="cs-action-text">View service</span>
                   <span className="cs-action-arrow">→</span>
                 </Link>
               </div>

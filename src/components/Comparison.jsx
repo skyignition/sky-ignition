@@ -12,7 +12,7 @@ export default function Comparison() {
     {
       problem: (
         <>
-          Developers who can&apos;t <span className="hl-problem">communicate or miss deadlines</span>
+          Developers who <span className="hl-problem">go silent or miss deadlines</span>
         </>
       ),
       highlight: "Dedicated Account Lead + Lead Engineer",
@@ -24,17 +24,17 @@ export default function Comparison() {
           <span className="hl-problem">Late turnarounds on basic builds</span>
         </>
       ),
-      highlight: "5-to-7 day turnarounds",
-      rest: " using battle-tested conversion frameworks",
+      highlight: "5-7 day turnarounds",
+      rest: " on landing pages and core web builds",
     },
     {
       problem: (
         <>
-          Fragile, &ldquo;<span className="hl-problem">vibe-coded</span>&rdquo; builds that crash when traffic scales
+          Fragile, &ldquo;<span className="hl-problem">vibe-coded</span>&rdquo; builds that break under real traffic
         </>
       ),
-      highlight: "Clean, scalable architecture",
-      rest: " engineered to hold up under real load",
+      highlight: "Clean, maintainable code",
+      rest: " built to handle real user traffic",
     },
     {
       problem: (
@@ -42,7 +42,7 @@ export default function Comparison() {
           <span className="hl-problem">Exposed</span> API keys, weak auth, and security blind spots
         </>
       ),
-      highlight: "Security-first hardening",
+      highlight: "Built-in security checks",
       rest: " to protect client data and your reputation",
     },
     {
@@ -51,7 +51,7 @@ export default function Comparison() {
           You have to QA every <span className="hl-problem">broken link and mobile bug</span>
         </>
       ),
-      highlight: "Rigorous internal QA",
+      highlight: "Full internal QA",
       rest: " before you ever show a staging link to the client",
     },
   ];
@@ -514,13 +514,13 @@ export default function Comparison() {
 
       <div className="comp-v2-container">
         <div className="comp-v2-header">
-          <span className="comp-v2-badge">Comparison</span>
+          <span className="comp-v2-badge">Why Us</span>
           <h2 className="comp-v2-h2">
             Scale Your Fulfillment Without{" "}
             <span className="serif-italic">Scaling Your Payroll.</span>
           </h2>
           <p className="comp-v2-sub">
-            Your white-label engineering partner delivering secure, scalable builds on schedule.
+            Your white-label engineering partner delivering fast, secure builds on schedule.
           </p>
         </div>
 

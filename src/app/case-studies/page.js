@@ -19,7 +19,7 @@ const CASE_STUDIES = [
     kicker: "FRONT END DEVELOPMENT • 2025",
     title: "DLUX HAND CAR WASH",
     description:
-      "Built a complete modern automotive detailing website from scratch with integrated booking systems, dynamic package menus, premium animations, and a custom operations dashboard.",
+      "Automotive detailing site with integrated booking, dynamic package menus, and a custom operations dashboard.",
     tags: ["React", "Booking Flow", "Service Menus"],
     images: ["/images/dlux1.png", "/images/dlux2.png", "/images/dlux-main.png"],
     embedUrl: "",
@@ -31,7 +31,7 @@ const CASE_STUDIES = [
     kicker: "FULL-STACK WEB PLATFORM • 2026",
     title: "FAIZANBANKS MENTORSHIP",
     description:
-      "Engineered a high-authority trading mentorship platform featuring session intake booking, an interactive execution chart archive, and conversion-focused video testimonial layouts.",
+      "Trading mentorship platform with session intake booking, an interactive chart archive, and video testimonials.",
     tags: ["HTML / Custom UI", "Intake Funnel", "Branded Email Alerts"],
     images: ["/images/faizanbanks.png", "/images/faizanbanks-main.png"],
     embedUrl: "https://www.faizanbanks.com/",
@@ -43,7 +43,7 @@ const CASE_STUDIES = [
     kicker: "AI QUALIFICATION FUNNEL • 2026",
     title: "GUARANTEED RENT",
     description:
-      "Multi-step AI property qualification funnel built for London landlords, capturing unit specifications, verifying rent eligibility, and showcasing audited landlord payout references.",
+      "Multi-step AI qualification funnel for London landlords verifying rent eligibility and showcasing payout proof.",
     tags: ["Multi-Step Funnel", "AI Lead Scoring", "Lead Capture"],
     images: ["/images/almass1.png", "/images/almass2.png", "/images/almass3.png", "/images/almass-valuation-result.png"],
     embedUrl: "",
@@ -55,7 +55,7 @@ const CASE_STUDIES = [
     kicker: "NEXT.JS + SUPABASE • 2025",
     title: "JOB-VENTURE FULLSTACK",
     description:
-      "Architected a full-stack talent marketplace on Next.js and Supabase with real-time faceted job filtering, candidate profile sprints, and a dedicated Admin Dashboard.",
+      "Full-stack talent marketplace on Next.js and Supabase with faceted job filtering and a custom Admin Dashboard.",
     tags: ["Next.js", "Supabase", "Admin Dashboard"],
     images: ["/images/dejob1.png", "/images/dejob2.png", "/images/dejob-main.png"],
     embedUrl: "https://job-venture-fullstack.vercel.app/",
@@ -67,7 +67,7 @@ const CASE_STUDIES = [
     kicker: "AGENCY GROWTH PLATFORM • 2026",
     title: "REVENUE ROOM",
     description:
-      "Built Australia's 24/7 performance marketing agency platform featuring live ROAS telemetry, three-tier engagement funnels (Agency, Courses, Advisory), and instant consultation intake.",
+      "Performance marketing platform with live ROAS metrics, three-tier engagement funnels, and instant booking.",
     tags: ["Agency Funnel", "Interactive Telemetry", "Conversion UI"],
     images: ["/images/revenue1.png"],
     embedUrl: "",
@@ -79,7 +79,7 @@ const CASE_STUDIES = [
     kicker: "HEALTHCARE & BOOKING • 2025",
     title: "MINDCARE THERAPY",
     description:
-      "Designed and built a HIPAA-conscious clinical therapy platform with structured specialty pathways, confidential session booking, and trust-first social proof.",
+      "HIPAA-conscious therapy platform with specialty pathways, confidential session booking, and trust-first UX.",
     tags: ["Healthcare UI", "Session Booking", "Conversion Copy"],
     images: ["/images/mindcare1.png", "/images/mindcare-main.png"],
     embedUrl: "",
@@ -91,7 +91,7 @@ const CASE_STUDIES = [
     kicker: "LUXURY E-COMMERCE • 2025",
     title: "CHRONOS TIMEPIECES",
     description:
-      "High-net-worth watch vault and consignment storefront with curated inventory filtering, bespoke dark editorial framing, and instant valuation intake.",
+      "Luxury watch vault and consignment storefront with curated inventory filtering and instant valuation intake.",
     tags: ["Luxury Commerce", "Inventory UI", "Consignment Flow"],
     images: ["/images/chronos1.png", "/images/chronos-main.png"],
     embedUrl: "",
@@ -103,7 +103,7 @@ const CASE_STUDIES = [
     kicker: "EDITORIAL BRAND & MEMBERSHIP • 2025",
     title: "OLYMPUS PERFORMANCE CLUB",
     description:
-      "High-impact athletic club web experience pairing brutalist typography, tiered membership pricing, trainer showcases, and kinetic marquee accents.",
+      "Athletic club web experience pairing bold typography, tiered membership pricing, and trainer showcases.",
     tags: ["Editorial Motion", "Membership Tiers", "Brand Identity"],
     images: ["/images/olympus1.png", "/images/olympus-main.png"],
     embedUrl: "",
@@ -115,7 +115,7 @@ const CASE_STUDIES = [
     kicker: "LUXURY ARCHITECTURE PORTFOLIO • 2026",
     title: "LUXE STUDIO",
     description:
-      "Bespoke architectural studio showcase featuring interactive before/after renovation comparisons, filterable project archives, and multi-office global inquiry flows.",
+      "Architectural studio portfolio with before/after renovation sliders, filterable archives, and global inquiry flows.",
     tags: ["Luxury Editorial", "Before/After UI", "Filterable Archive"],
     images: ["/images/luxe1.png", "/images/luxe2.png", "/images/luxe3.png", "/images/luxe-main.png"],
     embedUrl: "",
@@ -127,7 +127,7 @@ const CASE_STUDIES = [
     kicker: "AUTOMOTIVE DETAILING FUNNEL • 2025",
     title: "SURFACE ONE AUTO CARE",
     description:
-      "Conversion-engineered detailing and ceramic coating site built for high-ticket service bookings with clear process breakdowns and instant consultation triggers.",
+      "High-ticket detailing and ceramic coating funnel with clear process breakdowns and instant consultation booking.",
     tags: ["Local Lead Gen", "Service Funnel", "Mobile-First"],
     images: ["/images/surface1.png", "/images/surface2.png", "/images/surface-main.png"],
     embedUrl: "",
@@ -139,7 +139,7 @@ const CASE_STUDIES = [
     kicker: "E-COMMERCE & TAILWIND CSS • 2025",
     title: "FURNIRO STOREFRONT",
     description:
-      "Pixel-accurate Figma-to-Tailwind CSS furniture e-commerce storefront engineered line by line with warm ivory product cards and gold CTA accents.",
+      "Pixel-accurate Figma-to-Tailwind CSS furniture storefront with warm ivory product cards and gold CTAs.",
     tags: ["Tailwind CSS", "Figma to Code", "Responsive UI"],
     images: ["/images/furniro1.png", "/images/furniro-main.png"],
     embedUrl: "",
@@ -151,7 +151,7 @@ const CASE_STUDIES = [
     kicker: "LUXURY E-COMMERCE & CONSIGNMENT • 2025",
     title: "CHRONOS LUXURY TIMEPIECES",
     description:
-      "Luxury timepiece catalog and consignment storefront engineered with high-resolution gallery views, instant valuation intake, and private collector inquiry flows.",
+      "Luxury timepiece catalog and consignment storefront with gallery views, instant valuation, and private inquiries.",
     tags: ["Luxury E-Commerce", "Inventory Catalog", "Consignment Flow"],
     images: ["/images/chronos1.png"],
     embedUrl: "",
@@ -687,48 +687,120 @@ export default function CaseStudiesPage() {
               @media (max-width: 960px) {
                 .cs-card {
                   grid-template-columns: 1fr;
-                  gap: 24px;
-                  padding: 24px;
+                  gap: 20px;
+                  padding: 22px;
                 }
-              }
-              @media (max-width: 640px) {
-                .cs-page {
-                  padding-top: 110px;
-                  padding-bottom: 72px;
+                .cs-card > :first-child {
+                  order: 2;
                 }
-                .cs-container {
-                  padding: 0 16px;
-                }
-                .cs-lead {
-                  font-size: 14.5px;
-                }
-                .cs-filters {
-                  margin-bottom: 32px;
-                }
-                .cs-filter-btn {
-                  padding: 7px 14px;
-                  font-size: 12px;
-                }
-                .cs-card {
-                  padding: 20px 16px;
-                  border-radius: 18px;
+                .cs-card > .cs-media-frame {
+                  order: 1;
                 }
                 .cs-arrow {
                   opacity: 1;
                   pointer-events: auto;
-                  width: 32px;
-                  height: 32px;
+                  transform: translateY(-50%) scale(1);
+                  background: rgba(10, 10, 14, 0.9);
+                  border-color: rgba(255, 255, 255, 0.28);
                 }
                 .cs-dots {
                   opacity: 1;
                 }
+              }
+              @media (max-width: 640px) {
+                .cs-page {
+                  padding-top: 104px;
+                  padding-bottom: 64px;
+                }
+                .cs-container {
+                  padding: 0 16px;
+                }
+                .cs-hero-orb {
+                  top: -120px !important;
+                  width: 420px !important;
+                  height: 420px !important;
+                  opacity: 0.5 !important;
+                  transform: translateX(-50%) scale(0.88) !important;
+                  display: block !important;
+                }
+                .cs-h1 {
+                  font-size: clamp(28px, 7.6vw, 36px);
+                  line-height: 1.16;
+                }
+                .cs-lead {
+                  font-size: 14px;
+                  line-height: 1.55;
+                }
+                .cs-filters {
+                  margin-bottom: 28px;
+                  gap: 8px;
+                }
+                .cs-filter-btn {
+                  padding: 7px 13px;
+                  font-size: 12px;
+                }
+                .cs-list {
+                  gap: 28px;
+                }
+                .cs-card {
+                  padding: 18px 16px 20px;
+                  border-radius: 18px;
+                  gap: 18px;
+                }
+                .cs-media-frame {
+                  padding: 0;
+                  border-radius: 12px;
+                  aspect-ratio: 16 / 10;
+                  width: 100%;
+                }
+                .cs-media-img {
+                  width: 100%;
+                  height: 100%;
+                  object-fit: cover;
+                  object-position: top center;
+                  border-radius: 0;
+                }
+                .cs-kicker-row {
+                  font-size: 10px;
+                  gap: 6px;
+                  margin-bottom: 10px;
+                }
+                .cs-num {
+                  font-size: 10px;
+                }
+                .cs-title {
+                  font-size: 20px;
+                }
+                .cs-arrow {
+                  opacity: 1;
+                  pointer-events: auto;
+                  width: 34px;
+                  height: 34px;
+                  background: rgba(10, 10, 14, 0.92);
+                  border: 1px solid rgba(255, 255, 255, 0.3);
+                }
+                .cs-arrow-left { left: 8px; }
+                .cs-arrow-right { right: 8px; }
+                .cs-dots {
+                  opacity: 1;
+                  bottom: 8px;
+                }
                 .cs-cta-box {
-                  margin-top: 56px;
-                  padding: 38px 20px;
+                  margin-top: 48px;
+                  padding: 34px 18px;
                   border-radius: 16px;
+                }
+                .cs-cta-box h3 {
+                  font-size: clamp(22px, 6.2vw, 28px);
+                }
+                .cs-cta-box p {
+                  font-size: 14px;
                 }
                 .cs-cta-btn {
                   width: 100%;
+                  white-space: nowrap;
+                  font-size: 14px;
+                  padding: 13px 16px;
                 }
               }
             `,
@@ -737,7 +809,7 @@ export default function CaseStudiesPage() {
 
         {/* Hero-Style Spinning Orb Behind Top Header */}
         <div
-          className="glow-box"
+          className="glow-box cs-hero-orb"
           style={{
             top: "-270px",
             bottom: "auto",

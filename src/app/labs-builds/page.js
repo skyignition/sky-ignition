@@ -3,13 +3,15 @@
 import { useState, useEffect, useRef } from "react";
 import { SvgSprites, Navbar, Footer } from "@/components";
 
-const LABS_VIDEOS = Array.from({ length: 16 }, (_, idx) => {
+const VIDEO_FILES = [1, 2, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16];
+
+const LABS_VIDEOS = VIDEO_FILES.map((fileNum, idx) => {
   const num = idx + 1;
   return {
     id: num,
     code: String(num).padStart(2, "0"),
     title: `3D Web Experience ${String(num).padStart(2, "0")}`,
-    src: `/3d-websites/video-${num}.mp4`,
+    src: `/3d-websites/video-${fileNum}.mp4`,
   };
 });
 
@@ -446,6 +448,20 @@ export default function LabsBuildsPage() {
                 </div>
               </article>
             ))}
+          </div>
+
+          <div style={{ display: "flex", justifyContent: "center", marginTop: "56px" }}>
+            <p
+              style={{
+                margin: 0,
+                fontSize: "13px",
+                lineHeight: 1.5,
+                textAlign: "center",
+                color: "rgba(255, 255, 255, 0.5)",
+              }}
+            >
+              Design foundations inspired by MotionSites engineered as interactive web experiments by Sky Ignition Labs.
+            </p>
           </div>
         </div>
       </main>

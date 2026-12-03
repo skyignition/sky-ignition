@@ -26,8 +26,9 @@ const SOCIALS = [
     name: "X",
     href: "https://x.com/skyignitionlabs",
     icon: (
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
+        <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
       </svg>
     ),
   },
@@ -66,18 +67,27 @@ export default function Footer() {
               margin-top: 16px;
               flex-wrap: wrap;
             }
-            .footer-social-btn {
-              width: 36px;
-              height: 36px;
+            .footer-social-btn,
+            .footer-social-btn:visited {
+              width: 38px;
+              height: 38px;
               border-radius: 10px;
-              background: rgba(255, 255, 255, 0.04);
-              border: 1px solid rgba(255, 255, 255, 0.1);
-              color: rgba(255, 255, 255, 0.72);
+              background: #121216 !important;
+              border: 1px solid #2a2a32 !important;
+              color: #e4e4e7 !important;
+              opacity: 1 !important;
+              filter: none !important;
               display: inline-flex;
               align-items: center;
               justify-content: center;
               text-decoration: none;
+              flex-shrink: 0;
               transition: all 0.2s ease;
+            }
+            .footer-social-btn svg {
+              width: 16px;
+              height: 16px;
+              display: block;
             }
             .footer-social-btn:hover {
               background: #ff4533;
@@ -93,6 +103,26 @@ export default function Footer() {
             }
             .footer-legal-link:hover {
               color: #ffffff;
+            }
+            .footer-bottom-links {
+              display: inline-flex;
+              align-items: center;
+              gap: 16px;
+              flex-wrap: wrap;
+            }
+            @media (max-width: 640px) {
+              .footer-bottom {
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                gap: 10px;
+              }
+              .footer-bottom-links {
+                justify-content: center;
+                text-align: center;
+                gap: 10px 16px;
+              }
             }
           `,
         }}
@@ -149,7 +179,7 @@ export default function Footer() {
               <h4>Partnerships</h4>
               <Link href="/#solutions">Solutions</Link>
               <Link href="/#comparison">Why Us</Link>
-              <Link href="/faq">FAQ</Link>
+              <Link href="/faq">FAQs</Link>
               <Link href="/book">Book a Call</Link>
             </div>
           </div>
@@ -157,7 +187,7 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <span>© 2026 Sky Ignition Labs. All rights reserved.</span>
-          <span style={{ display: "inline-flex", alignItems: "center", gap: "16px", flexWrap: "wrap" }}>
+          <span className="footer-bottom-links">
             <Link href="/privacy-policy" className="footer-legal-link">
               Privacy Policy
             </Link>
