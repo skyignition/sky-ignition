@@ -1,5 +1,5 @@
 import Link from "next/link";
-import SampleAuditTrigger from "./SampleAuditTrigger";
+import SampleAuditTrigger from "@/components/ui/SampleAuditTrigger";
 
 export default function FreeAuditBanner() {
 

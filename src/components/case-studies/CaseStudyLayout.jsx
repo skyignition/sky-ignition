@@ -1,7 +1,7 @@
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import MoreCaseStudies from "@/components/MoreCaseStudies";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import MoreCaseStudies from "@/components/case-studies/MoreCaseStudies";
 import { JsonLd } from "@/lib/schema";
 import CaseStudyVideo from "./CaseStudyVideo";
 import CaseStudyGallery from "./CaseStudyGallery";

@@ -1,10 +1,10 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 import { JsonLd, buildPageMetadata, buildDemoSchema } from "@/lib/schema";
 
-const HardenedAiDemoClient = dynamic(() => import("./HardenedAiDemoClient"));
+const HardenedAiDemoClient = dynamic(() => import("@/components/demos/HardenedAiDemoClient"));
 
 const DESCRIPTION =
   "Red-team our hardened B2B AI scope architect with prompt injections and jailbreaks while watching live scope briefs and runtime guardrail telemetry.";

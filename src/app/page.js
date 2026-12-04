@@ -1,15 +1,15 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import Hero from "@/components/Hero";
-import Marquee from "@/components/Marquee";
-import CoreSolutions from "@/components/CoreSolutions";
-import Comparison from "@/components/Comparison";
-import FreeAuditBanner from "@/components/FreeAuditBanner";
-import PortfolioCaseStudies from "@/components/PortfolioCaseStudies";
-import LiveSandbox from "@/components/LiveSandbox";
-import CTA from "@/components/CTA";
-import FAQ from "@/components/FAQ";
-import PartnerCallCTA from "@/components/PartnerCallCTA";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import Hero from "@/components/home/Hero";
+import Marquee from "@/components/home/Marquee";
+import CoreSolutions from "@/components/home/CoreSolutions";
+import Comparison from "@/components/home/Comparison";
+import FreeAuditBanner from "@/components/shared/FreeAuditBanner";
+import PortfolioCaseStudies from "@/components/home/PortfolioCaseStudies";
+import LiveSandbox from "@/components/home/LiveSandbox";
+import CTA from "@/components/shared/CTA";
+import FAQ from "@/components/home/FAQ";
+import PartnerCallCTA from "@/components/shared/PartnerCallCTA";
 import {
   JsonLd,
   SITE_URL,

@@ -2,7 +2,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import HeroGlow from "./HeroGlow";
 
-const SkyCanvas = dynamic(() => import("./SkyCanvas"));
+const SkyCanvas = dynamic(() => import("@/components/layout/SkyCanvas"));
 
 export default function Hero() {
   return (

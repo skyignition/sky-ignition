@@ -1,9 +1,9 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
+import Navbar from "@/components/layout/Navbar";
 import { JsonLd, buildPageMetadata, buildDemoSchema } from "@/lib/schema";
 
-const SolarDemoClient = dynamic(() => import("./SolarDemoClient"));
+const SolarDemoClient = dynamic(() => import("@/components/demos/SolarDemoClient"));
 
 const DESCRIPTION =
   "Interactive solar and roofing calculator with live pricing ranges, simulated $50 Stripe inspection holds, and real-time field dispatch admin portal sync.";

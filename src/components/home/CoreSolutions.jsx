@@ -1,5 +1,5 @@
 import Link from "next/link";
-import SpotlightCard from "./SpotlightCard";
+import SpotlightCard from "@/components/ui/SpotlightCard";
 
 const PILLARS = [
   {

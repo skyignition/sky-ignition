@@ -1,9 +1,9 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
+import Navbar from "@/components/layout/Navbar";
 import { JsonLd, buildPageMetadata, buildDemoSchema } from "@/lib/schema";
 
-const EcommerceDemoClient = dynamic(() => import("./EcommerceDemoClient"));
+const EcommerceDemoClient = dynamic(() => import("@/components/demos/EcommerceDemoClient"));
 
 const DESCRIPTION =
   "Test our live AI e-commerce voice concierge authenticating orders, executing pre-dispatch address or cancellation webhooks, and updating CRM state live.";

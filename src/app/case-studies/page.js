@@ -1,7 +1,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 import {
   JsonLd,
   SITE_URL,
@@ -10,7 +10,7 @@ import {
   buildBreadcrumbList,
 } from "@/lib/schema";
 
-const CaseStudiesExplorer = dynamic(() => import("@/components/CaseStudiesExplorer"));
+const CaseStudiesExplorer = dynamic(() => import("@/components/case-studies/CaseStudiesExplorer"));
 
 export const metadata = buildPageMetadata({
   title: "Web & AI Case Studies",

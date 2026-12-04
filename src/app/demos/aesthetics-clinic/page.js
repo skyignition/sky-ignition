@@ -1,10 +1,10 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 import { JsonLd, buildPageMetadata, buildDemoSchema } from "@/lib/schema";
 
-const AestheticsDemoClient = dynamic(() => import("./AestheticsDemoClient"));
+const AestheticsDemoClient = dynamic(() => import("@/components/demos/AestheticsDemoClient"));
 
 const DESCRIPTION =
   "Interactive AI triage and 2-way GoHighLevel booking sandbox for medspas with live JSON CRM telemetry, slot reservations, and voice call confirmation.";

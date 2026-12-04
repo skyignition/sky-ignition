@@ -1,6 +1,6 @@
 import dynamic from "next/dynamic";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 import {
   JsonLd,
   SITE_URL,
@@ -9,7 +9,7 @@ import {
   buildBreadcrumbList,
 } from "@/lib/schema";
 
-const CalendlyEmbed = dynamic(() => import("@/components/CalendlyEmbed"), {
+const CalendlyEmbed = dynamic(() => import("@/components/book/CalendlyEmbed"), {
   loading: () => (
     <div
       style={{

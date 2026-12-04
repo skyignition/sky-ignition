@@ -1,5 +1,5 @@
 import Link from "next/link";
-import CTA from "./CTA";
+import CTA from "@/components/shared/CTA";
 
 const CLIENT_CASE_STUDIES = [
   {

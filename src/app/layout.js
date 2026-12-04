@@ -1,5 +1,5 @@
 import { Instrument_Serif } from "next/font/google";
-import SvgSprites from "@/components/SvgSprites";
+import SvgSprites from "@/components/layout/SvgSprites";
 import { SITE_NAME, SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/schema";
 import "./globals.css";
 
