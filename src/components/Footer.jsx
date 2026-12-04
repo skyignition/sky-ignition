@@ -132,7 +132,7 @@ export default function Footer() {
         <div className="footer-top">
           <div className="footer-brand">
             <div style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "20px", fontWeight: 700 }}>
-              <svg width="22" height="22" viewBox="0 0 24 24" className="text-[#ff4533]" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" className="text-[#ff4533]" aria-hidden="true" focusable="false">
                 <use href="#logo-icon" />
               </svg>
               Sky Ignition Labs
@@ -167,22 +167,22 @@ export default function Footer() {
           </div>
 
           <div className="footer-cols">
-            <div className="footer-col">
-              <h4>Navigation</h4>
+            <nav className="footer-col" aria-labelledby="footer-nav-heading">
+              <p id="footer-nav-heading" className="footer-col-title">Navigation</p>
               <Link href="/">Home</Link>
               <Link href="/about">About Us</Link>
               <Link href="/services">Services</Link>
               <Link href="/security">Security &amp; QA</Link>
               <Link href="/#projects">Case Studies</Link>
               <Link href="/#audit">Free Audit</Link>
-            </div>
-            <div className="footer-col">
-              <h4>Partnerships</h4>
+            </nav>
+            <nav className="footer-col" aria-labelledby="footer-partnerships-heading">
+              <p id="footer-partnerships-heading" className="footer-col-title">Partnerships</p>
               <Link href="/#solutions">Solutions</Link>
               <Link href="/#comparison">Why Us</Link>
               <Link href="/faq">FAQs</Link>
               <Link href="/book">Book a Call</Link>
-            </div>
+            </nav>
           </div>
         </div>
 

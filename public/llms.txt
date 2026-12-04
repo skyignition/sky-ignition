@@ -1,0 +1,49 @@
+# Sky Ignition Labs
+
+> White-label full-stack web engineering, Next.js development, AI voice & chat automation, CRM integrations, and 15-point technical security & performance audits delivered under NDA for marketing agencies worldwide.
+
+Founded by Faizan Khan (Growth & Partnerships) and Talha Shaikh (Head Developer & Full-Stack Engineer) in Karachi, Pakistan, Sky Ignition Labs operates as an invisible engineering pod for marketing agencies across the United States, United Kingdom, Australia, and internationally. Agencies typically retain 50% to 70% margins with flat partner quotes delivered within 24 hours, project kickoffs within 48 to 72 hours, and 100% code and IP ownership transferred upon final payment.
+
+For a complete plain-text digest of all services, security standards, FAQ answers, live demos, and case studies, see [llms-full.txt](https://skyignitionlabs.com/llms-full.txt).
+
+## Core Pages
+
+- [Home](https://skyignitionlabs.com/): Overview of Sky Ignition Labs' white-label Next.js development, AI systems, comparison vs freelancers/in-house teams, live interactive sandboxes, and free audit offer.
+- [Services](https://skyignitionlabs.com/services): Six white-label engineering pillars covering high-converting web experiences, AI voice/chat & CRM automation, custom portals/software, security audits & deployment, vibe-code cleanup, and legacy migrations.
+- [Engineering Standards & 15-Point Security Audit](https://skyignitionlabs.com/security): Our manual 15-point security, Core Web Vitals, AI guardrail, and mobile conversion QA protocol protecting agency builds.
+- [Interactive 3D Builds](https://skyignitionlabs.com/labs-builds): Gallery of 14 motion-first, WebGL, and interactive 3D front-end engineering experiments.
+- [About Sky Ignition Labs](https://skyignitionlabs.com/about): Studio background, co-founder profiles (Faizan Khan & Talha Shaikh), and NDA agency partnership model.
+- [Partner FAQs](https://skyignitionlabs.com/faq): 14 frequently asked questions on NDAs, pricing margins, turnaround times, tech stack, vibe-code cleanup, code ownership, and maintenance SLAs.
+- [Book a Partner Call](https://skyignitionlabs.com/book): Schedule a 30-minute Google Meet partner intro call with Faizan & Talha via Calendly.
+
+## Interactive AI & Web Sandboxes
+
+- [Conversational Booking System Demo (MedSpa)](https://skyignitionlabs.com/demos/aesthetics-clinic): Guided AI triage, live 2-way GoHighLevel calendar slot reservation, JSON CRM telemetry, and simulated outbound AI voice confirmation call.
+- [Real-Time E-Commerce Voice CRM Agent Demo](https://skyignitionlabs.com/demos/ecommerce-crm-ai): Live voice/text e-commerce concierge authenticating orders, executing pre-dispatch shipping updates, cancellations, tracking SMS, and RMA return webhooks.
+- [Hardened AI & Scope Architect Demo](https://skyignitionlabs.com/demos/hardened-ai): Red-team prompt-injection and jailbreak testing alongside B2B scope qualification, budget gating, and runtime guardrail telemetry.
+- [Solar & Remodeling Estimator Demo](https://skyignitionlabs.com/demos/solar-estimator): Real-time roof/solar calculator with simulated $50 Stripe inspection hold checkout synced directly into a live field dispatch Admin Portal.
+
+## Case Studies
+
+- [Case Studies Archive](https://skyignitionlabs.com/case-studies): Filterable archive of 11 production builds and in-house UI/engineering concepts.
+- [Dlux Hand Car Wash](https://skyignitionlabs.com/case-studies/dlux-car-wash): Custom React rebuild replacing WordPress for an automotive detailing shop in Yarraville with service packages, hero video, WhatsApp chat, and Google Reviews.
+- [FaizanBanks Mentorship](https://skyignitionlabs.com/case-studies/faizan-banks): High-speed custom landing page for a gold trading mentorship brand with trade execution logs, video testimonials, and automated Google Sheets lead capture.
+- [PropertyLead AI](https://skyignitionlabs.com/case-studies/guaranteed-rent): White-label AI property qualification and automated landlord lead-matching engine with instant valuation estimates and background listing auto-scans.
+- [Job-Venture](https://skyignitionlabs.com/case-studies/job-venture): Full-stack German student job portal built with Next.js and Supabase featuring 1-click Google OAuth, direct CV applications, and real-time admin status sync.
+- [Revenue Room](https://skyignitionlabs.com/case-studies/revenue-room): Dark-mode Next.js agency website featuring dedicated service pages, ROAS metrics, three-tier engagement funnels, and consultation intake.
+- [MindCare Clinical Therapy](https://skyignitionlabs.com/case-studies/mind-care-counselling): Accessible clinical psychology website for a Canadian practice with treatment pathways, onboarding roadmap, FAQ drawer, and dual inquiry/booking forms.
+- [Surface One Auto Care](https://skyignitionlabs.com/case-studies/surface-one-auto-care): Conversion-focused automotive detailing and ceramic coating funnel with service tier menus and direct WhatsApp/phone consultation triggers.
+- [Chronos Timepieces (Concept)](https://skyignitionlabs.com/case-studies/chronos): In-house dark-mode luxury watch e-commerce concept with filterable inventory vault and consignment appraisal flow.
+- [Olympus Performance Club (Concept)](https://skyignitionlabs.com/case-studies/olympus): In-house high-contrast dark-mode strength club concept with membership tiers, coach roster, and trial pass booking.
+- [Luxe Studio (Concept)](https://skyignitionlabs.com/case-studies/luxe): In-house dark-mode architecture and interior design portfolio concept with before/after views and filterable archive.
+- [Furniro Furniture (Concept)](https://skyignitionlabs.com/case-studies/furniro): In-house Figma-to-code furniture storefront built in Next.js and Tailwind CSS with category filtering and responsive checkout layouts.
+
+## Contact & Legal
+
+- Email: hello@skyignitionlabs.com
+- Partner Scoping Call: https://skyignitionlabs.com/book (Calendly: https://calendly.com/skyignitionx/new-meeting)
+- GitHub: https://github.com/skyignition
+- LinkedIn: https://www.linkedin.com/in/sky-ignition-labs
+- X: https://x.com/skyignitionlabs
+- [Privacy Policy](https://skyignitionlabs.com/privacy-policy)
+- [Terms & Conditions](https://skyignitionlabs.com/terms)

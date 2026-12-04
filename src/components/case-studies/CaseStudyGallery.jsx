@@ -15,8 +15,24 @@ export default function CaseStudyGallery({ images, gradientHeading = false }) {
     setActiveIdx((prev) => (prev === images.length - 1 ? 0 : prev + 1));
   };
 
+  const handleKeyDown = (e) => {
+    if (!hasMultiple) return;
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      handlePrev();
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      handleNext();
+    }
+  };
+
   return (
-    <section className="csd-gallery-section">
+    <section
+      className="csd-gallery-section"
+      aria-roledescription={hasMultiple ? "carousel" : undefined}
+      aria-label="Project gallery"
+      onKeyDown={handleKeyDown}
+    >
       <div className="csd-gallery-topbar">
         <div>
           <span className="csd-sec-kicker">VISUAL SHOWCASE</span>
@@ -46,6 +62,7 @@ export default function CaseStudyGallery({ images, gradientHeading = false }) {
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
+                focusable="false"
               >
                 <polyline points="15 18 9 12 15 6" />
               </svg>
@@ -66,6 +83,7 @@ export default function CaseStudyGallery({ images, gradientHeading = false }) {
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
+                focusable="false"
               >
                 <polyline points="9 18 15 12 9 6" />
               </svg>
@@ -78,7 +96,7 @@ export default function CaseStudyGallery({ images, gradientHeading = false }) {
         <div className="csd-gallery-img-frame">
           <img
             src={current.src}
-            alt={current.title}
+            alt={current.caption || current.title}
             width={1400}
             height={875}
             loading="lazy"
@@ -86,12 +104,15 @@ export default function CaseStudyGallery({ images, gradientHeading = false }) {
           />
         </div>
 
-        <div className="csd-gallery-caption">
+        <div className="csd-gallery-caption" aria-live="polite">
           <div className="csd-gallery-info">
-            <h4>{current.title}</h4>
+            <h3>{current.title}</h3>
             <p>{current.caption}</p>
           </div>
-          <div className="csd-gallery-counter">
+          <div
+            className="csd-gallery-counter"
+            aria-label={`Slide ${activeIdx + 1} of ${images.length}`}
+          >
             0{activeIdx + 1} / 0{images.length}
           </div>
         </div>

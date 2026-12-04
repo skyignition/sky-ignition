@@ -1,6 +1,13 @@
 import dynamic from "next/dynamic";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import {
+  JsonLd,
+  SITE_URL,
+  ORG_ID,
+  buildPageMetadata,
+  buildBreadcrumbList,
+} from "@/lib/schema";
 
 const CalendlyEmbed = dynamic(() => import("@/components/CalendlyEmbed"), {
   loading: () => (
@@ -23,20 +30,38 @@ const CalendlyEmbed = dynamic(() => import("@/components/CalendlyEmbed"), {
   ),
 });
 
-export const metadata = {
-  title: "Book a Partner Call | Sky Ignition Labs",
+export const metadata = buildPageMetadata({
+  title: "Book a Partner Scoping Call",
   description:
-    "Pick a time that works for you. We'll walk through our live builds, share our partner rate sheet, and scope your next client project.",
-  alternates: {
-    canonical: "https://skyignitionlabs.com/book",
-  },
+    "Schedule a 30-minute Google Meet scoping call with Faizan and Talha to walk through live builds, review partner rates, and plan your next agency project.",
+  path: "/book",
+});
+
+const BOOK_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": `${SITE_URL}/book#webpage`,
+      url: `${SITE_URL}/book`,
+      name: "Book a Partner Scoping Call | Sky Ignition Labs",
+      description:
+        "Schedule a 30-minute Google Meet partner intro call with Faizan & Talha via Calendly.",
+      mainEntity: { "@id": ORG_ID },
+    },
+    buildBreadcrumbList([
+      { name: "Home", path: "/" },
+      { name: "Book a Call", path: "/book" },
+    ]),
+  ],
 };
 
 export default function BookCallPage() {
   return (
     <>
+      <JsonLd data={BOOK_JSON_LD} />
       <Navbar />
-      <main className="book-page">
+      <main id="main-content" className="book-page">
         <style
           dangerouslySetInnerHTML={{
             __html: `
@@ -139,7 +164,7 @@ export default function BookCallPage() {
               }
               .book-host-sub {
                 font-size: 12px;
-                color: rgba(255, 255, 255, 0.48);
+                color: rgba(255, 255, 255, 0.68);
                 margin-left: 6px;
               }
               @media (max-width: 640px) {

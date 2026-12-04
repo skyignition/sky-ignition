@@ -125,6 +125,9 @@ export default function PortfolioCarousel({ slides }) {
     <div
       ref={containerRef}
       className="pcs-stack-container"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Featured client builds"
       style={{ position: "relative", zIndex: 2 }}
     >
       <div className="pcs-big-orb" aria-hidden="true">
@@ -159,11 +162,12 @@ export default function PortfolioCarousel({ slides }) {
                 }}
                 role={!isActive ? "button" : undefined}
                 tabIndex={isNear && !isActive ? 0 : -1}
-                aria-label={`${slide.count} ${slide.project}`}
+                aria-hidden={!isNear ? "true" : undefined}
+                aria-label={!isActive ? `Select ${slide.count} ${slide.project}` : undefined}
               >
                 <img
                   src={slide.image}
-                  alt={slide.project}
+                  alt={`${slide.project} — ${slide.category} case study preview`}
                   className="pcs-stack-img"
                   width={1200}
                   height={750}
@@ -206,6 +210,7 @@ export default function PortfolioCarousel({ slides }) {
               key={slide.id}
               type="button"
               aria-label={`Go to ${slide.count} ${slide.project}`}
+              aria-current={activeIndex === idx ? "true" : undefined}
               onClick={() => setActiveIndex(idx)}
               className={`pcs-dot-btn ${activeIndex === idx ? "active" : ""}`}
             />
@@ -213,7 +218,7 @@ export default function PortfolioCarousel({ slides }) {
         </div>
 
         <div className="pcs-bottom-bar">
-          <div className="pcs-bottom-text">
+          <div className="pcs-bottom-text" aria-live="polite">
             <h3 className="pcs-bottom-title">
               <span className="pcs-count-inline">{current.count}.</span>
               {current.project}
@@ -259,7 +264,7 @@ export default function PortfolioCarousel({ slides }) {
                 <div key={`mob-${slide.id}`} className="pcs-mob-slide">
                   <img
                     src={slide.image}
-                    alt={slide.project}
+                    alt={`${slide.project} — ${slide.category} case study preview`}
                     className="pcs-mob-img"
                     width={800}
                     height={500}
@@ -273,7 +278,7 @@ export default function PortfolioCarousel({ slides }) {
           </div>
 
           <div className="pcs-mob-body">
-            <div className="pcs-mob-meta-row">
+            <div className="pcs-mob-meta-row" aria-live="polite">
               <span className="pcs-mob-cat">{current.category}</span>
               <span className="pcs-mob-counter">
                 {current.count} / {String(total).padStart(2, "0")}
@@ -327,7 +332,7 @@ export default function PortfolioCarousel({ slides }) {
               </Link>
               <Link href="/case-studies" className="pcs-mob-all-link">
                 <span>View all {total} case studies</span>
-                <span>→</span>
+                <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>

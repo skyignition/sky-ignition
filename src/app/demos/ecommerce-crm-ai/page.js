@@ -1,18 +1,35 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import { JsonLd, buildPageMetadata, buildDemoSchema } from "@/lib/schema";
 
 const EcommerceDemoClient = dynamic(() => import("./EcommerceDemoClient"));
 
-export const metadata = {
-  title: "Real-Time E-Commerce Voice Agent Demo | Sky Ignition Labs",
-  description:
-    "Start a live voice session or click simulated customer prompts to hear our e-commerce AI authenticate orders, query live CRM records, and trigger real-time updates.",
-};
+const DESCRIPTION =
+  "Test our live AI e-commerce voice concierge authenticating orders, executing pre-dispatch address or cancellation webhooks, and updating CRM state live.";
+
+export const metadata = buildPageMetadata({
+  title: "AI E-Commerce Voice CRM Demo",
+  description: DESCRIPTION,
+  path: "/demos/ecommerce-crm-ai",
+});
+
+const SCHEMA = buildDemoSchema({
+  name: "Real-Time E-Commerce Voice Agent & CRM Demo",
+  description: DESCRIPTION,
+  slug: "ecommerce-crm-ai",
+  featureList: [
+    "Real-time Web Speech voice & text e-commerce concierge",
+    "Live CRM order authentication and lookup",
+    "Pre-dispatch shipping address update & cancellation webhooks",
+    "SMS tracking dispatch and RMA return label generation",
+  ],
+});
 
 export default function EcommerceCrmAiDemoPage() {
   return (
     <div className="vc-root">
+      <JsonLd data={SCHEMA} />
       <Navbar />
 
       <style
@@ -307,7 +324,7 @@ export default function EcommerceCrmAiDemoPage() {
               outline: none;
               transition: border-color 0.15s ease;
             }
-            .vc-input:focus { border-color: #ff4433; }
+            .vc-input:focus-visible { border-color: #ff4433; outline: 2px solid #ffffff; outline-offset: 2px; }
             .vc-send-btn {
               padding: 9px 14px;
               border-radius: 8px;
@@ -423,15 +440,15 @@ export default function EcommerceCrmAiDemoPage() {
         }}
       />
 
-      <main className="vc-main">
+      <main id="main-content" className="vc-main">
         <div className="vc-hero-row">
-          <div className="vc-breadcrumb">
+          <nav className="vc-breadcrumb" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
-            <span>/</span>
+            <span aria-hidden="true">/</span>
             <Link href="/#sandbox">Sandbox</Link>
-            <span>/</span>
-            <span style={{ color: "#ffffff" }}>Live Demo 01: Sky Commerce Voice AI</span>
-          </div>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page" style={{ color: "#ffffff" }}>Live Demo 01: Sky Commerce Voice AI</span>
+          </nav>
           <h1 className="vc-h1">Real-Time E-Commerce Voice Agent</h1>
           <p className="vc-sub">
             Start a live voice session using your microphone - or click any simulated customer prompt below - to hear the agent authenticate orders, query live CRM records, and trigger real-time updates.

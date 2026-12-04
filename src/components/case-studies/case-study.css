@@ -557,7 +557,7 @@
   font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.1em;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.65);
 }
 
 .csd-swatch-list {
@@ -648,7 +648,7 @@
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.65);
   text-transform: uppercase;
 }
 
@@ -893,7 +893,7 @@
   text-align: left;
 }
 
-.csd-gallery-info h4 {
+.csd-gallery-info h3 {
   font-size: 16px;
   font-weight: 700;
   color: #ffffff;
@@ -935,7 +935,7 @@
   z-index: 2;
 }
 
-.csd-bottom-cta h3 {
+.csd-bottom-cta h2 {
   font-size: clamp(26px, 3.4vw, 38px);
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -943,7 +943,7 @@
   margin: 0 0 16px 0;
 }
 
-.csd-bottom-cta h3 .serif-italic {
+.csd-bottom-cta h2 .serif-italic {
   font-family: var(--font-serif), 'Instrument Serif', serif;
   font-style: italic;
   font-weight: 400;
@@ -1068,5 +1068,39 @@
   .csd-cta-btn-row a {
     width: 100%;
     justify-content: center;
+  }
+}
+
+.csd-back-nav:focus-visible,
+.csd-gallery-btn:focus-visible,
+.csd-primary-cta:focus-visible,
+.csd-secondary-cta:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .csd-back-nav,
+  .csd-highlight-card,
+  .csd-swatch-card,
+  .csd-feat-card,
+  .csd-gallery-btn,
+  .csd-primary-cta,
+  .csd-secondary-cta {
+    transition: none;
+  }
+  .csd-highlight-card:hover,
+  .csd-swatch-card:hover,
+  .csd-feat-card:hover,
+  .csd-gallery-btn:hover,
+  .csd-primary-cta:hover {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .csd-grad-heading {
+    -webkit-text-fill-color: CanvasText;
+    background: none;
   }
 }

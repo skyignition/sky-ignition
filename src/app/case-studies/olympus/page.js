@@ -3,12 +3,27 @@ import CaseStudyLayout, {
   CaseStudyVision,
   CaseStudyDesignSystem,
 } from "@/components/case-studies/CaseStudyLayout";
+import { buildPageMetadata, buildCaseStudySchema } from "@/lib/schema";
 
-export const metadata = {
-  title: "Olympus Gym Case Study | Sky Ignition Labs",
-  description:
-    "Built in-house as a UI and engineering concept for strength clubs and fitness brands.",
-};
+const DESCRIPTION =
+  "High-contrast dark-mode fitness and strength club website concept featuring tiered membership plans, coach rosters, training programs, and trial booking.";
+
+export const metadata = buildPageMetadata({
+  title: "Olympus Performance Club UI",
+  description: DESCRIPTION,
+  path: "/case-studies/olympus",
+  ogImage: "/images/olympus1.png",
+  ogImageAlt: "Olympus Performance & Strength Club Website Concept",
+});
+
+const SCHEMA = buildCaseStudySchema({
+  name: "Olympus Performance Club — Fitness Website Concept",
+  description: DESCRIPTION,
+  slug: "olympus",
+  image: "/images/olympus1.png",
+  industry: "Fitness & Strength Club Membership",
+  keywords: "Fitness Website Concept, Membership Tiers UI, Dark-Mode Brand Site, Trial Pass Funnel",
+});
 
 const GALLERY_IMAGES = [
   {
@@ -57,6 +72,7 @@ export default function OlympusCaseStudyPage() {
   return (
     <CaseStudyLayout
       currentSlug="/case-studies/olympus"
+      schema={SCHEMA}
       themeVars={{
         "--cs-bg": "#050505",
         "--cs-surface": "#0a0a0c",

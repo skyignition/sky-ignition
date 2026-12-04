@@ -26,7 +26,10 @@ function LazyGridVideo({ src, paused }) {
   useEffect(() => {
     const el = videoRef.current;
     if (!el) return;
-    if (inView && !paused) {
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (inView && !paused && !prefersReducedMotion) {
       el.play().catch(() => {});
     } else {
       el.pause();
@@ -69,11 +72,24 @@ export default function LabsBuildsGallery({ videos }) {
     });
   }, [videos]);
 
+  const closeBtnRef = useRef(null);
+  const lastFocusedRef = useRef(null);
+
+  const openVideo = (item, triggerEl) => {
+    lastFocusedRef.current = triggerEl || document.activeElement;
+    setActiveVideo(item);
+  };
+
+  const closeLightbox = useCallback(() => {
+    setActiveVideo(null);
+    lastFocusedRef.current?.focus?.();
+  }, []);
+
   useEffect(() => {
     if (!activeVideo) return;
     const onKeyDown = (e) => {
       if (e.key === "Escape") {
-        setActiveVideo(null);
+        closeLightbox();
       } else if (e.key === "ArrowRight") {
         goNext();
       } else if (e.key === "ArrowLeft") {
@@ -82,12 +98,13 @@ export default function LabsBuildsGallery({ videos }) {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeVideo, goNext, goPrev]);
+  }, [activeVideo, goNext, goPrev, closeLightbox]);
 
   useEffect(() => {
     if (!activeVideo) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    closeBtnRef.current?.focus();
     const thumb = thumbRefs.current[activeVideo.id];
     if (thumb) {
       thumb.scrollIntoView({
@@ -111,15 +128,15 @@ export default function LabsBuildsGallery({ videos }) {
             role="button"
             tabIndex={0}
             aria-label={`Open ${item.title}`}
-            onClick={() => setActiveVideo(item)}
+            onClick={(e) => openVideo(item, e.currentTarget)}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
-                setActiveVideo(item);
+                openVideo(item, e.currentTarget);
               }
             }}
           >
-            <div className="labs-video-wrap">
+            <div className="labs-video-wrap" aria-hidden="true">
               <LazyGridVideo src={item.src} paused={Boolean(activeVideo)} />
             </div>
           </article>
@@ -131,23 +148,30 @@ export default function LabsBuildsGallery({ videos }) {
           className="labs-gallery-backdrop"
           role="dialog"
           aria-modal="true"
-          aria-label={activeVideo.title}
-          onClick={() => setActiveVideo(null)}
+          aria-labelledby="labs-lightbox-title"
+          onClick={closeLightbox}
         >
           <div
             className="labs-gallery-top"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="labs-gallery-meta">
-              <span className="labs-gallery-counter">
+            <div className="labs-gallery-meta" aria-live="polite">
+              <h2 id="labs-lightbox-title" className="sr-only">
+                {activeVideo.title}
+              </h2>
+              <span
+                className="labs-gallery-counter"
+                aria-label={`Build ${activeVideo.id} of ${videos.length}`}
+              >
                 {activeVideo.code} / {String(videos.length).padStart(2, "0")}
               </span>
             </div>
 
             <button
+              ref={closeBtnRef}
               type="button"
               className="labs-gallery-close"
-              onClick={() => setActiveVideo(null)}
+              onClick={closeLightbox}
               aria-label="Close gallery"
             >
               <svg
@@ -196,6 +220,7 @@ export default function LabsBuildsGallery({ videos }) {
               <video
                 key={activeVideo.src}
                 src={activeVideo.src}
+                aria-label={activeVideo.title}
                 autoPlay
                 loop
                 muted
@@ -247,9 +272,12 @@ export default function LabsBuildsGallery({ videos }) {
                     onClick={() => setActiveVideo(item)}
                     className={`labs-thumb ${isActive ? "active" : ""}`}
                     aria-label={`View ${item.title}`}
+                    aria-current={isActive ? "true" : undefined}
                   >
                     <video
                       src={item.src}
+                      aria-hidden="true"
+                      tabIndex={-1}
                       muted
                       playsInline
                       preload="metadata"

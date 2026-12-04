@@ -3,12 +3,27 @@ import CaseStudyLayout, {
   CaseStudyVision,
   CaseStudyDesignSystem,
 } from "@/components/case-studies/CaseStudyLayout";
+import { buildPageMetadata, buildCaseStudySchema } from "@/lib/schema";
 
-export const metadata = {
-  title: "Furniro Furniture Case Study | Sky Ignition Labs",
-  description:
-    "Built in-house as a UI and engineering concept for modern furniture retailers, demonstrating clean, responsive Figma-to-code execution in Next.js and Tailwind CSS.",
-};
+const DESCRIPTION =
+  "Pixel-accurate Figma-to-code furniture storefront concept engineered in Next.js and Tailwind CSS with category filtering and responsive shopping layouts.";
+
+export const metadata = buildPageMetadata({
+  title: "Furniro Furniture Storefront",
+  description: DESCRIPTION,
+  path: "/case-studies/furniro",
+  ogImage: "/images/furniro1.png",
+  ogImageAlt: "Furniro Next.js & Tailwind CSS Furniture Storefront Concept",
+});
+
+const SCHEMA = buildCaseStudySchema({
+  name: "Furniro Furniture — Next.js & Tailwind CSS Storefront Concept",
+  description: DESCRIPTION,
+  slug: "furniro",
+  image: "/images/furniro1.png",
+  industry: "Furniture E-Commerce Retail",
+  keywords: "Figma to Code, Next.js Storefront, Tailwind CSS, Responsive E-Commerce",
+});
 
 const GALLERY_IMAGES = [
   {
@@ -67,6 +82,7 @@ export default function FurniroCaseStudyPage() {
   return (
     <CaseStudyLayout
       currentSlug="/case-studies/furniro"
+      schema={SCHEMA}
       themeVars={{
         "--cs-bg": "#000000",
         "--cs-surface": "#0a0a0c",

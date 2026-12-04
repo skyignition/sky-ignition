@@ -3,12 +3,27 @@ import CaseStudyLayout, {
   CaseStudyVision,
   CaseStudyDesignSystem,
 } from "@/components/case-studies/CaseStudyLayout";
+import { buildPageMetadata, buildCaseStudySchema } from "@/lib/schema";
 
-export const metadata = {
-  title: "Luxe Studio Case Study | Sky Ignition Labs",
-  description:
-    "Built in-house as a UI and engineering concept for interior design studios and architectural practices.",
-};
+const DESCRIPTION =
+  "Minimalist dark-mode architecture and interior design portfolio concept showcasing high-resolution galleries, before-and-after views, and inquiry flows.";
+
+export const metadata = buildPageMetadata({
+  title: "Luxe Studio Portfolio Concept",
+  description: DESCRIPTION,
+  path: "/case-studies/luxe",
+  ogImage: "/images/luxe1.png",
+  ogImageAlt: "Luxe Studio Interior Architecture Portfolio Concept",
+});
+
+const SCHEMA = buildCaseStudySchema({
+  name: "Luxe Studio — Interior Architecture Portfolio Concept",
+  description: DESCRIPTION,
+  slug: "luxe",
+  image: "/images/luxe1.png",
+  industry: "Interior Design & Luxury Architecture",
+  keywords: "Architecture Portfolio, Dark-Mode Editorial UI, Before/After Gallery, Luxury Web Design",
+});
 
 const GALLERY_IMAGES = [
   {
@@ -73,6 +88,7 @@ export default function LuxeCaseStudyPage() {
   return (
     <CaseStudyLayout
       currentSlug="/case-studies/luxe"
+      schema={SCHEMA}
       themeVars={{
         "--cs-bg": "#0f0f0f",
         "--cs-text": "#ebebeb",

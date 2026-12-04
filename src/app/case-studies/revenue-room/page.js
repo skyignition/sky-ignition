@@ -4,12 +4,27 @@ import CaseStudyLayout, {
   CaseStudyDesignSystem,
   CaseStudyFeatures,
 } from "@/components/case-studies/CaseStudyLayout";
+import { buildPageMetadata, buildCaseStudySchema } from "@/lib/schema";
 
-export const metadata = {
-  title: "Revenue Room Case Study | Sky Ignition Labs",
-  description:
-    "Bold dark-mode agency website built in Next.js with dedicated service pages, ROAS metrics, and a consultation intake flow.",
-};
+const DESCRIPTION =
+  "Dark-mode Next.js agency website engineered for Revenue Room with dedicated service pages, ROAS metrics, three-tier funnels, and consultation intake.";
+
+export const metadata = buildPageMetadata({
+  title: "Revenue Room Agency Website",
+  description: DESCRIPTION,
+  path: "/case-studies/revenue-room",
+  ogImage: "/images/revenue1.png",
+  ogImageAlt: "Revenue Room Dark-Mode Next.js Agency Website Case Study",
+});
+
+const SCHEMA = buildCaseStudySchema({
+  name: "Revenue Room — Digital Growth Agency Website",
+  description: DESCRIPTION,
+  slug: "revenue-room",
+  image: "/images/revenue1.png",
+  industry: "B2B Digital Growth & Performance Marketing Agency",
+  keywords: "Next.js Agency Website, Dark-Mode Funnel, ROAS Showcase, Consultation Intake",
+});
 
 const GALLERY_IMAGES = [
   {
@@ -143,6 +158,8 @@ export default function RevenueRoomCaseStudyPage() {
   return (
     <CaseStudyLayout
       currentSlug="/case-studies/revenue-room"
+      srTitle="Revenue Room — Dark-Mode Next.js Agency Website Case Study"
+      schema={SCHEMA}
       themeVars={{
         "--cs-bg": "#0c0d0d",
         "--cs-surface": "#0a0b0b",

@@ -2,21 +2,38 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { JsonLd, buildPageMetadata, buildDemoSchema } from "@/lib/schema";
 
 const AestheticsDemoClient = dynamic(() => import("./AestheticsDemoClient"));
 
-export const metadata = {
-  title: "Conversational Booking System Demo | Sky Ignition Labs",
-  description:
-    "Live sandbox of our conversational AI triage and 2-way GoHighLevel booking system for aesthetics clinics and medspas.",
-};
+const DESCRIPTION =
+  "Interactive AI triage and 2-way GoHighLevel booking sandbox for medspas with live JSON CRM telemetry, slot reservations, and voice call confirmation.";
+
+export const metadata = buildPageMetadata({
+  title: "AI MedSpa Booking Demo",
+  description: DESCRIPTION,
+  path: "/demos/aesthetics-clinic",
+});
+
+const SCHEMA = buildDemoSchema({
+  name: "Conversational Booking System Demo (MedSpa AI Triage)",
+  description: DESCRIPTION,
+  slug: "aesthetics-clinic",
+  featureList: [
+    "5-step guided AI clinical intake triage",
+    "2-way GoHighLevel calendar slot reservation",
+    "Real-time JSON CRM payload telemetry",
+    "Simulated outbound AI voice confirmation call",
+  ],
+});
 
 export default function AuraAestheticsDemoPage() {
   return (
     <>
+      <JsonLd data={SCHEMA} />
       <Navbar />
 
-      <main className="ac-page-wrap">
+      <main id="main-content" className="ac-page-wrap">
         <style
           dangerouslySetInnerHTML={{
             __html: `
@@ -138,7 +155,7 @@ export default function AuraAestheticsDemoPage() {
               color: #ffffff;
               box-shadow: 0 0 14px rgba(255, 69, 51, 0.4);
             }
-            .clinic-text h4 {
+            .clinic-text h2 {
               margin: 0;
               font-size: 15px;
               font-weight: 600;
@@ -323,8 +340,10 @@ export default function AuraAestheticsDemoPage() {
               outline: none;
               font-family: inherit;
             }
-            .inline-booking-form input:focus {
+            .inline-booking-form input:focus-visible {
               border-color: #ff4533;
+              outline: 2px solid #ffffff;
+              outline-offset: 2px;
             }
             .inline-confirm-btn {
               background: #ff4533;
@@ -405,6 +424,11 @@ export default function AuraAestheticsDemoPage() {
               color: #ffffff;
               font-size: 13px;
               outline: none;
+            }
+            .chat-sim-input:focus-visible {
+              border-color: #ff4533;
+              outline: 2px solid #ffffff;
+              outline-offset: 2px;
             }
             .chat-sim-send-btn {
               background: #ff4533;
@@ -633,13 +657,13 @@ export default function AuraAestheticsDemoPage() {
         />
 
         <div className="ac-hero-banner">
-          <div className="ac-breadcrumb">
+          <nav className="ac-breadcrumb" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
-            <span>/</span>
+            <span aria-hidden="true">/</span>
             <Link href="/#sandbox">Sandbox</Link>
-            <span>/</span>
-            <span style={{ color: "#ffffff" }}>Live Demo 03: AI Triage &amp; Booking</span>
-          </div>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page" style={{ color: "#ffffff" }}>Live Demo 03: AI Triage &amp; Booking</span>
+          </nav>
 
           <h1 className="ac-title">
             Conversational <span style={{ color: "#38bdf8" }}>Booking System</span>

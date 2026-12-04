@@ -75,6 +75,8 @@ export default function CalendlyEmbed() {
     <div style={{ position: "relative", width: "100%", minHeight: "700px", background: "#ffffff", borderRadius: "14px", overflow: "hidden" }}>
       {status !== "ready" && (
         <div
+          role="status"
+          aria-live="polite"
           style={{
             position: "absolute",
             inset: 0,
@@ -111,6 +113,7 @@ export default function CalendlyEmbed() {
           ) : (
             <>
               <span
+                aria-hidden="true"
                 style={{
                   width: "26px",
                   height: "26px",

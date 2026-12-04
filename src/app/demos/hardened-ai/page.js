@@ -2,21 +2,38 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { JsonLd, buildPageMetadata, buildDemoSchema } from "@/lib/schema";
 
 const HardenedAiDemoClient = dynamic(() => import("./HardenedAiDemoClient"));
 
-export const metadata = {
-  title: "Hardened AI & Scope Architect Demo | Sky Ignition Labs",
-  description:
-    "Test how our hardened AI qualifies agency leads, drafts technical scope briefs, and blocks prompt injections or unauthorized access.",
-};
+const DESCRIPTION =
+  "Red-team our hardened B2B AI scope architect with prompt injections and jailbreaks while watching live scope briefs and runtime guardrail telemetry.";
+
+export const metadata = buildPageMetadata({
+  title: "Hardened AI Guardrail Demo",
+  description: DESCRIPTION,
+  path: "/demos/hardened-ai",
+});
+
+const SCHEMA = buildDemoSchema({
+  name: "Hardened AI & Scope Architect Red-Team Demo",
+  description: DESCRIPTION,
+  slug: "hardened-ai",
+  featureList: [
+    "5 one-click adversarial prompt-injection and jailbreak tests",
+    "Guided B2B agency lead qualification and budget gating",
+    "Live generated technical scope and architecture brief",
+    "Runtime guardrail telemetry and defense protocol inspector",
+  ],
+});
 
 export default function AgencyConciergeDemoPage() {
   return (
     <>
+      <JsonLd data={SCHEMA} />
       <Navbar />
 
-      <main className="hai-page-wrap">
+      <main id="main-content" className="hai-page-wrap">
         <style
           dangerouslySetInnerHTML={{
             __html: `
@@ -106,7 +123,7 @@ export default function AgencyConciergeDemoPage() {
               font-weight: 700;
               font-size: 16px;
             }
-            .red-team-titles h4 {
+            .red-team-titles h2 {
               margin: 0;
               font-size: 14px;
               color: #ffffff;
@@ -311,8 +328,13 @@ export default function AgencyConciergeDemoPage() {
               font-size: 13px;
               outline: none;
             }
+            .concierge-input-form input:focus-visible {
+              border-color: #a78bfa;
+              outline: 2px solid #ffffff;
+              outline-offset: 2px;
+            }
             .concierge-input-form button {
-              background: #a78bfa;
+              background: #7c3aed;
               color: #ffffff;
               border: none;
               padding: 0 16px;
@@ -473,13 +495,13 @@ export default function AgencyConciergeDemoPage() {
         />
 
         <div className="hai-hero-banner">
-          <div className="hai-breadcrumb">
+          <nav className="hai-breadcrumb" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
-            <span>/</span>
+            <span aria-hidden="true">/</span>
             <Link href="/#sandbox">Sandbox</Link>
-            <span>/</span>
-            <span style={{ color: "#ffffff" }}>Live Demo 04: Hardened AI &amp; Scope Architect</span>
-          </div>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page" style={{ color: "#ffffff" }}>Live Demo 04: Hardened AI &amp; Scope Architect</span>
+          </nav>
 
           <h1 className="hai-title" style={{ textAlign: "center" }}>
             Hardened AI <span style={{ color: "#a78bfa" }}>&amp; Scope Architect</span>

@@ -147,20 +147,24 @@ export default function SolarDemoClient() {
   return (
     <>
       <div className="se-tabs-wrap">
-        <div className="se-tabs" role="tablist">
+        <div className="se-tabs" role="tablist" aria-label="Solar estimator views">
           <button
+            id="se-tab-portal"
             type="button"
             role="tab"
             aria-selected={activeTab === "portal"}
+            aria-controls="se-panel-portal"
             className={`se-tab ${activeTab === "portal" ? "active" : ""}`}
             onClick={() => setActiveTab("portal")}
           >
             Interactive Portal
           </button>
           <button
+            id="se-tab-admin"
             type="button"
             role="tab"
             aria-selected={activeTab === "admin"}
+            aria-controls="se-panel-admin"
             className={`se-tab ${activeTab === "admin" ? "active" : ""}`}
             onClick={() => setActiveTab("admin")}
           >
@@ -171,7 +175,12 @@ export default function SolarDemoClient() {
       </div>
 
       {activeTab === "portal" && (
-        <div className="se-grid">
+        <div
+          id="se-panel-portal"
+          role="tabpanel"
+          aria-labelledby="se-tab-portal"
+          className="se-grid"
+        >
           <section className="se-panel">
             <div className="se-field">
               <div className="se-field-head">
@@ -197,6 +206,7 @@ export default function SolarDemoClient() {
                   <button
                     key={opt.id}
                     type="button"
+                    aria-pressed={serviceType === opt.id}
                     onClick={() => setServiceType(opt.id)}
                     className={`se-opt ${serviceType === opt.id ? "active" : ""}`}
                   >
@@ -214,6 +224,7 @@ export default function SolarDemoClient() {
                   <button
                     key={opt.id}
                     type="button"
+                    aria-pressed={roofSlope === opt.id}
                     onClick={() => setRoofSlope(opt.id)}
                     className={`se-opt ${roofSlope === opt.id ? "active" : ""}`}
                   >
@@ -231,6 +242,7 @@ export default function SolarDemoClient() {
                   <button
                     key={opt.id}
                     type="button"
+                    aria-pressed={urgency === opt.id}
                     onClick={() => setUrgency(opt.id)}
                     className={`se-opt ${urgency === opt.id ? "active" : ""}`}
                   >
@@ -243,8 +255,8 @@ export default function SolarDemoClient() {
           </section>
 
           <section className="se-panel">
-            <div className="se-quote-box">
-              <span className="se-quote-kicker">Estimated Project Range</span>
+            <div className="se-quote-box" aria-live="polite">
+              <h2 className="se-quote-kicker" style={{ margin: 0 }}>Estimated Project Range</h2>
               <div className="se-quote-amount">
                 ${estimate.min} – ${estimate.max}
               </div>
@@ -260,6 +272,7 @@ export default function SolarDemoClient() {
                   <button
                     key={slot}
                     type="button"
+                    aria-pressed={selectedSlot === slot}
                     onClick={() => setSelectedSlot(slot)}
                     className={`se-slot ${selectedSlot === slot ? "active" : ""}`}
                   >
@@ -271,7 +284,7 @@ export default function SolarDemoClient() {
 
             <form onSubmit={handleProcessDeposit} className="se-form">
               <div className="se-form-head">
-                <span className="se-label">Inspection Reservation</span>
+                <h2 className="se-label" style={{ margin: 0 }}>Inspection Reservation</h2>
                 <span className="se-stripe-pill">Stripe • $50 Hold</span>
               </div>
               <p className="se-form-note">
@@ -280,6 +293,7 @@ export default function SolarDemoClient() {
 
               <input
                 type="text"
+                aria-label="Homeowner Name"
                 placeholder="Homeowner Name"
                 value={ownerName}
                 onChange={(e) => setOwnerName(e.target.value)}
@@ -288,6 +302,7 @@ export default function SolarDemoClient() {
               />
               <input
                 type="tel"
+                aria-label="Mobile for SMS or WhatsApp updates"
                 placeholder="Mobile for SMS / WhatsApp updates"
                 value={ownerPhone}
                 onChange={(e) => setOwnerPhone(e.target.value)}
@@ -296,6 +311,7 @@ export default function SolarDemoClient() {
               />
               <input
                 type="text"
+                aria-label="Property Address"
                 placeholder="Property Address"
                 value={ownerAddress}
                 onChange={(e) => setOwnerAddress(e.target.value)}
@@ -304,6 +320,7 @@ export default function SolarDemoClient() {
               />
               <input
                 type="text"
+                aria-label="Demo Card Number"
                 placeholder="Card Number"
                 value={cardNumber}
                 onChange={(e) => setCardNumber(e.target.value)}
@@ -326,7 +343,7 @@ export default function SolarDemoClient() {
             </form>
 
             {bookingConfirmed && (
-              <div className="se-confirmed">
+              <div className="se-confirmed" role="status" aria-live="polite">
                 <span>Booking synced to Admin Portal.</span>
                 <button
                   type="button"
@@ -342,7 +359,12 @@ export default function SolarDemoClient() {
       )}
 
       {activeTab === "admin" && (
-        <div className="se-admin-wrap">
+        <div
+          id="se-panel-admin"
+          role="tabpanel"
+          aria-labelledby="se-tab-admin"
+          className="se-admin-wrap"
+        >
           <div className="se-stats">
             <div className="se-stat">
               <span className="se-stat-lbl">Monthly Leads</span>
@@ -362,11 +384,11 @@ export default function SolarDemoClient() {
             </div>
           </div>
 
-          <div className="se-table">
+          <div className="se-table" aria-live="polite">
             <div className="se-table-head">
-              <span className="se-table-title">Field Dispatch &amp; Incoming Bookings</span>
+              <h2 className="se-table-title" style={{ margin: 0 }}>Field Dispatch &amp; Incoming Bookings</h2>
               <span className="se-live-pill">
-                <span className="se-live-dot" />
+                <span className="se-live-dot" aria-hidden="true" />
                 Live Sync
               </span>
             </div>
@@ -395,7 +417,7 @@ export default function SolarDemoClient() {
                     <span className="se-foot-val">{job.slot}</span>
                   </span>
                   <span className="se-foot-item">
-                    <span className="se-live-dot" />
+                    <span className="se-live-dot" aria-hidden="true" />
                     <span className="se-foot-val">{job.smsLog}</span>
                   </span>
                   <span className="se-foot-item">

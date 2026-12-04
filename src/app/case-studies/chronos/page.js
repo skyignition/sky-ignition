@@ -3,12 +3,27 @@ import CaseStudyLayout, {
   CaseStudyVision,
   CaseStudyDesignSystem,
 } from "@/components/case-studies/CaseStudyLayout";
+import { buildPageMetadata, buildCaseStudySchema } from "@/lib/schema";
 
-export const metadata = {
-  title: "Chronos Case Study | Sky Ignition Labs",
-  description:
-    "Built in-house as a UI and engineering concept for luxury watch retailers and consignment dealers.",
-};
+const DESCRIPTION =
+  "Dark-mode luxury watch e-commerce concept featuring filterable inventory vaults, high-resolution galleries, and consignment appraisal booking flows.";
+
+export const metadata = buildPageMetadata({
+  title: "Chronos Luxury Watch Concept",
+  description: DESCRIPTION,
+  path: "/case-studies/chronos",
+  ogImage: "/images/chronos1.png",
+  ogImageAlt: "Chronos Luxury Watch & Consignment Storefront Concept",
+});
+
+const SCHEMA = buildCaseStudySchema({
+  name: "Chronos Timepieces — Luxury Watch Storefront Concept",
+  description: DESCRIPTION,
+  slug: "chronos",
+  image: "/images/chronos1.png",
+  industry: "Luxury E-Commerce & Watch Consignment",
+  keywords: "Luxury E-Commerce, Dark-Mode Storefront, Inventory Vault UI, Next.js Concept",
+});
 
 const GALLERY_IMAGES = [
   {
@@ -57,6 +72,7 @@ export default function ChronosCaseStudyPage() {
   return (
     <CaseStudyLayout
       currentSlug="/case-studies/chronos"
+      schema={SCHEMA}
       themeVars={{
         "--cs-bg": "#0d0c0c",
         "--cs-surface": "#090808",

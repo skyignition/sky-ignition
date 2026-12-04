@@ -5,12 +5,27 @@ import CaseStudyLayout, {
   CaseStudyDesignSystem,
   CaseStudyFeatures,
 } from "@/components/case-studies/CaseStudyLayout";
+import { buildPageMetadata, buildCaseStudySchema } from "@/lib/schema";
 
-export const metadata = {
-  title: "FaizanBanks Case Study | Sky Ignition Labs",
-  description:
-    "Lightweight custom landing page engineered to showcase real gold trading execution and capture qualified student leads.",
-};
+const DESCRIPTION =
+  "High-speed custom landing page for a gold trading mentorship brand with verified trade execution logs, video testimonials, and automated Google Sheets intake.";
+
+export const metadata = buildPageMetadata({
+  title: "FaizanBanks Mentorship Platform",
+  description: DESCRIPTION,
+  path: "/case-studies/faizan-banks",
+  ogImage: "/images/faizanbanks.png",
+  ogImageAlt: "FaizanBanks Gold Trading Mentorship Landing Page Case Study",
+});
+
+const SCHEMA = buildCaseStudySchema({
+  name: "FaizanBanks — Gold Trading Mentorship Platform",
+  description: DESCRIPTION,
+  slug: "faizan-banks",
+  image: "/images/faizanbanks.png",
+  industry: "Financial Education & Trading Mentorship",
+  keywords: "Custom Landing Page, Lead Capture Funnel, Google Sheets Automation, Glassmorphic UI",
+});
 
 const GALLERY_IMAGES = [
   {
@@ -151,6 +166,7 @@ export default function FaizanBanksCaseStudyPage() {
   return (
     <CaseStudyLayout
       currentSlug="/case-studies/faizan-banks"
+      schema={SCHEMA}
       themeVars={{
         "--cs-bg": "#000000",
         "--cs-surface": "#0a0a0d",

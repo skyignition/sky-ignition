@@ -281,6 +281,7 @@ export default function PortfolioCaseStudies() {
               margin-top: 6px;
             }
             .pcs-dot-btn {
+              position: relative;
               width: 7px;
               height: 7px;
               border-radius: 999px;
@@ -289,6 +290,11 @@ export default function PortfolioCaseStudies() {
               background: rgba(255, 255, 255, 0.26);
               cursor: pointer;
               transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+            }
+            .pcs-dot-btn::after {
+              content: "";
+              position: absolute;
+              inset: -9px;
             }
             .pcs-dot-btn:hover {
               background: rgba(255, 255, 255, 0.6);

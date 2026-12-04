@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef } from "react";
 import dynamic from "next/dynamic";
 
 const SampleAuditModal = dynamic(() => import("./SampleAuditModal"), {
@@ -9,12 +9,20 @@ const SampleAuditModal = dynamic(() => import("./SampleAuditModal"), {
 
 export default function SampleAuditTrigger() {
   const [showModal, setShowModal] = useState(false);
-  const handleClose = useCallback(() => setShowModal(false), []);
+  const triggerRef = useRef(null);
+
+  const handleClose = useCallback(() => {
+    setShowModal(false);
+    triggerRef.current?.focus();
+  }, []);
 
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
+        aria-haspopup="dialog"
+        aria-expanded={showModal}
         onClick={() => setShowModal(true)}
         className="audit-btn-secondary"
       >
@@ -28,6 +36,7 @@ export default function SampleAuditTrigger() {
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden="true"
+          focusable="false"
         >
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
           <polyline points="14 2 14 8 20 8" />

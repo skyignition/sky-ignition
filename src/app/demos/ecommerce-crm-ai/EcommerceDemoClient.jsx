@@ -863,9 +863,10 @@ export default function EcommerceDemoClient() {
   return (
     <>
       {statusBanner && (
-        <div className="vc-banner">
+        <div className="vc-banner" role="status" aria-live="polite">
           <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
             <span
+              aria-hidden="true"
               style={{
                 width: "8px",
                 height: "8px",
@@ -897,6 +898,7 @@ export default function EcommerceDemoClient() {
         <button
           type="button"
           onClick={toggleAudioOutput}
+          aria-pressed={audioEnabled}
           className="vc-ctrl-pill"
         >
           {audioEnabled ? (
@@ -937,6 +939,7 @@ export default function EcommerceDemoClient() {
               type="button"
               onClick={toggleVoiceCall}
               aria-label="Toggle Voice Call"
+              aria-pressed={isCallActive}
               className={`vc-orb ${agentState}`}
             >
               <VoiceEqualizer isCallActive={isCallActive} agentState={agentState} />
@@ -946,6 +949,7 @@ export default function EcommerceDemoClient() {
               <button
                 type="button"
                 onClick={toggleVoiceCall}
+                aria-pressed={isCallActive}
                 className={`vc-btn-call ${isCallActive ? "end" : "start"}`}
               >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -1033,6 +1037,8 @@ export default function EcommerceDemoClient() {
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                 <span style={{ color: "#ff4433", fontWeight: 600 }}>AGENT</span>
                 <span
+                  role="status"
+                  aria-live="polite"
                   style={{
                     color:
                       agentState === "speaking"
@@ -1056,7 +1062,13 @@ export default function EcommerceDemoClient() {
               </div>
             </div>
 
-            <div ref={transcriptBoxRef} className="vc-feed-box">
+            <div
+              ref={transcriptBoxRef}
+              className="vc-feed-box"
+              role="log"
+              aria-live="polite"
+              aria-label="Voice concierge transcript"
+            >
               {transcript.map((item) => (
                 <div
                   key={item.id}
@@ -1085,6 +1097,7 @@ export default function EcommerceDemoClient() {
             <form onSubmit={handleSubmitText} className="vc-input-form">
               <input
                 type="text"
+                aria-label="Ask an order question"
                 value={textInput}
                 onChange={(e) => setTextInput(e.target.value)}
                 placeholder="Type any order question & press Enter (no mic needed)..."
@@ -1102,6 +1115,7 @@ export default function EcommerceDemoClient() {
             <div style={{ paddingBottom: "14px", borderBottom: "1px solid #232329" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
                 <span
+                  aria-hidden="true"
                   style={{
                     width: "8px",
                     height: "8px",
@@ -1152,6 +1166,7 @@ export default function EcommerceDemoClient() {
                     key={order.id}
                     role="button"
                     tabIndex={0}
+                    aria-pressed={isHighlighted}
                     onClick={() => inspectOrderCard(order.id)}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") {
@@ -1331,7 +1346,7 @@ export default function EcommerceDemoClient() {
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <span style={{ fontFamily: "monospace", fontSize: "12px", fontWeight: 700, color: "#ff4433" }}>
+                <span aria-hidden="true" style={{ fontFamily: "monospace", fontSize: "12px", fontWeight: 700, color: "#ff4433" }}>
                   &gt;_
                 </span>
                 <h3
@@ -1350,7 +1365,13 @@ export default function EcommerceDemoClient() {
               </div>
             </div>
 
-            <div ref={webhookLogBoxRef} className="vc-terminal">
+            <div
+              ref={webhookLogBoxRef}
+              className="vc-terminal"
+              role="log"
+              aria-live="polite"
+              aria-label="Agent tool-call and webhook log stream"
+            >
               {terminalLogs.map((log) => (
                 <div key={log.id} style={{ color: "#A1A1AA" }}>
                   <span style={{ color: "#52525B" }}>{log.ts}</span>{" "}

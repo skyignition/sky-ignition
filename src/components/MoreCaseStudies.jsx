@@ -109,7 +109,7 @@ export default function MoreCaseStudies({ currentSlug = "" }) {
               font-weight: 600;
               letter-spacing: 0.1em;
               text-transform: uppercase;
-              color: #6366f1;
+              color: #818cf8;
               margin-bottom: 8px;
             }
             .mcs-title {
@@ -203,7 +203,7 @@ export default function MoreCaseStudies({ currentSlug = "" }) {
               font-weight: 600;
               letter-spacing: 0.08em;
               text-transform: uppercase;
-              color: rgba(255, 255, 255, 0.48);
+              color: rgba(255, 255, 255, 0.65);
               margin-bottom: 4px;
             }
             .mcs-card-title {
@@ -273,7 +273,7 @@ export default function MoreCaseStudies({ currentSlug = "" }) {
               font-weight: 600;
               letter-spacing: 0.08em;
               text-transform: uppercase;
-              color: #6366f1;
+              color: #818cf8;
               margin-bottom: 5px;
             }
             .mcs-concept-title {
@@ -310,7 +310,7 @@ export default function MoreCaseStudies({ currentSlug = "" }) {
           </div>
           <Link href="/case-studies" className="mcs-archive-link">
             <span>VIEW ARCHIVE</span>
-            <span>↗</span>
+            <span aria-hidden="true">↗</span>
           </Link>
         </div>
 
@@ -320,7 +320,7 @@ export default function MoreCaseStudies({ currentSlug = "" }) {
               <div className="mcs-thumb-wrap">
                 <img
                   src={study.image}
-                  alt={study.title}
+                  alt=""
                   className="mcs-thumb"
                   width={640}
                   height={400}
@@ -360,7 +360,7 @@ export default function MoreCaseStudies({ currentSlug = "" }) {
               <div className="mcs-concept-img-wrap">
                 <img
                   src={item.image}
-                  alt={item.title}
+                  alt=""
                   className="mcs-thumb"
                   width={480}
                   height={300}

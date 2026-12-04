@@ -136,6 +136,8 @@ export default function Navbar() {
       <header
         ref={headerRef}
         className={`nav-wrap ${isHiddenForLabsBuilds ? "nav-hidden-builds" : ""}`}
+        aria-hidden={isHiddenForLabsBuilds || undefined}
+        inert={isHiddenForLabsBuilds}
         style={
           isIndividualCaseStudy || isDemo
             ? { position: "relative", top: 0, paddingTop: "24px", marginBottom: "-70px" }
@@ -562,7 +564,7 @@ export default function Navbar() {
           }}
         />
 
-        <nav className="nav-capsule">
+        <nav className="nav-capsule" aria-label="Primary">
           {/* Original Logo */}
           <Link
             href="/"
@@ -575,6 +577,7 @@ export default function Navbar() {
               height="22"
               viewBox="0 0 24 24"
               aria-hidden="true"
+              focusable="false"
               style={{ stroke: "#ff4533", color: "#ff4533", filter: "drop-shadow(0 0 8px rgba(255,69,51,0.5))" }}
             >
               <use href="#logo-icon" />
@@ -586,18 +589,21 @@ export default function Navbar() {
             <Link
               href="/"
               className={`nav-capsule-link ${isHome ? "active" : ""}`}
+              aria-current={isHome ? "page" : undefined}
             >
               Home
             </Link>
             <Link
               href="/services"
               className={`nav-capsule-link ${isServices ? "active" : ""}`}
+              aria-current={isServices ? "page" : undefined}
             >
               Services
             </Link>
             <Link
               href="/security"
               className={`nav-capsule-link ${isSecurity ? "active" : ""}`}
+              aria-current={isSecurity ? "page" : undefined}
             >
               Security &amp; QA
             </Link>
@@ -607,7 +613,7 @@ export default function Navbar() {
                 className={`nav-showcase-btn ${isShowcaseActive ? "active" : ""} ${showcaseOpen ? "open" : ""}`}
                 onClick={() => setShowcaseOpen((prev) => !prev)}
                 aria-expanded={showcaseOpen}
-                aria-haspopup="menu"
+                aria-controls="nav-showcase-dropdown"
               >
                 <span>Case Studies</span>
                 <svg
@@ -621,21 +627,22 @@ export default function Navbar() {
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   aria-hidden="true"
+                  focusable="false"
                 >
                   <polyline points="6 9 12 15 18 9" />
                 </svg>
               </button>
 
               {showcaseOpen && (
-                <div className="nav-dropdown-menu" role="menu">
+                <div id="nav-showcase-dropdown" className="nav-dropdown-menu">
                   <Link
                     href="/case-studies"
                     className="nav-dropdown-item"
-                    role="menuitem"
+                    aria-current={isCaseStudies ? "page" : undefined}
                     onClick={() => setShowcaseOpen(false)}
                   >
                     <span>Case Studies</span>
-                    <svg className="nav-dropdown-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <svg className="nav-dropdown-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
                       <line x1="5" y1="12" x2="19" y2="12" />
                       <polyline points="12 5 19 12 12 19" />
                     </svg>
@@ -643,11 +650,11 @@ export default function Navbar() {
                   <Link
                     href="/labs-builds"
                     className="nav-dropdown-item"
-                    role="menuitem"
+                    aria-current={isLabsBuilds ? "page" : undefined}
                     onClick={() => setShowcaseOpen(false)}
                   >
                     <span>Labs Builds</span>
-                    <svg className="nav-dropdown-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <svg className="nav-dropdown-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
                       <line x1="5" y1="12" x2="19" y2="12" />
                       <polyline points="12 5 19 12 12 19" />
                     </svg>
@@ -655,11 +662,10 @@ export default function Navbar() {
                   <Link
                     href="/#sandbox"
                     className="nav-dropdown-item"
-                    role="menuitem"
                     onClick={() => setShowcaseOpen(false)}
                   >
                     <span>AI Demos</span>
-                    <svg className="nav-dropdown-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <svg className="nav-dropdown-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
                       <line x1="5" y1="12" x2="19" y2="12" />
                       <polyline points="12 5 19 12 12 19" />
                     </svg>
@@ -672,7 +678,7 @@ export default function Navbar() {
               className="nav-capsule-link audit-link"
             >
               <span>Free Audit</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.9 }} aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.9 }} aria-hidden="true" focusable="false">
                 <polyline points="6 9 12 15 18 9" />
               </svg>
             </Link>
@@ -693,14 +699,15 @@ export default function Navbar() {
               onClick={() => setIsOpen((prev) => !prev)}
               aria-label="Toggle navigation menu"
               aria-expanded={isOpen}
+              aria-controls="nav-mobile-menu"
             >
               {isOpen ? (
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true" focusable="false">
                   <line x1="18" y1="6" x2="6" y2="18" />
                   <line x1="6" y1="6" x2="18" y2="18" />
                 </svg>
               ) : (
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true" focusable="false">
                   <line x1="4" y1="7" x2="20" y2="7" />
                   <line x1="4" y1="12" x2="20" y2="12" />
                   <line x1="4" y1="17" x2="20" y2="17" />
@@ -712,21 +719,23 @@ export default function Navbar() {
       </header>
 
       <div
+        id="nav-mobile-menu"
         className={`nav-fullscreen-overlay ${isOpen ? "open" : ""}`}
         aria-hidden={!isOpen}
         inert={!isOpen}
       >
-        <div className="nav-fs-list">
+        <nav className="nav-fs-list" aria-label="Mobile navigation">
           <Link
             href="/"
             className={`nav-fs-item ${isHome ? "active" : ""}`}
+            aria-current={isHome ? "page" : undefined}
             onClick={() => setIsOpen(false)}
           >
             <div className="nav-fs-left">
-              <span className="nav-fs-num">01</span>
+              <span className="nav-fs-num" aria-hidden="true">01</span>
               <span className="nav-fs-title">Home</span>
             </div>
-            <svg className="nav-fs-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg className="nav-fs-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
               <line x1="7" y1="17" x2="17" y2="7" />
               <polyline points="7 7 17 7 17 17" />
             </svg>
@@ -735,15 +744,16 @@ export default function Navbar() {
           <Link
             href="/services"
             className={`nav-fs-item ${isServices ? "active" : ""}`}
+            aria-current={isServices ? "page" : undefined}
             onClick={() => setIsOpen(false)}
           >
             <div className="nav-fs-left">
-              <span className="nav-fs-num">02</span>
+              <span className="nav-fs-num" aria-hidden="true">02</span>
               <span className="nav-fs-title">
                 Services &amp; <span className="serif-italic">Capabilities</span>
               </span>
             </div>
-            <svg className="nav-fs-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg className="nav-fs-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
               <line x1="7" y1="17" x2="17" y2="7" />
               <polyline points="7 7 17 7 17 17" />
             </svg>
@@ -752,15 +762,16 @@ export default function Navbar() {
           <Link
             href="/security"
             className={`nav-fs-item ${isSecurity ? "active" : ""}`}
+            aria-current={isSecurity ? "page" : undefined}
             onClick={() => setIsOpen(false)}
           >
             <div className="nav-fs-left">
-              <span className="nav-fs-num">03</span>
+              <span className="nav-fs-num" aria-hidden="true">03</span>
               <span className="nav-fs-title">
                 Security &amp; <span className="serif-italic">QA</span>
               </span>
             </div>
-            <svg className="nav-fs-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg className="nav-fs-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
               <line x1="7" y1="17" x2="17" y2="7" />
               <polyline points="7 7 17 7 17 17" />
             </svg>
@@ -772,9 +783,10 @@ export default function Navbar() {
               className={`nav-fs-group-btn ${isShowcaseActive ? "active" : ""}`}
               onClick={() => setMobileShowcaseOpen((prev) => !prev)}
               aria-expanded={mobileShowcaseOpen}
+              aria-controls="nav-mobile-showcase"
             >
               <div className="nav-fs-left">
-                <span className="nav-fs-num">04</span>
+                <span className="nav-fs-num" aria-hidden="true">04</span>
                 <span className="nav-fs-title">
                   Case Studies
                 </span>
@@ -789,6 +801,8 @@ export default function Navbar() {
                 strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                aria-hidden="true"
+                focusable="false"
                 style={{
                   transform: mobileShowcaseOpen ? "rotate(180deg)" : "rotate(0deg)",
                   transition: "transform 0.2s ease",
@@ -799,22 +813,24 @@ export default function Navbar() {
             </button>
 
             {mobileShowcaseOpen && (
-              <div className="nav-fs-sublist">
+              <div id="nav-mobile-showcase" className="nav-fs-sublist">
                 <Link
                   href="/case-studies"
                   className="nav-fs-sublink"
+                  aria-current={isCaseStudies ? "page" : undefined}
                   onClick={() => setIsOpen(false)}
                 >
                   <span>Case Studies</span>
-                  <span>→</span>
+                  <span aria-hidden="true">→</span>
                 </Link>
                 <Link
                   href="/labs-builds"
                   className="nav-fs-sublink"
+                  aria-current={isLabsBuilds ? "page" : undefined}
                   onClick={() => setIsOpen(false)}
                 >
                   <span>Labs Builds</span>
-                  <span>→</span>
+                  <span aria-hidden="true">→</span>
                 </Link>
                 <Link
                   href="/#sandbox"
@@ -822,7 +838,7 @@ export default function Navbar() {
                   onClick={() => setIsOpen(false)}
                 >
                   <span>AI Demos</span>
-                  <span>→</span>
+                  <span aria-hidden="true">→</span>
                 </Link>
               </div>
             )}
@@ -834,18 +850,18 @@ export default function Navbar() {
             onClick={() => setIsOpen(false)}
           >
             <div className="nav-fs-left">
-              <span className="nav-fs-num">05</span>
+              <span className="nav-fs-num" aria-hidden="true">05</span>
               <span className="nav-fs-title">
                 Free <span className="serif-italic">Audit</span>
               </span>
             </div>
             <span className="nav-fs-badge">15-Point Check</span>
           </Link>
-        </div>
+        </nav>
 
         <div className="nav-fs-footer">
           <div className="nav-fs-status">
-            <span className="nav-fs-dot" />
+            <span className="nav-fs-dot" aria-hidden="true" />
             <span>Sky Ignition Labs // White-Label Pod</span>
           </div>
           <p className="nav-fs-sub">

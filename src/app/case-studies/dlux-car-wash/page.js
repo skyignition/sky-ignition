@@ -5,12 +5,27 @@ import CaseStudyLayout, {
   CaseStudyFeatures,
 } from "@/components/case-studies/CaseStudyLayout";
 import CaseStudyVideo from "@/components/case-studies/CaseStudyVideo";
+import { buildPageMetadata, buildCaseStudySchema } from "@/lib/schema";
 
-export const metadata = {
-  title: "Dlux Hand Car Wash Case Study | Sky Ignition Labs",
-  description:
-    "Custom React rebuild for Dlux Hand Car Wash replacing an outdated WordPress site with fast transitions, service pages, and direct booking.",
-};
+const DESCRIPTION =
+  "Custom React rebuild replacing a slow WordPress site for Dlux Hand Car Wash with detailing service pages, hero video, WhatsApp chat, and direct bookings.";
+
+export const metadata = buildPageMetadata({
+  title: "Dlux Hand Car Wash Rebuild",
+  description: DESCRIPTION,
+  path: "/case-studies/dlux-car-wash",
+  ogImage: "/images/dlux1.png",
+  ogImageAlt: "Dlux Hand Car Wash Custom React Website Case Study",
+});
+
+const SCHEMA = buildCaseStudySchema({
+  name: "Dlux Hand Car Wash — Custom React Website Rebuild",
+  description: DESCRIPTION,
+  slug: "dlux-car-wash",
+  image: "/images/dlux1.png",
+  industry: "Automotive Detailing & Local Service Business",
+  keywords: "React Website Rebuild, WordPress Migration, Automotive Detailing Funnel, Online Booking",
+});
 
 const GALLERY_IMAGES = [
   {
@@ -174,15 +189,17 @@ export default function DluxCaseStudyPage() {
   return (
     <CaseStudyLayout
       currentSlug="/case-studies/dlux-car-wash"
+      srTitle="Dlux Hand Car Wash — Custom React Website Rebuild Case Study"
+      schema={SCHEMA}
       themeVars={{
         "--cs-bg": "#000000",
         "--cs-surface": "#0a0a0d",
         "--cs-surface-2": "#060608",
-        "--cs-accent": "#db3e32",
-        "--cs-kicker": "#3b82f6",
+        "--cs-accent": "#f05a4f",
+        "--cs-kicker": "#60a5fa",
         "--cs-accent-rgb": "219, 62, 50",
         "--cs-accent-hover-text": "#ffffff",
-        "--cs-note-link": "#ff4533",
+        "--cs-note-link": "#ff6b5e",
       }}
       heroVideo={{
         src: "/videos/dlux-hero.mp4",
@@ -195,7 +212,7 @@ export default function DluxCaseStudyPage() {
         id="solutions"
         challenge={{
           kicker: "THE CHALLENGE",
-          kickerColor: "#db3e32",
+          kickerColor: "#f05a4f",
           title: (
             <>
               IDENTIFYING

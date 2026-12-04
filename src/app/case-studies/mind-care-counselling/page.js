@@ -4,12 +4,27 @@ import CaseStudyLayout, {
   CaseStudyDesignSystem,
   CaseStudyFeatures,
 } from "@/components/case-studies/CaseStudyLayout";
+import { buildPageMetadata, buildCaseStudySchema } from "@/lib/schema";
 
-export const metadata = {
-  title: "MindCare Clinical Therapy Case Study | Sky Ignition Labs",
-  description:
-    "Accessible clinical therapy website with clear service pathways, onboarding roadmap, and confidential session booking.",
-};
+const DESCRIPTION =
+  "Accessible clinical psychology website built for a Canadian practice with calming visuals, treatment pathways, onboarding roadmap, and confidential booking.";
+
+export const metadata = buildPageMetadata({
+  title: "MindCare Therapy Web Platform",
+  description: DESCRIPTION,
+  path: "/case-studies/mind-care-counselling",
+  ogImage: "/images/mindcare1.png",
+  ogImageAlt: "MindCare Clinical Therapy & Session Booking Web Platform",
+});
+
+const SCHEMA = buildCaseStudySchema({
+  name: "MindCare Clinical Therapy — Accessible Booking Platform",
+  description: DESCRIPTION,
+  slug: "mind-care-counselling",
+  image: "/images/mindcare1.png",
+  industry: "Healthcare & Clinical Psychology",
+  keywords: "Healthcare Website, Clinical Psychology Booking, Accessible UI, Confidential Intake",
+});
 
 const GALLERY_IMAGES = [
   {
@@ -150,14 +165,17 @@ export default function MindCareCaseStudyPage() {
   return (
     <CaseStudyLayout
       currentSlug="/case-studies/mind-care-counselling"
+      srTitle="MindCare Clinical Therapy — Accessible Booking Platform Case Study"
+      schema={SCHEMA}
       themeVars={{
         "--cs-bg": "#000000",
         "--cs-surface": "#0a0a0d",
         "--cs-surface-2": "#060608",
-        "--cs-accent": "#1b7551",
+        "--cs-accent": "#2ecc8f",
         "--cs-accent-bright": "#2ecc8f",
+        "--cs-kicker": "#2ecc8f",
         "--cs-accent-rgb": "27, 117, 81",
-        "--cs-accent-hover-text": "#ffffff",
+        "--cs-accent-hover-text": "#000000",
       }}
       heroVideo={{
         src: "/videos/mindcare.mp4",
@@ -193,7 +211,7 @@ export default function MindCareCaseStudyPage() {
         }}
         solution={{
           kicker: "THE SOLUTION",
-          kickerColor: "#1b7551",
+          kickerColor: "#2ecc8f",
           title: (
             <>
               DESIGNING

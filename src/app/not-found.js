@@ -3,7 +3,12 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata = {
-  title: "404 - Page Not Found | Sky Ignition Labs",
+  title: "404 - Page Not Found",
+  description: "The requested page could not be found on Sky Ignition Labs.",
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 export default function NotFound() {
@@ -11,6 +16,7 @@ export default function NotFound() {
     <>
       <Navbar />
       <main
+        id="main-content"
         style={{
           position: "relative",
           minHeight: "82vh",

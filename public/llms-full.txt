@@ -1,0 +1,100 @@
+# Sky Ignition Labs — Complete Knowledge Digest
+
+> Official plain-text technical and service reference for Sky Ignition Labs (https://skyignitionlabs.com). All facts below are compiled directly from Sky Ignition Labs' production documentation.
+
+---
+
+## 1. Company Overview
+
+- **Brand:** Sky Ignition Labs
+- **Website:** https://skyignitionlabs.com
+- **Contact Email:** hello@skyignitionlabs.com
+- **Booking Page:** https://skyignitionlabs.com/book (30-minute Google Meet via https://calendly.com/skyignitionx/new-meeting)
+- **Co-Founders:**
+  - **Faizan Khan** — Co-Founder, Growth & Partnerships (https://www.linkedin.com/in/withfaizan/)
+  - **Talha Shaikh** — Co-Founder, Head Developer & Full-Stack Engineer (https://www.linkedin.com/in/talha-web-dev/)
+- **Location:** Karachi, Pakistan
+- **Regions Served:** Marketing agencies across the United States, United Kingdom, Australia, and worldwide.
+- **Core Model:** 100% white-label NDA fulfillment. Sky Ignition Labs strips its branding from all deliverables, joins agency Slack, Discord, Microsoft Teams, or ClickUp workspaces, quotes fixed partner rates within 24 hours, kicks off within 48 to 72 hours, and transfers 100% of code, accounts, and IP upon final payment.
+- **Core Technology Stack:** React, Next.js, TypeScript, Tailwind CSS, Node.js, Express, PostgreSQL, Supabase, MongoDB, Vercel, Firebase, Netlify, OpenAI, Twilio, Vapi, Retell, GoHighLevel (GHL), Stripe, and custom CRM/webhook APIs.
+
+---
+
+## 2. Six White-Label Engineering Pillars (https://skyignitionlabs.com/services)
+
+1. **High-Converting Web Experiences & UI/UX** (`/services#web-experiences-ui-ux`): Custom Next.js and React landing pages, marketing sites, and editorial brand builds engineered for speed, responsive mobile UX, and lead conversion.
+2. **AI Agents, Voice Systems & CRM Automation** (`/services#ai-agents-voice-crm`): 24/7 AI chat and voice booking agents, lead qualification workflows, GoHighLevel (GHL) pipelines, and direct CRM webhook integrations.
+3. **Custom Software, Portals & Mobile Frontends** (`/services#custom-software-portals`): Full-stack web portals, client dashboards, RBAC authentication, Stripe Connect checkout, PostgreSQL/Supabase/MongoDB backends, and progressive web apps.
+4. **Audits, Security & White-Glove Deployment** (`/services#audits-security-deployment`): Manual 15-point security audits, database Row Level Security (RLS), Core Web Vitals optimization, cross-device QA, and CI/CD production deployment.
+5. **Vibe Code Clean Up & Refactoring** (`/services#vibe-code-cleanup`): Stabilizing fragile AI-generated ("vibe-coded") apps by patching exposed API keys, tightening auth/database rules, refactoring messy state/components, and adding validation.
+6. **Legacy to Modern Migrations** (`/services#legacy-migrations`): Migrating slow WordPress, PHP, or legacy storefronts to Next.js/React with URL redirect preservation (301s) and performance tuning.
+
+---
+
+## 3. Engineering Standards & 15-Point Security & QA Protocol (https://skyignitionlabs.com/security)
+
+Sky Ignition Labs audits builds across four engineering pillars to eliminate traffic crashes, data leaks, and unmaintainable code:
+
+- **Pillar 01: Exposed Keys, Data Leaks & Infrastructure Security** — Auditing client bundles for leaked API secrets, enforcing database RLS and server-side authorization, locking down environment variables, validating payloads, and hardening HTTP security headers.
+- **Pillar 02: Core Web Vitals & Paid-Traffic Speed Bottlenecks** — Optimizing Largest Contentful Paint (LCP), Cumulative Layout Shift (CLS), Interaction to Next Paint (INP), image/video delivery, and third-party script impact so paid ad traffic converts without bounce.
+- **Pillar 03: AI Agent Guardrails & Prompt-Injection Defense** — Protecting production AI chat and voice agents against prompt injection, jailbreaks, system-prompt exfiltration, hallucinations, unbounded API spend (rate limiting), and broken human-handoff paths.
+- **Pillar 04: Mobile QA, Lead Capture & Conversion Integrity** — End-to-end verification of forms, CRM webhooks, iOS Safari layout/viewport quirks, console errors, and analytics/pixel firing before launch.
+
+---
+
+## 4. Partner FAQs (https://skyignitionlabs.com/faq)
+
+1. **Will my clients ever know you built the project?**
+   Never. We sign a strict NDA, strip our name from all code and files, and never contact your clients unless you invite us onto a call. To your client, we are simply your in-house team.
+2. **How do we get started on a project?**
+   Send over your client's brief, Figma designs, or rough project notes. We review the requirements, send back a clear scope and flat partner quote, and kick off as soon as you give the green light.
+3. **Can we start with one small project to test you out?**
+   Yes. Most agencies start with a single landing page, an AI booking agent, or a site audit. Once you like how we work, you can hand off bigger builds or monthly retainers.
+4. **What kind of margins can our agency make?**
+   Most partners clear 50% to 70% margins on websites, AI agents, and monthly retainers without adding developer payroll. You pay our flat partner rate and set your own client pricing.
+5. **How fast do you quote and start a project?**
+   You'll get a white-label scope, timeline, and fixed quote within 24 hours of sending your brief. Once you approve it, we start building within 48 to 72 hours.
+6. **How do we communicate during a build?**
+   Wherever your team already works. We jump into your Slack, Discord, Microsoft Teams, or ClickUp and share regular updates so you never have to juggle extra tools.
+7. **What if my client asks for changes mid-project?**
+   Minor tweaks are covered in our review rounds. If your client requests major new features, we quote the extra cost to you first so you always protect your profit margin.
+8. **What tech stack do you use for websites and AI automation?**
+   For web builds, we use React, Next.js, TypeScript, Tailwind CSS, Node.js, Express, PostgreSQL, and MongoDB, deployed on Vercel, Firebase, or Netlify. For automation, we build custom AI voice and chat booking agents, GoHighLevel (GHL) workflows, and direct CRM API integrations.
+9. **Can you audit, fix, and maintain a "vibe-coded" app or existing site?**
+   Yes. We regularly clean up fragile AI-generated apps and outdated sites built by other vendors. We start with a full audit to patch exposed API keys, fix broken auth or database rules, and stabilize the code for real traffic.
+10. **Who owns the website and code when it's done?**
+    You do (or your client, depending on your agreement). Once final payment is made, we transfer 100% of the code, accounts, and documentation straight to you with zero strings attached.
+11. **Do you offer ongoing support after launch?**
+    Yes. Every project includes a post-launch bug-fix window. After that, you can add a monthly maintenance retainer if you want us handling updates, security checks, and tweaks for your clients.
+12. **What is included in a monthly maintenance retainer?**
+    Retainers include 24/7 uptime monitoring, security patches, dependency updates, bug fixes, minor UI or content edits, and a white-label monthly health report you can send straight to your client under your brand.
+13. **How fast do you respond if a client's live site or AI agent goes down?**
+    Live outages and critical bugs get priority response within 2 to 4 business hours. Automated monitoring alerts our team the moment a site or form fails, so we can often fix it before your client notices.
+14. **Are we locked into long-term contracts, and what about major new features?**
+    No lock-ins: all maintenance retainers run month-to-month with a 30-day cancellation notice. Routine updates are covered in your retainer, while major new pages, features, or AI workflows are quoted in advance so you always control your margin.
+
+---
+
+## 5. Interactive Live Sandboxes
+
+- **Conversational Booking System (`/demos/aesthetics-clinic`):** Split-screen AI clinical triage and 2-way GoHighLevel booking sandbox for a simulated medspa ("Aura Aesthetics & MedSpa"), featuring 5-step intake, 10-minute slot reservation, real-time JSON CRM payload diffing, and a simulated outbound AI voice confirmation call.
+- **Real-Time E-Commerce Voice Agent (`/demos/ecommerce-crm-ai`):** Live voice and text concierge ("Sky Commerce AI") linked to interactive CRM order records (`#8492`, `#9104`, `#7731`), demonstrating order lookups, pre-dispatch address changes (with `409` lock enforcement on dispatched orders), cancellations, SMS tracking links, and RMA return label webhooks.
+- **Hardened AI & Scope Architect (`/demos/hardened-ai`):** Interactive B2B scope qualification assistant paired with a 5-attack Red-Team Panel ($1 prompt injection, scraper trap, guaranteed #1 SEO trap, system prompt leak, DAN jailbreak) showing live scope briefs, budget gating, and runtime guardrail telemetry.
+- **Solar & Remodeling Estimator (`/demos/solar-estimator`):** Real-time pricing calculator (area slider, scope package, roof slope, dispatch window) with a simulated $50 refundable Stripe inspection hold checkout that syncs `JOB-xxxx` bookings directly into a live Field Dispatch Admin Portal.
+- **Interactive 3D Builds (`/labs-builds`):** Curated showcase of 14 motion-first and 3D interactive web prototypes.
+
+---
+
+## 6. Case Studies & Concept Builds (https://skyignitionlabs.com/case-studies)
+
+1. **Dlux Hand Car Wash (`/case-studies/dlux-car-wash`)** — Automotive detailing site in Yarraville rebuilt from legacy WordPress into a fast dark-mode React SPA with detailing service packages, hero video, onsite waiting café section, mobile video reels, WhatsApp chat, and Google Reviews. Live demo: https://dluxcarwash.vercel.app/
+2. **FaizanBanks Mentorship (`/case-studies/faizan-banks`)** — Custom glassmorphic landing page for gold trading mentorship featuring structured trade execution logs, video testimonials, and direct Google Sheets + branded email lead capture. Live site: https://www.faizanbanks.com/
+3. **PropertyLead AI (`/case-studies/guaranteed-rent`)** — White-label NDA real estate AI qualification and automated lead-matching engine comparing landlord/tenant requirements against live database inventory for instant valuation estimates and continuous background match alerts.
+4. **Job-Venture (`/case-studies/job-venture`)** — White-label NDA full-stack student job marketplace in Germany built with Next.js and Supabase, featuring 1-click Google OAuth profiles, direct CV applications, and real-time admin status synchronization.
+5. **Revenue Room (`/case-studies/revenue-room`)** — Dark-mode Next.js website for a digital growth agency featuring dedicated service deliverable pages, ROAS performance blocks, a three-tier engagement funnel, and consultation intake. Live demo: https://revenue-room.vercel.app/
+6. **MindCare Clinical Therapy (`/case-studies/mind-care-counselling`)** — Accessible healthcare web platform for a Canadian clinical psychologist featuring restorative sand-beige and forest-green design, treatment pathways, onboarding roadmap, FAQ drawer, and separate contact + confidential session booking forms.
+7. **Surface One Auto Care (`/case-studies/surface-one-auto-care`)** — White-label NDA automotive detailing storefront converting Instagram traffic via 3-year/5-year/lifetime ceramic coating menus, paint correction guides, and direct WhatsApp/phone consultation triggers.
+8. **Chronos Timepieces (`/case-studies/chronos`)** — In-house luxury watch e-commerce concept featuring obsidian dark UI, filterable inventory vault, high-resolution galleries, and consignment valuation flows.
+9. **Olympus Performance Club (`/case-studies/olympus`)** — In-house dark-mode strength club concept with tiered memberships, coach roster, training program breakdowns, and trial pass booking.
+10. **Luxe Studio (`/case-studies/luxe`)** — In-house architecture and interior design editorial portfolio concept with high-resolution galleries, before/after comparisons, and consultation requests.
+11. **Furniro Furniture (`/case-studies/furniro`)** — In-house Figma-to-code e-commerce storefront built in Next.js and Tailwind CSS with category filtering and responsive layouts. Live demo: https://labs-store-next.vercel.app/

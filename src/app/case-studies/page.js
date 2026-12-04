@@ -2,14 +2,24 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import {
+  JsonLd,
+  SITE_URL,
+  ORG_ID,
+  buildPageMetadata,
+  buildBreadcrumbList,
+} from "@/lib/schema";
 
 const CaseStudiesExplorer = dynamic(() => import("@/components/CaseStudiesExplorer"));
 
-export const metadata = {
-  title: "Case Studies | Sky Ignition Labs",
+export const metadata = buildPageMetadata({
+  title: "Web & AI Case Studies",
   description:
-    "Explore our white-label engineering archive across local service funnels, SaaS marketplaces, healthcare booking portals, and luxury brand experiences.",
-};
+    "Browse 11 production websites, custom booking platforms, SaaS marketplaces, and AI lead funnels built by Sky Ignition Labs for service and luxury brands.",
+  path: "/case-studies",
+  ogImage: "/images/dlux1.png",
+  ogImageAlt: "Sky Ignition Labs Web Engineering & AI Case Studies",
+});
 
 const CASE_STUDIES = [
   {
@@ -151,12 +161,41 @@ const CASE_STUDIES = [
   },
 ];
 
+const CASE_STUDIES_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${SITE_URL}/case-studies#collection`,
+      url: `${SITE_URL}/case-studies`,
+      name: "Web & AI Case Studies | Sky Ignition Labs",
+      description:
+        "Archive of 11 production websites, booking platforms, SaaS marketplaces, and AI lead funnels built by Sky Ignition Labs.",
+      creator: { "@id": ORG_ID },
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: CASE_STUDIES.map((study, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          name: study.title,
+          url: `${SITE_URL}${study.href}`,
+        })),
+      },
+    },
+    buildBreadcrumbList([
+      { name: "Home", path: "/" },
+      { name: "Case Studies", path: "/case-studies" },
+    ]),
+  ],
+};
+
 export default function CaseStudiesPage() {
   return (
     <>
+      <JsonLd data={CASE_STUDIES_JSON_LD} />
       <Navbar />
 
-      <main className="cs-page">
+      <main id="main-content" className="cs-page">
         <style
           dangerouslySetInnerHTML={{
             __html: `
@@ -396,7 +435,8 @@ export default function CaseStudiesPage() {
               }
               .cs-arrow-left { left: 12px; }
               .cs-arrow-right { right: 12px; }
-              .cs-media-frame:hover .cs-arrow {
+              .cs-media-frame:hover .cs-arrow,
+              .cs-media-frame:focus-within .cs-arrow {
                 opacity: 1;
                 pointer-events: auto;
                 transform: translateY(-50%) scale(1);
@@ -420,10 +460,12 @@ export default function CaseStudiesPage() {
                 transition: opacity 0.22s ease;
                 z-index: 3;
               }
-              .cs-media-frame:hover .cs-dots {
+              .cs-media-frame:hover .cs-dots,
+              .cs-media-frame:focus-within .cs-dots {
                 opacity: 1;
               }
               .cs-dot {
+                position: relative;
                 width: 7px;
                 height: 7px;
                 border-radius: 50%;
@@ -431,6 +473,11 @@ export default function CaseStudiesPage() {
                 padding: 0;
                 background: rgba(255, 255, 255, 0.35);
                 cursor: pointer;
+              }
+              .cs-dot::after {
+                content: "";
+                position: absolute;
+                inset: -9px;
               }
               .cs-dot.active {
                 background: #ff4533;
@@ -453,14 +500,14 @@ export default function CaseStudiesPage() {
                 position: relative;
                 z-index: 2;
               }
-              .cs-cta-box h3 {
+              .cs-cta-box h2 {
                 font-size: clamp(26px, 3.2vw, 36px);
                 font-weight: 600;
                 letter-spacing: -0.025em;
                 color: #ffffff;
                 margin: 0 0 14px 0;
               }
-              .cs-cta-box h3 .serif-italic {
+              .cs-cta-box h2 .serif-italic {
                 font-family: var(--font-serif), 'Instrument Serif', serif;
                 font-style: italic;
                 font-weight: 400;
@@ -596,7 +643,7 @@ export default function CaseStudiesPage() {
                   padding: 34px 18px;
                   border-radius: 16px;
                 }
-                .cs-cta-box h3 {
+                .cs-cta-box h2 {
                   font-size: clamp(22px, 6.2vw, 28px);
                 }
                 .cs-cta-box p {
@@ -645,10 +692,10 @@ export default function CaseStudiesPage() {
 
           <section className="cs-cta-box">
             <div className="cs-cta-inner">
-              <h3>
+              <h2>
                 Want Builds Like These Under{" "}
                 <span className="serif-italic">Your Agency Brand?</span>
-              </h3>
+              </h2>
               <p>
                 Book a quick 30-minute partner intro with Faizan &amp; Talha. We&apos;ll share our flat rate sheet and scope your first risk-free staging build.
               </p>

@@ -22,27 +22,23 @@ export function VoiceTray() {
   const [voiceActive, setVoiceActive] = useState(true);
   return (
     <div className="ls-tray">
-      <div
+      <button
+        type="button"
         className={`ls-voice-stage ${voiceActive ? "is-active" : ""}`}
-        role="button"
-        tabIndex={0}
         aria-label="Toggle live voice waveform"
+        aria-pressed={voiceActive}
         onClick={() => setVoiceActive((v) => !v)}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            setVoiceActive((v) => !v);
-          }
-        }}
+        style={{ background: "transparent", border: "none", padding: 0, width: "100%" }}
       >
         {WAVE_BARS.map((bar, idx) => (
           <span
             key={idx}
             className="ls-wave-bar"
+            aria-hidden="true"
             style={{ "--h": bar.h, "--d": bar.d }}
           />
         ))}
-      </div>
+      </button>
     </div>
   );
 }
@@ -70,6 +66,7 @@ export function SolarTray() {
           value={solarKw}
           onChange={(e) => setSolarKw(parseFloat(e.target.value))}
           aria-label="Estimated solar array output in kilowatts"
+          aria-valuetext={`${solarKw.toFixed(1)} kilowatt array, $${solarPrice.toLocaleString("en-US")}`}
           style={{
             background: `linear-gradient(to right, var(--accent) 0%, var(--accent) ${solarPct}%, rgba(255,255,255,0.12) ${solarPct}%, rgba(255,255,255,0.12) 100%)`,
           }}
@@ -127,18 +124,12 @@ export function GuardrailTray() {
 
   return (
     <div className="ls-tray">
-      <div
+      <button
+        type="button"
         className="ls-guard-bar"
-        role="button"
-        tabIndex={0}
         aria-label="Run prompt injection test"
         onClick={runGuardrailTest}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            runGuardrailTest();
-          }
-        }}
+        style={{ width: "100%", fontFamily: "inherit" }}
       >
         <div className="ls-guard-left">
           <svg
@@ -151,6 +142,7 @@ export function GuardrailTray() {
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
+            focusable="false"
           >
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
             <path d="m9 12 2 2 4-4" />
@@ -161,14 +153,14 @@ export function GuardrailTray() {
               : "Injection Filter"}
           </span>
         </div>
-        <span className="ls-guard-state">
+        <span className="ls-guard-state" role="status" aria-live="polite">
           {guardrailPhase === "inspecting"
             ? "Inspecting"
             : guardrailPhase === "blocked"
             ? "Blocked · 0 Leaks"
             : "Sandboxed"}
         </span>
-      </div>
+      </button>
     </div>
   );
 }

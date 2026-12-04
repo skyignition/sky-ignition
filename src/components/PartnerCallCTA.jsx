@@ -107,9 +107,9 @@ export default function PartnerCallCTA() {
       <div className="bp-cta-card">
         <div className="bp-cta-inner">
           <div className="bp-cta-hosts">
-            <div className="bp-cta-avatars">
-              <span className="bp-cta-avatar" aria-label="Faizan">FK</span>
-              <span className="bp-cta-avatar alt" aria-label="Talha">TS</span>
+            <div className="bp-cta-avatars" aria-hidden="true">
+              <span className="bp-cta-avatar">FK</span>
+              <span className="bp-cta-avatar alt">TS</span>
             </div>
             <span className="bp-cta-host-txt">Faizan &amp; Talha</span>
             <span className="bp-cta-dot" aria-hidden="true" />
@@ -123,13 +123,13 @@ export default function PartnerCallCTA() {
           </p>
           <Link href="/book" className="btn btn-primary">
             Schedule a call
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="12 5 19 12 12 19" />
             </svg>
           </Link>
         </div>
-        <div className="glow-box">
+        <div className="glow-box" aria-hidden="true">
           <div className="glow-layer glow-1"></div>
         </div>
       </div>

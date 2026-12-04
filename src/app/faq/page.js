@@ -1,12 +1,19 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import {
+  JsonLd,
+  buildPageMetadata,
+  buildBreadcrumbList,
+  buildFaqNode,
+} from "@/lib/schema";
 
-export const metadata = {
-  title: "White-Label Web & AI Engineering FAQs | Sky Ignition Labs",
+export const metadata = buildPageMetadata({
+  title: "White-Label Engineering FAQ",
   description:
-    "Answers on white-label NDAs, agency profit margins, 24-hour quotes, Next.js & AI tech stack, vibe-code cleanup, and monthly retainers.",
-};
+    "Answers on NDA white-label fulfillment, 50-70% agency margins, 24-hour quotes, Next.js and AI stacks, 100% code ownership, and post-launch maintenance SLAs.",
+  path: "/faq",
+});
 
 const ALL_FAQS = [
   {
@@ -69,28 +76,22 @@ const ALL_FAQS = [
 
 const faqJsonLd = {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: ALL_FAQS.map((item) => ({
-    "@type": "Question",
-    name: item.q,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: item.a,
-    },
-  })),
+  "@graph": [
+    buildFaqNode(ALL_FAQS.map((item) => ({ question: item.q, answer: item.a }))),
+    buildBreadcrumbList([
+      { name: "Home", path: "/" },
+      { name: "FAQ", path: "/faq" },
+    ]),
+  ],
 };
 
 export default function FAQPage() {
   return (
     <>
       <Navbar />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={faqJsonLd} />
       <main
+        id="main-content"
         style={{
           background: "#000000",
           minHeight: "100vh",
@@ -127,6 +128,7 @@ export default function FAQPage() {
                 }}
               >
                 <span
+                  aria-hidden="true"
                   style={{
                     fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
                     fontSize: "13px",
@@ -179,10 +181,10 @@ export default function FAQPage() {
             }}
           >
             <div>
-              <h3 style={{ fontSize: "18px", fontWeight: 600, color: "#fff", margin: "0 0 4px 0" }}>
+              <h2 style={{ fontSize: "18px", fontWeight: 600, color: "#fff", margin: "0 0 4px 0" }}>
                 Ready to test us on a real client project?
-              </h3>
-              <p style={{ fontSize: "14px", color: "rgba(255,255,255,0.6)", margin: 0 }}>
+              </h2>
+              <p style={{ fontSize: "14px", color: "rgba(255,255,255,0.68)", margin: 0 }}>
                 Send your brief and get a fixed white-label quote within 24 hours.
               </p>
             </div>
@@ -202,7 +204,7 @@ export default function FAQPage() {
               }}
             >
               <span>Book a Call</span>
-              <span>→</span>
+              <span aria-hidden="true">→</span>
             </Link>
           </div>
         </div>

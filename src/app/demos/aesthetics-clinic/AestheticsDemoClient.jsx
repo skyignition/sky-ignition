@@ -251,6 +251,15 @@ export default function AestheticsDemoClient() {
     };
   }, [clearScheduledTimeouts, stopDummyCall]);
 
+  useEffect(() => {
+    if (callPhase === "idle") return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") stopDummyCall("idle");
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [callPhase, stopDummyCall]);
+
   const handleSelectOption = (option) => {
     if (isTyping) return;
 
@@ -471,11 +480,11 @@ export default function AestheticsDemoClient() {
         <div className="chat-sim-container">
           <div className="chat-sim-header">
             <div className="chat-clinic-info">
-              <div className="clinic-avatar">A</div>
+              <div className="clinic-avatar" aria-hidden="true">A</div>
               <div className="clinic-text">
-                <h4>Aura Aesthetics &amp; MedSpa</h4>
+                <h2>Aura Aesthetics &amp; MedSpa</h2>
                 <div className="clinic-status">
-                  <span className="clinic-dot" />
+                  <span className="clinic-dot" aria-hidden="true" />
                   <span>Live Clinical Intake AI • Online</span>
                 </div>
               </div>
@@ -487,12 +496,18 @@ export default function AestheticsDemoClient() {
                 onClick={handleReset}
                 title="Reset demo back to beginning"
               >
-                ↻ Reset Demo
+                <span aria-hidden="true">↻</span> Reset Demo
               </button>
             </div>
           </div>
 
-          <div ref={messagesBoxRef} className="chat-sim-messages">
+          <div
+            ref={messagesBoxRef}
+            className="chat-sim-messages"
+            role="log"
+            aria-live="polite"
+            aria-label="Clinical intake chat messages"
+          >
             {messages.map((m) => (
               <div key={m.id} className={`msg-row ${m.sender}`}>
                 <span className="msg-meta">
@@ -539,6 +554,7 @@ export default function AestheticsDemoClient() {
                   <form onSubmit={handleConfirmBooking} className="inline-booking-form">
                     <input
                       type="text"
+                      aria-label="Your Full Name"
                       placeholder="Your Full Name (e.g. Sarah Jenkins)"
                       value={contactName}
                       maxLength={50}
@@ -547,6 +563,7 @@ export default function AestheticsDemoClient() {
                     />
                     <input
                       type="tel"
+                      aria-label="Mobile Phone"
                       placeholder="Mobile Phone (for SMS calendar invite)"
                       value={contactPhone}
                       onChange={(e) => setContactPhone(e.target.value)}
@@ -575,10 +592,10 @@ export default function AestheticsDemoClient() {
             ))}
 
             {isTyping && (
-              <div className="typing-indicator" aria-label="Typing">
-                <div className="typing-dot" />
-                <div className="typing-dot" />
-                <div className="typing-dot" />
+              <div className="typing-indicator" role="status" aria-live="polite" aria-label="Clinical coordinator is typing">
+                <div className="typing-dot" aria-hidden="true" />
+                <div className="typing-dot" aria-hidden="true" />
+                <div className="typing-dot" aria-hidden="true" />
               </div>
             )}
           </div>
@@ -587,6 +604,7 @@ export default function AestheticsDemoClient() {
             <input
               type="text"
               className="chat-sim-input"
+              aria-label="Type a clinical question or reply"
               placeholder="Type a clinical question or reply..."
               value={inputVal}
               onChange={(e) => setInputVal(e.target.value)}
@@ -609,7 +627,7 @@ export default function AestheticsDemoClient() {
             </div>
           </div>
 
-          <div className="crm-metrics-strip">
+          <div className="crm-metrics-strip" aria-live="polite">
             <div className="crm-metric-col">
               <span className="crm-m-label">Qualification Score</span>
               <span className="crm-m-value" style={{ color: "#22c55e" }}>
@@ -655,17 +673,22 @@ export default function AestheticsDemoClient() {
       </div>
 
       {callPhase !== "idle" && (
-        <div className="sim-call-card" role="dialog" aria-label="Simulated Confirmation Call">
+        <div
+          className="sim-call-card"
+          role="dialog"
+          aria-modal="false"
+          aria-labelledby="sim-call-heading"
+        >
           <div className="sim-call-top">
             <div className="sim-call-id">
               <div className={`sim-call-icon ${callPhase === "ringing" ? "ringing" : ""}`}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                 </svg>
               </div>
               <div>
-                <div className="sim-call-name">Aesthetics &amp; Clinic AI</div>
-                <div className="sim-call-sub">
+                <div id="sim-call-heading" className="sim-call-name">Aesthetics &amp; Clinic AI</div>
+                <div className="sim-call-sub" role="status" aria-live="polite">
                   {callPhase === "ringing"
                     ? `Ringing ${contactPhone}...`
                     : callPhase === "connected"
@@ -678,7 +701,7 @@ export default function AestheticsDemoClient() {
           </div>
 
           {callPhase === "connected" && callScript && (
-            <div className="sim-call-caption">{callScript}</div>
+            <div className="sim-call-caption" aria-live="polite">{callScript}</div>
           )}
 
           <div className="sim-call-actions">

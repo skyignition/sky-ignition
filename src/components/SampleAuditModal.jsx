@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 
 const AUDIT_DATA = {
@@ -106,9 +106,12 @@ function getSeverityStyle(severity) {
 }
 
 export default function SampleAuditModal({ onClose }) {
+  const closeBtnRef = useRef(null);
+
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    closeBtnRef.current?.focus();
     const handleKeyDown = (e) => {
       if (e.key === "Escape") onClose();
     };
@@ -124,12 +127,13 @@ export default function SampleAuditModal({ onClose }) {
       className="v3-modal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="Infrastructure, Speed & AI Guardrail Audit"
+      aria-labelledby="sample-audit-modal-title"
       onClick={onClose}
     >
       <div className="v3-modal-card" onClick={(e) => e.stopPropagation()}>
         <div className="v3-modal-topbar">
           <button
+            ref={closeBtnRef}
             type="button"
             onClick={onClose}
             className="v3-modal-close"
@@ -145,6 +149,7 @@ export default function SampleAuditModal({ onClose }) {
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
+              focusable="false"
             >
               <line x1="18" y1="6" x2="6" y2="18" />
               <line x1="6" y1="6" x2="18" y2="18" />
@@ -152,7 +157,7 @@ export default function SampleAuditModal({ onClose }) {
           </button>
         </div>
 
-        <div className="v3-modal-desk">
+        <div className="v3-modal-desk" tabIndex={0}>
           <div className="v3-pdf-sheet">
             <div className="v3-pdf-topbar">
               <span>Client Systems &amp; AI Readiness Brief</span>
@@ -161,7 +166,7 @@ export default function SampleAuditModal({ onClose }) {
               </span>
             </div>
 
-            <h2 className="v3-pdf-title">
+            <h2 id="sample-audit-modal-title" className="v3-pdf-title">
               Infrastructure, Speed &amp; AI Guardrail Audit
             </h2>
 

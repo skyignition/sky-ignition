@@ -1,18 +1,42 @@
 import dynamic from "next/dynamic";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import {
+  JsonLd,
+  SITE_URL,
+  ORG_ID,
+  buildPageMetadata,
+  buildBreadcrumbList,
+} from "@/lib/schema";
 
 const LabsBuildsGallery = dynamic(
   () => import("@/components/LabsBuildsGallery")
 );
 
-export const metadata = {
-  title: "Interactive 3D Builds | Sky Ignition Labs",
+export const metadata = buildPageMetadata({
+  title: "Interactive 3D & Motion Builds",
   description:
-    "Motion-first, WebGL, and 3D web experiences engineered for high-impact agency launches.",
-  alternates: {
-    canonical: "https://skyignitionlabs.com/labs-builds",
-  },
+    "Explore 14 interactive 3D, WebGL, and motion-driven web prototypes engineered by Sky Ignition Labs to showcase modern front-end craft for agency clients.",
+  path: "/labs-builds",
+});
+
+const LABS_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${SITE_URL}/labs-builds#collection`,
+      url: `${SITE_URL}/labs-builds`,
+      name: "Interactive 3D & Motion Builds | Sky Ignition Labs",
+      description:
+        "Curated gallery of 14 interactive 3D, WebGL, and motion-first web engineering prototypes.",
+      creator: { "@id": ORG_ID },
+    },
+    buildBreadcrumbList([
+      { name: "Home", path: "/" },
+      { name: "Interactive 3D Builds", path: "/labs-builds" },
+    ]),
+  ],
 };
 
 const VIDEO_FILES = [1, 2, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16];
@@ -30,9 +54,10 @@ const LABS_VIDEOS = VIDEO_FILES.map((fileNum, idx) => {
 export default function LabsBuildsPage() {
   return (
     <>
+      <JsonLd data={LABS_JSON_LD} />
       <Navbar />
 
-      <main className="labs-page">
+      <main id="main-content" className="labs-page">
         <style
           dangerouslySetInnerHTML={{
             __html: `

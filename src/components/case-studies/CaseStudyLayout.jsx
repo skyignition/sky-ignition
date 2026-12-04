@@ -2,6 +2,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MoreCaseStudies from "@/components/MoreCaseStudies";
+import { JsonLd } from "@/lib/schema";
 import CaseStudyVideo from "./CaseStudyVideo";
 import CaseStudyGallery from "./CaseStudyGallery";
 import "./case-study.css";
@@ -11,6 +12,7 @@ export function ColorBadge({ color, label, border }) {
     <span className="csd-inline-badge">
       <span
         className="csd-inline-color-box"
+        aria-hidden="true"
         style={{ background: color, border }}
       />
       {label}
@@ -116,6 +118,7 @@ export function CaseStudyDesignSystem({ swatches, gradientHeading = false }) {
             <div key={swatch.name} className="csd-swatch-card">
               <div
                 className="csd-swatch-box"
+                aria-hidden="true"
                 style={{
                   background: swatch.color,
                   border: swatch.border,
@@ -222,6 +225,8 @@ export function CaseStudyFeatures({ features, outcome }) {
 
 export default function CaseStudyLayout({
   currentSlug,
+  srTitle,
+  schema,
   themeVars,
   heroVideo,
   galleryImages,
@@ -231,26 +236,32 @@ export default function CaseStudyLayout({
 }) {
   return (
     <>
+      {schema && <JsonLd data={schema} />}
       <Navbar />
 
-      <main className="csd-page" style={themeVars}>
+      <main id="main-content" className="csd-page" style={themeVars}>
         <div className="csd-container">
-          <Link href="/case-studies" className="csd-back-nav">
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <polyline points="15 18 9 12 15 6" />
-            </svg>
-            <span>Back to Case Studies</span>
-          </Link>
+          <nav aria-label="Breadcrumb">
+            <Link href="/case-studies" className="csd-back-nav">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+              <span>Back to Case Studies</span>
+            </Link>
+          </nav>
+
+          {srTitle && <h1 className="sr-only">{srTitle}</h1>}
 
           <section className="csd-hero-frame">
             <div className="csd-hero-video-box">
@@ -272,7 +283,7 @@ export default function CaseStudyLayout({
           {bottomCta && (
             <section className="csd-bottom-cta">
               <div className="csd-bottom-cta-inner">
-                <h3>{bottomCta.heading}</h3>
+                <h2>{bottomCta.heading}</h2>
                 <p>{bottomCta.description}</p>
                 <div className="csd-cta-btn-row">
                   <Link href="/book" className="csd-primary-cta">
@@ -290,9 +301,10 @@ export default function CaseStudyLayout({
             </section>
           )}
         </div>
+
+        <MoreCaseStudies currentSlug={currentSlug} />
       </main>
 
-      <MoreCaseStudies currentSlug={currentSlug} />
       <Footer />
     </>
   );

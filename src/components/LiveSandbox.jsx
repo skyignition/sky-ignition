@@ -175,6 +175,11 @@ export default function LiveSandbox() {
           0%, 100% { transform: scaleY(0.55); }
           50% { transform: scaleY(1.25); }
         }
+        @media (prefers-reduced-motion: reduce) {
+          .ls-voice-stage.is-active .ls-wave-bar {
+            animation: none;
+          }
+        }
 
         /* Widget 02: Interactive Solar Slider */
         .ls-solar-panel {
@@ -210,6 +215,10 @@ export default function LiveSandbox() {
           border-radius: 999px;
           outline: none;
           cursor: pointer;
+        }
+        .ls-solar-slider:focus-visible {
+          outline: 2px solid #ffffff;
+          outline-offset: 4px;
         }
         .ls-solar-slider::-webkit-slider-thumb {
           -webkit-appearance: none;
@@ -312,7 +321,7 @@ export default function LiveSandbox() {
         .ls-sub {
           font-size: 13px;
           font-weight: 500;
-          color: rgba(255, 255, 255, 0.48);
+          color: rgba(255, 255, 255, 0.65);
           margin: 0 0 4px 0;
         }
         .ls-description {

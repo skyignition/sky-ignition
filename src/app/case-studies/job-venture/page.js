@@ -3,12 +3,27 @@ import CaseStudyLayout, {
   CaseStudyHighlights,
   CaseStudyDesignSystem,
 } from "@/components/case-studies/CaseStudyLayout";
+import { buildPageMetadata, buildCaseStudySchema } from "@/lib/schema";
 
-export const metadata = {
-  title: "Job-Venture Case Study | Sky Ignition Labs",
-  description:
-    "Full-stack student job portal in Germany built with Google OAuth, instant applications, and real-time admin status synchronization.",
-};
+const DESCRIPTION =
+  "Full-stack German student job marketplace built with Next.js and Supabase featuring 1-click Google OAuth, direct CV applications, and real-time admin sync.";
+
+export const metadata = buildPageMetadata({
+  title: "Job-Venture Full-Stack Portal",
+  description: DESCRIPTION,
+  path: "/case-studies/job-venture",
+  ogImage: "/images/job-venture-1.png",
+  ogImageAlt: "Job-Venture Full-Stack Student Job Portal in Germany",
+});
+
+const SCHEMA = buildCaseStudySchema({
+  name: "Job-Venture — Full-Stack Student Job Portal",
+  description: DESCRIPTION,
+  slug: "job-venture",
+  image: "/images/job-venture-1.png",
+  industry: "Recruitment & Student Talent Marketplace",
+  keywords: "Next.js, Supabase, Google OAuth, Job Board, Admin Dashboard, Real-Time Sync",
+});
 
 const GALLERY_IMAGES = [
   {
@@ -73,6 +88,8 @@ export default function JobVentureCaseStudyPage() {
   return (
     <CaseStudyLayout
       currentSlug="/case-studies/job-venture"
+      srTitle="Job-Venture — Full-Stack Student Job Portal Case Study"
+      schema={SCHEMA}
       themeVars={{
         "--cs-bg": "#000000",
         "--cs-surface": "#090c12",

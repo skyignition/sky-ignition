@@ -1,18 +1,34 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import { JsonLd, buildPageMetadata, buildDemoSchema } from "@/lib/schema";
 
 const SolarDemoClient = dynamic(() => import("./SolarDemoClient"));
 
-export const metadata = {
-  title: "Solar & Remodeling Estimator Demo | Sky Ignition Labs",
-  description:
-    "Configure a live project estimate, reserve an on-site inspection with a $50 Stripe hold, and track incoming dispatches in the admin portal.",
-};
+const DESCRIPTION =
+  "Interactive solar and roofing calculator with live pricing ranges, simulated $50 Stripe inspection holds, and real-time field dispatch admin portal sync.";
+
+export const metadata = buildPageMetadata({
+  title: "Solar & Roofing Estimator Demo",
+  description: DESCRIPTION,
+  path: "/demos/solar-estimator",
+});
+
+const SCHEMA = buildDemoSchema({
+  name: "Solar & Remodeling Estimator & Dispatch Portal Demo",
+  description: DESCRIPTION,
+  slug: "solar-estimator",
+  featureList: [
+    "Real-time roof and solar pricing range calculator",
+    "Simulated $50 refundable Stripe inspection hold checkout",
+    "Live Admin Portal with KPI stats and incoming field dispatch sync",
+  ],
+});
 
 export default function SolarEstimatorPage() {
   return (
     <div className="se-root">
+      <JsonLd data={SCHEMA} />
       <Navbar />
 
       <style
@@ -153,8 +169,10 @@ export default function SolarEstimatorPage() {
               outline: none;
               transition: border-color 0.15s ease;
             }
-            .se-input:focus {
+            .se-input:focus-visible {
               border-color: #f59e0b;
+              outline: 2px solid #ffffff;
+              outline-offset: 2px;
             }
             .se-input::placeholder {
               color: #5E5E6A;
@@ -536,15 +554,15 @@ export default function SolarEstimatorPage() {
         }}
       />
 
-      <main className="se-main">
+      <main id="main-content" className="se-main">
         <header className="se-header">
-          <div className="se-breadcrumb">
+          <nav className="se-breadcrumb" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
-            <span>/</span>
+            <span aria-hidden="true">/</span>
             <Link href="/#sandbox">Sandbox</Link>
-            <span>/</span>
-            <span style={{ color: "#ffffff" }}>Live Demo 02: Solar &amp; Remodeling Estimator</span>
-          </div>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page" style={{ color: "#ffffff" }}>Live Demo 02: Solar &amp; Remodeling Estimator</span>
+          </nav>
           <h1 className="se-title">Solar &amp; Remodeling Estimator</h1>
           <p className="se-sub">
             Configure a live project estimate, reserve an on-site inspection with a $50 Stripe hold, and track incoming dispatches in the admin portal.

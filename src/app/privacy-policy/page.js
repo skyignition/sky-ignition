@@ -1,18 +1,31 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { JsonLd, buildPageMetadata, buildBreadcrumbList } from "@/lib/schema";
 
-export const metadata = {
-  title: "Privacy Policy | Sky Ignition Labs",
+export const metadata = buildPageMetadata({
+  title: "Privacy Policy",
   description:
-    "How Sky Ignition Labs collects, uses, stores, and safeguards personal and business data for agency partners worldwide.",
+    "Read how Sky Ignition Labs handles partner inquiries, white-label NDA confidentiality, isolated AI infrastructure, and GDPR, UK GDPR, and CCPA privacy rights.",
+  path: "/privacy-policy",
+});
+
+const PRIVACY_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    buildBreadcrumbList([
+      { name: "Home", path: "/" },
+      { name: "Privacy Policy", path: "/privacy-policy" },
+    ]),
+  ],
 };
 
 export default function PrivacyPolicyPage() {
   return (
     <>
+      <JsonLd data={PRIVACY_JSON_LD} />
       <Navbar />
-      <main className="legal-page">
+      <main id="main-content" className="legal-page">
         <div className="legal-container">
           <div className="legal-header">
             <h1 className="legal-h1">

@@ -3,12 +3,27 @@ import CaseStudyLayout, {
   CaseStudyHighlights,
   CaseStudyDesignSystem,
 } from "@/components/case-studies/CaseStudyLayout";
+import { buildPageMetadata, buildCaseStudySchema } from "@/lib/schema";
 
-export const metadata = {
-  title: "Surface One Auto Care Case Study | Sky Ignition Labs",
-  description:
-    "Conversion-focused detailing storefront with ceramic coating packages, service tiers, and instant quote requests.",
-};
+const DESCRIPTION =
+  "Conversion-focused automotive detailing storefront with ceramic coating tiers, paint correction menus, and instant WhatsApp and phone quote triggers.";
+
+export const metadata = buildPageMetadata({
+  title: "Surface One Auto Care Funnel",
+  description: DESCRIPTION,
+  path: "/case-studies/surface-one-auto-care",
+  ogImage: "/images/surface1.png",
+  ogImageAlt: "Surface One Auto Care Automotive Detailing Funnel Case Study",
+});
+
+const SCHEMA = buildCaseStudySchema({
+  name: "Surface One Auto Care — Automotive Detailing Funnel",
+  description: DESCRIPTION,
+  slug: "surface-one-auto-care",
+  image: "/images/surface1.png",
+  industry: "Automotive Detailing & Ceramic Coating",
+  keywords: "Automotive Detailing Website, Ceramic Coating Tiers, Mobile-First Funnel, Lead Capture",
+});
 
 const GALLERY_IMAGES = [
   {
@@ -74,6 +89,8 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
   return (
     <CaseStudyLayout
       currentSlug="/case-studies/surface-one-auto-care"
+      srTitle="Surface One Auto Care — Automotive Detailing Funnel Case Study"
+      schema={SCHEMA}
       themeVars={{
         "--cs-bg": "#000000",
         "--cs-surface": "#0d0e12",
@@ -81,7 +98,8 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
         "--cs-card-bg": "#0d0e12",
         "--cs-video-bg": "#050505",
         "--cs-video-fit": "contain",
-        "--cs-accent": "#f10309",
+        "--cs-accent": "#ff4d52",
+        "--cs-kicker": "#ff5a5f",
         "--cs-accent-rgb": "241, 3, 9",
         "--cs-accent-hover-text": "#ffffff",
       }}
@@ -101,7 +119,7 @@ export default function SurfaceOneAutoCareCaseStudyPage() {
         }
         challenge={{
           kicker: "THE CHALLENGE",
-          kickerColor: "#f10309",
+          kickerColor: "#ff5a5f",
           title: (
             <>
               ZERO WEB PRESENCE &amp;

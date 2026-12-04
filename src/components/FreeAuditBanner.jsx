@@ -443,7 +443,7 @@ export default function FreeAuditBanner() {
             <div className="audit-actions">
               <Link href="/book" className="audit-btn">
                 <span>Request a free audit</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
                   <line x1="5" y1="12" x2="19" y2="12" />
                   <polyline points="12 5 19 12 12 19" />
                 </svg>
@@ -452,19 +452,19 @@ export default function FreeAuditBanner() {
             </div>
             <div className="audit-trust-notes">
               <span className="audit-trust-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
                 No strings attached
               </span>
               <span className="audit-trust-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
                 48-hour delivery
               </span>
               <span className="audit-trust-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
                 White-label ready

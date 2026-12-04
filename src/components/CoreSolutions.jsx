@@ -423,6 +423,7 @@ export default function CoreSolutions() {
                 <Link
                   href={`/services#${pillar.slug}`}
                   className="cs-action-link"
+                  aria-label={`View service: ${pillar.title}`}
                 >
                   <span className="cs-action-text">View service</span>
                   <span className="cs-action-arrow" aria-hidden="true">→</span>

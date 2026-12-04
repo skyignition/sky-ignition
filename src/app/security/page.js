@@ -1,11 +1,40 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import {
+  JsonLd,
+  SITE_URL,
+  ORG_ID,
+  buildPageMetadata,
+  buildBreadcrumbList,
+} from "@/lib/schema";
 
-export const metadata = {
-  title: "Engineering Standards & Security | Sky Ignition Labs",
+export const metadata = buildPageMetadata({
+  title: "15-Point Security & QA Audit",
   description:
-    "How Sky Ignition Labs protects your agency's reputation on every build with locked-down security, scalable architecture, and a 15-point manual inspection protocol.",
+    "Our 15-point manual security, Core Web Vitals, and AI guardrail audit protects agency client sites from exposed API keys, traffic crashes, and prompt leaks.",
+  path: "/security",
+});
+
+const SECURITY_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": `${SITE_URL}/security#service`,
+      name: "15-Point Technical Security & Performance Audit",
+      serviceType: "Website Security & Core Web Vitals Audit",
+      url: `${SITE_URL}/security`,
+      provider: { "@id": ORG_ID },
+      areaServed: ["United States", "United Kingdom", "Australia", "Worldwide"],
+      description:
+        "Manual 15-point security, Core Web Vitals, AI guardrail, and mobile conversion QA audit delivered as a plain-English white-label report.",
+    },
+    buildBreadcrumbList([
+      { name: "Home", path: "/" },
+      { name: "Security & QA", path: "/security" },
+    ]),
+  ],
 };
 
 export default function SecurityPage() {
@@ -154,9 +183,10 @@ export default function SecurityPage() {
 
   return (
     <>
+      <JsonLd data={SECURITY_JSON_LD} />
       <Navbar />
 
-      <main className="editorial-page">
+      <main id="main-content" className="editorial-page">
         <style
           dangerouslySetInnerHTML={{
             __html: `
@@ -313,7 +343,7 @@ export default function SecurityPage() {
                 margin-top: 2px;
                 flex-shrink: 0;
               }
-              .editorial-check-content h4 {
+              .editorial-check-content h3 {
                 font-size: 16.5px;
                 font-weight: 600;
                 color: #ffffff;
@@ -395,14 +425,14 @@ export default function SecurityPage() {
                 position: relative;
                 z-index: 2;
               }
-              .editorial-cta-box h3 {
+              .editorial-cta-box h2 {
                 font-size: clamp(26px, 3.2vw, 36px);
                 font-weight: 600;
                 letter-spacing: -0.025em;
                 color: #ffffff;
                 margin: 0 0 16px 0;
               }
-              .editorial-cta-box h3 .serif-italic {
+              .editorial-cta-box h2 .serif-italic {
                 font-family: var(--font-serif), 'Instrument Serif', serif;
                 font-style: italic;
                 font-weight: 400;
@@ -492,7 +522,7 @@ export default function SecurityPage() {
                   border-radius: 16px;
                   margin-top: 48px;
                 }
-                .editorial-cta-box h3 {
+                .editorial-cta-box h2 {
                   font-size: clamp(22px, 6.2vw, 28px);
                   line-height: 1.2;
                   margin-bottom: 12px;
@@ -516,6 +546,7 @@ export default function SecurityPage() {
         {/* Hero-Style Spinning Orb Behind Top Header */}
         <div
           className="glow-box sec-hero-orb"
+          aria-hidden="true"
           style={{
             top: "-270px",
             bottom: "auto",
@@ -540,14 +571,14 @@ export default function SecurityPage() {
           </p>
 
           {/* Table of Contents */}
-          <div className="editorial-index-box">
+          <nav className="editorial-index-box" aria-label="Table of contents">
             <div className="editorial-index-title">Table of Contents</div>
             <ul className="editorial-index-list">
               <li><a href="#hidden-risks">1. The Hidden Risk of &ldquo;Vibe-Coded&rdquo; Fulfillment</a></li>
               <li><a href="#how-we-protect">2. How Sky Ignition Labs Protects Every Build</a></li>
               <li><a href="#audit-protocol">3. The 15-Point Security &amp; QA Protocol</a></li>
             </ul>
-          </div>
+          </nav>
 
           {/* Section 1: The Hidden Risks */}
           <section id="hidden-risks">
@@ -578,7 +609,7 @@ export default function SecurityPage() {
               <div key={std.title} className="editorial-check-item">
                 <span className="editorial-check-icon" aria-hidden="true">✓</span>
                 <div className="editorial-check-content">
-                  <h4>{std.title}</h4>
+                  <h3>{std.title}</h3>
                   <p>{std.desc}</p>
                 </div>
               </div>
@@ -598,10 +629,10 @@ export default function SecurityPage() {
 
             {pillars.map((pillar) => (
               <div key={pillar.tag} className="pillar-section">
-                <h2 className="pillar-title">
+                <h3 className="pillar-title">
                   <span className="pillar-prefix">{pillar.tag}:</span>
                   {pillar.title}
-                </h2>
+                </h3>
                 <p className="pillar-desc">{pillar.desc}</p>
 
                 {pillar.points.map((pt) => (
@@ -620,25 +651,25 @@ export default function SecurityPage() {
           {/* Section 4: Final CTA */}
           <section id="partnership" className="editorial-cta-box">
             <div className="editorial-cta-inner">
-              <h3>
+              <h2>
                 You Focus on Winning Clients. We&apos;ll Make Sure the Tech{" "}
                 <span className="serif-italic">Never Lets You Down.</span>
-              </h3>
+              </h2>
               <p>
                 Want to test our standards on a live project? Send over a client site or AI agent for a free 15-point white-label audit, or hop on a quick call to talk through an upcoming build.
               </p>
               <div className="editorial-cta-actions">
                 <Link href="/book" className="editorial-cta-btn">
                   <span>Request 15-Point Audit</span>
-                  <span>→</span>
+                  <span aria-hidden="true">→</span>
                 </Link>
                 <Link href="/book" className="editorial-cta-btn-sec">
                   <span>Schedule a quick call</span>
-                  <span>→</span>
+                  <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
-            <div className="glow-box">
+            <div className="glow-box" aria-hidden="true">
               <div className="glow-layer glow-1"></div>
             </div>
           </section>

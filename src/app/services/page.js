@@ -1,14 +1,91 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import {
+  JsonLd,
+  SITE_URL,
+  ORG_ID,
+  buildPageMetadata,
+  buildBreadcrumbList,
+} from "@/lib/schema";
 
-export const metadata = {
-  title: "White-Label Engineering Services | Sky Ignition Labs",
+export const metadata = buildPageMetadata({
+  title: "White-Label Web & AI Services",
   description:
-    "Everything your agency needs to deliver websites, AI agents, and custom apps without hiring developers.",
-  alternates: {
-    canonical: "https://skyignitionlabs.com/services",
-  },
+    "Full-stack white-label Next.js websites, 24/7 AI voice and chat intake agents, GoHighLevel CRM workflows, custom portals, and legacy migrations for agencies.",
+  path: "/services",
+});
+
+const SERVICES_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": `${SITE_URL}/services#catalog`,
+      name: "White-Label Web, AI & Fulfillment Engineering Services",
+      url: `${SITE_URL}/services`,
+      provider: { "@id": ORG_ID },
+      areaServed: ["United States", "United Kingdom", "Australia", "Worldwide"],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "White-Label Engineering Pillars",
+        itemListElement: [
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "High-Converting Web Experiences & UI/UX",
+              url: `${SITE_URL}/services#web-experiences-ui-ux`,
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "AI Agents, Voice Systems & CRM Automation",
+              url: `${SITE_URL}/services#ai-agents-voice-crm`,
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Custom Software, Portals & Mobile Frontends",
+              url: `${SITE_URL}/services#custom-software-portals`,
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Audits, Security & White-Glove Deployment",
+              url: `${SITE_URL}/services#audits-security-deployment`,
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Vibe Code Clean Up & Refactoring",
+              url: `${SITE_URL}/services#vibe-code-cleanup`,
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Legacy to Modern Migrations",
+              url: `${SITE_URL}/services#legacy-migrations`,
+            },
+          },
+        ],
+      },
+    },
+    buildBreadcrumbList([
+      { name: "Home", path: "/" },
+      { name: "Services", path: "/services" },
+    ]),
+  ],
 };
 
 function WebMockup() {
@@ -441,8 +518,9 @@ const SERVICES = [
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={SERVICES_JSON_LD} />
       <Navbar />
-      <main className="srv-page">
+      <main id="main-content" className="srv-page">
         <style
           dangerouslySetInnerHTML={{
             __html: `
@@ -976,14 +1054,14 @@ export default function ServicesPage() {
                 position: relative;
                 z-index: 2;
               }
-              .editorial-cta-box h3 {
+              .editorial-cta-box h2 {
                 font-size: clamp(26px, 3.2vw, 36px);
                 font-weight: 600;
                 letter-spacing: -0.025em;
                 color: #ffffff;
                 margin: 0 0 16px 0;
               }
-              .editorial-cta-box h3 .serif-italic {
+              .editorial-cta-box h2 .serif-italic {
                 font-family: var(--font-serif), 'Instrument Serif', serif;
                 font-style: italic;
                 font-weight: 400;
@@ -1099,6 +1177,7 @@ export default function ServicesPage() {
         {/* Hero-Style Spinning Orb Behind Top Header */}
         <div
           className="glow-box sec-hero-orb"
+          aria-hidden="true"
           style={{
             top: "-270px",
             bottom: "auto",
@@ -1146,7 +1225,7 @@ export default function ServicesPage() {
                   </ul>
                 </div>
 
-                <div className="v1-visual">
+                <div className="v1-visual" aria-hidden="true">
                   <Mockup />
                 </div>
               </article>
@@ -1157,25 +1236,25 @@ export default function ServicesPage() {
         <section className="v1-cta">
           <div className="editorial-cta-box">
             <div className="editorial-cta-inner">
-              <h3>
+              <h2>
                 Scale Your Fulfillment{" "}
                 <span className="serif-italic">Without Scaling Payroll.</span>
-              </h3>
+              </h2>
               <p>
                 Plug senior engineering directly into your agency workflow. Invisible to your clients, built for your margins.
               </p>
               <div className="editorial-cta-actions">
                 <Link href="/book" className="editorial-cta-btn">
                   <span>Book a Scoping Call</span>
-                  <span>→</span>
+                  <span aria-hidden="true">→</span>
                 </Link>
                 <Link href="/book" className="editorial-cta-btn-sec">
                   <span>Request 15-Point Audit</span>
-                  <span>→</span>
+                  <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
-            <div className="glow-box">
+            <div className="glow-box" aria-hidden="true">
               <div className="glow-layer glow-1"></div>
             </div>
           </div>

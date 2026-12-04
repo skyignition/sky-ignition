@@ -1,57 +1,39 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import {
+  JsonLd,
+  SITE_URL,
+  ORG_ID,
+  buildPageMetadata,
+  buildOrganizationNode,
+  buildFoundersNodes,
+  buildBreadcrumbList,
+} from "@/lib/schema";
 
-export const metadata = {
-  title:
-    "About Sky Ignition Labs | Faizan Khan & Talha Shaikh | White-Label Engineering Partner",
+export const metadata = buildPageMetadata({
+  title: "About Our Engineering Team",
   description:
-    "Meet Faizan Khan and Talha Shaikh, co-founders of Sky Ignition Labs. We are a dedicated white-label web development, AI automation, and codebase security partner for agencies worldwide.",
-  alternates: {
-    canonical: "https://skyignitionlabs.com/about",
-  },
-  openGraph: {
-    title:
-      "About Sky Ignition Labs | Faizan Khan & Talha Shaikh | White-Label Engineering Partner",
-    description:
-      "Meet Faizan Khan and Talha Shaikh, co-founders of Sky Ignition Labs. We are a dedicated white-label web development, AI automation, and codebase security partner for agencies worldwide.",
-    url: "https://skyignitionlabs.com/about",
-    siteName: "Sky Ignition Labs",
-    type: "website",
-  },
-};
+    "Meet Faizan Khan and Talha Shaikh, co-founders of Sky Ignition Labs—an NDA-protected white-label Next.js and AI engineering studio built for agency margins.",
+  path: "/about",
+});
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": "https://skyignitionlabs.com/#organization",
-      name: "Sky Ignition Labs",
-      url: "https://skyignitionlabs.com",
-      description:
-        "B2B white-label engineering studio for agencies worldwide.",
-      founder: [
-        { "@id": "https://skyignitionlabs.com/about#faizan-khan" },
-        { "@id": "https://skyignitionlabs.com/about#talha-shaikh" },
-      ],
+      "@type": "AboutPage",
+      "@id": `${SITE_URL}/about#webpage`,
+      url: `${SITE_URL}/about`,
+      name: "About Our Engineering Team | Sky Ignition Labs",
+      about: { "@id": ORG_ID },
     },
-    {
-      "@type": "Person",
-      "@id": "https://skyignitionlabs.com/about#faizan-khan",
-      name: "Faizan Khan",
-      jobTitle: "Co-Founder, Growth & Partnerships",
-      worksFor: { "@id": "https://skyignitionlabs.com/#organization" },
-      sameAs: ["https://www.linkedin.com/in/withfaizan/"],
-    },
-    {
-      "@type": "Person",
-      "@id": "https://skyignitionlabs.com/about#talha-shaikh",
-      name: "Talha Shaikh",
-      jobTitle: "Co-Founder, Head Developer & Full-Stack Engineer",
-      worksFor: { "@id": "https://skyignitionlabs.com/#organization" },
-      sameAs: ["https://www.linkedin.com/in/talha-web-dev/"],
-    },
+    buildOrganizationNode(),
+    ...buildFoundersNodes(),
+    buildBreadcrumbList([
+      { name: "Home", path: "/" },
+      { name: "About", path: "/about" },
+    ]),
   ],
 };
 
@@ -96,15 +78,10 @@ const TRUST_PILLARS = [
 export default function AboutPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={jsonLd} />
       <Navbar />
 
-      <main className="about-page">
+      <main id="main-content" className="about-page">
         <style
           dangerouslySetInnerHTML={{
             __html: `
@@ -391,6 +368,7 @@ export default function AboutPage() {
         {/* Hero-Style Spinning Orb Behind Top Header */}
         <div
           className="glow-box sec-hero-orb"
+          aria-hidden="true"
           style={{
             top: "-270px",
             bottom: "auto",
@@ -452,7 +430,7 @@ export default function AboutPage() {
                   className="about-founder-link"
                 >
                   <span>Connect with Faizan on LinkedIn</span>
-                  <span>→</span>
+                  <span aria-hidden="true">→</span>
                 </a>
               </article>
 
@@ -473,7 +451,7 @@ export default function AboutPage() {
                   className="about-founder-link"
                 >
                   <span>Connect with Talha on LinkedIn</span>
-                  <span>→</span>
+                  <span aria-hidden="true">→</span>
                 </a>
               </article>
             </div>
@@ -519,15 +497,15 @@ export default function AboutPage() {
               <div className="editorial-cta-actions">
                 <Link href="/book" className="editorial-cta-btn">
                   <span>Book a Free Technical Audit</span>
-                  <span>→</span>
+                  <span aria-hidden="true">→</span>
                 </Link>
                 <Link href="/#contact" className="editorial-cta-btn-sec">
                   <span>Partner With Us</span>
-                  <span>→</span>
+                  <span aria-hidden="true">→</span>
                 </Link>
               </div>
             </div>
-            <div className="glow-box">
+            <div className="glow-box" aria-hidden="true">
               <div className="glow-layer glow-1"></div>
             </div>
           </section>

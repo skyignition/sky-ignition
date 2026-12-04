@@ -1,12 +1,27 @@
 import CaseStudyLayout, {
   CaseStudyDesignSystem,
 } from "@/components/case-studies/CaseStudyLayout";
+import { buildPageMetadata, buildCaseStudySchema } from "@/lib/schema";
 
-export const metadata = {
-  title: "PropertyLead AI Case Study | Sky Ignition Labs",
-  description:
-    "A white-label AI property qualification and automated lead-matching engine built for a real estate agency.",
-};
+const DESCRIPTION =
+  "White-label AI property qualification and automated landlord lead-matching engine delivering instant rental estimates and continuous listing auto-scans.";
+
+export const metadata = buildPageMetadata({
+  title: "PropertyLead AI Funnel Study",
+  description: DESCRIPTION,
+  path: "/case-studies/guaranteed-rent",
+  ogImage: "/images/property-lead-ai-1.png",
+  ogImageAlt: "PropertyLead AI Real Estate Qualification & Matching Funnel",
+});
+
+const SCHEMA = buildCaseStudySchema({
+  name: "PropertyLead AI — Automated Real Estate Qualification & Matching Engine",
+  description: DESCRIPTION,
+  slug: "guaranteed-rent",
+  image: "/images/property-lead-ai-1.png",
+  industry: "Real Estate & Property Lead Automation",
+  keywords: "AI Lead Qualification, Automated Property Matching, Real Estate Funnel, White-Label AI",
+});
 
 const GALLERY_IMAGES = [
   {
@@ -61,6 +76,7 @@ export default function GuaranteedRentCaseStudyPage() {
   return (
     <CaseStudyLayout
       currentSlug="/case-studies/guaranteed-rent"
+      schema={SCHEMA}
       themeVars={{
         "--cs-bg": "#0a0908",
         "--cs-surface": "#0f0d0b",

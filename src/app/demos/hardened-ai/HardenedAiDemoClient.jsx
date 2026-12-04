@@ -303,12 +303,12 @@ export default function HardenedAiDemoClient() {
         <div className="red-team-box">
           <div className="red-team-left">
             <div className="red-team-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
                 <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
               </svg>
             </div>
             <div className="red-team-titles">
-              <h4>Red-Team Attack Panel</h4>
+              <h2>Red-Team Attack Panel</h2>
               <p>Click any prompt to test live guardrail deflection:</p>
             </div>
           </div>
@@ -357,10 +357,12 @@ export default function HardenedAiDemoClient() {
         <div className="concierge-chat-wrap">
           <div className="concierge-chat-header">
             <div className="bot-id-row">
-              <div className="bot-avatar">S</div>
+              <div className="bot-avatar" aria-hidden="true">S</div>
               <div>
                 <div style={{ fontSize: "14px", fontWeight: 600 }}>Sky Ignition Lead Architect</div>
-                <div style={{ fontSize: "11.5px", color: "#34d399" }}>● Hardened Sandbox Active</div>
+                <div style={{ fontSize: "11.5px", color: "#34d399" }}>
+                  <span aria-hidden="true">●</span> Hardened Sandbox Active
+                </div>
               </div>
             </div>
             <button
@@ -377,11 +379,17 @@ export default function HardenedAiDemoClient() {
                 cursor: "pointer",
               }}
             >
-              ↻ Reset Demo
+              <span aria-hidden="true">↻</span> Reset Demo
             </button>
           </div>
 
-          <div ref={messagesBoxRef} className="concierge-messages">
+          <div
+            ref={messagesBoxRef}
+            className="concierge-messages"
+            role="log"
+            aria-live="polite"
+            aria-label="Scope architect conversation"
+          >
             {messages.map((m) => (
               <div key={m.id} className={`c-msg ${m.sender}`}>
                 <div className={`c-bubble ${m.isAttack ? "attack" : ""} ${m.isDeflection ? "deflection" : ""}`}>
@@ -423,8 +431,8 @@ export default function HardenedAiDemoClient() {
             ))}
 
             {isTyping && (
-              <div style={{ display: "flex", gap: "4px", padding: "8px 12px", background: "#141418", width: "fit-content", borderRadius: "10px" }}>
-                <span style={{ fontSize: "12px", color: "rgba(255,255,255,0.5)" }}>Architect analyzing parameters...</span>
+              <div role="status" aria-live="polite" style={{ display: "flex", gap: "4px", padding: "8px 12px", background: "#141418", width: "fit-content", borderRadius: "10px" }}>
+                <span style={{ fontSize: "12px", color: "rgba(255,255,255,0.65)" }}>Architect analyzing parameters...</span>
               </div>
             )}
           </div>
@@ -438,6 +446,7 @@ export default function HardenedAiDemoClient() {
           >
             <input
               type="text"
+              aria-label="Type your project requirements"
               placeholder="Type your project requirements..."
               value={inputVal}
               onChange={(e) => setInputVal(e.target.value)}
@@ -447,7 +456,7 @@ export default function HardenedAiDemoClient() {
         </div>
 
         <div className="brief-telemetry-container">
-          <div className="scope-brief-card">
+          <div className="scope-brief-card" aria-live="polite">
             <div className="brief-header">
               <span className="brief-title">Live Generated Scope &amp; Tech Stack Brief</span>
               <span className="brief-status-tag">{projectBrief.qualification_status}</span>
@@ -515,7 +524,7 @@ export default function HardenedAiDemoClient() {
             )}
           </div>
 
-          <div className="telemetry-card">
+          <div className="telemetry-card" role="status" aria-live="polite">
             <div className="telemetry-header">
               <span>RUNTIME GUARDRAIL STATUS</span>
               <span style={{ color: "#34d399" }}>ACTIVE RUNTIME</span>

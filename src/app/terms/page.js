@@ -1,18 +1,31 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { JsonLd, buildPageMetadata, buildBreadcrumbList } from "@/lib/schema";
 
-export const metadata = {
-  title: "Terms & Conditions | Sky Ignition Labs",
+export const metadata = buildPageMetadata({
+  title: "Terms & Conditions",
   description:
-    "Terms and Conditions governing white-label web engineering, AI agents, codebase audits, and use of skyignitionlabs.com.",
+    "Review Sky Ignition Labs B2B agency engagement terms covering 100% client IP ownership, default NDAs, payment milestones, third-party APIs, and liability.",
+  path: "/terms",
+});
+
+const TERMS_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    buildBreadcrumbList([
+      { name: "Home", path: "/" },
+      { name: "Terms & Conditions", path: "/terms" },
+    ]),
+  ],
 };
 
 export default function TermsPage() {
   return (
     <>
+      <JsonLd data={TERMS_JSON_LD} />
       <Navbar />
-      <main className="legal-page">
+      <main id="main-content" className="legal-page">
         <div className="legal-container">
           <div className="legal-header">
             <h1 className="legal-h1">
