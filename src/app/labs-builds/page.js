@@ -1,7 +1,19 @@
-"use client";
+import dynamic from "next/dynamic";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
-import { useState, useEffect, useRef } from "react";
-import { SvgSprites, Navbar, Footer } from "@/components";
+const LabsBuildsGallery = dynamic(
+  () => import("@/components/LabsBuildsGallery")
+);
+
+export const metadata = {
+  title: "Interactive 3D Builds | Sky Ignition Labs",
+  description:
+    "Motion-first, WebGL, and 3D web experiences engineered for high-impact agency launches.",
+  alternates: {
+    canonical: "https://skyignitionlabs.com/labs-builds",
+  },
+};
 
 const VIDEO_FILES = [1, 2, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16];
 
@@ -16,57 +28,8 @@ const LABS_VIDEOS = VIDEO_FILES.map((fileNum, idx) => {
 });
 
 export default function LabsBuildsPage() {
-  const [activeVideo, setActiveVideo] = useState(null);
-  const thumbRefs = useRef({});
-
-  useEffect(() => {
-    const onKeyDown = (e) => {
-      if (!activeVideo) return;
-      if (e.key === "Escape") {
-        setActiveVideo(null);
-      } else if (e.key === "ArrowRight") {
-        const nextIdx = activeVideo.id % LABS_VIDEOS.length;
-        setActiveVideo(LABS_VIDEOS[nextIdx]);
-      } else if (e.key === "ArrowLeft") {
-        const prevIdx =
-          (activeVideo.id - 2 + LABS_VIDEOS.length) % LABS_VIDEOS.length;
-        setActiveVideo(LABS_VIDEOS[prevIdx]);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeVideo]);
-
-  useEffect(() => {
-    document.body.style.overflow = activeVideo ? "hidden" : "";
-    if (activeVideo && thumbRefs.current[activeVideo.id]) {
-      thumbRefs.current[activeVideo.id].scrollIntoView({
-        behavior: "smooth",
-        block: "nearest",
-        inline: "center",
-      });
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [activeVideo]);
-
-  const goPrev = () => {
-    if (!activeVideo) return;
-    const prevIdx =
-      (activeVideo.id - 2 + LABS_VIDEOS.length) % LABS_VIDEOS.length;
-    setActiveVideo(LABS_VIDEOS[prevIdx]);
-  };
-
-  const goNext = () => {
-    if (!activeVideo) return;
-    const nextIdx = activeVideo.id % LABS_VIDEOS.length;
-    setActiveVideo(LABS_VIDEOS[nextIdx]);
-  };
-
   return (
     <>
-      <SvgSprites />
       <Navbar />
 
       <main className="labs-page">
@@ -84,9 +47,6 @@ export default function LabsBuildsPage() {
               .labs-container {
                 position: relative;
                 z-index: 2;
-                position: relative;
-              }
-              .labs-container {
                 max-width: 1280px;
                 margin: 0 auto;
               }
@@ -148,49 +108,6 @@ export default function LabsBuildsPage() {
                 object-fit: cover;
                 display: block;
               }
-              .labs-card-bar {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                padding: 14px 18px;
-                background: rgba(12, 13, 17, 0.92);
-                border-top: 1px solid rgba(255, 255, 255, 0.08);
-              }
-              .labs-card-left {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-              }
-              .labs-card-num {
-                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-                font-size: 11.5px;
-                font-weight: 600;
-                color: #ff4533;
-                letter-spacing: 0.04em;
-              }
-              .labs-card-title {
-                font-size: 14.5px;
-                font-weight: 500;
-                color: rgba(255, 255, 255, 0.9);
-                letter-spacing: -0.01em;
-              }
-              .labs-expand-icon {
-                width: 28px;
-                height: 28px;
-                border-radius: 8px;
-                background: rgba(255, 255, 255, 0.05);
-                border: 1px solid rgba(255, 255, 255, 0.1);
-                color: rgba(255, 255, 255, 0.65);
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                transition: all 0.2s ease;
-              }
-              .labs-card:hover .labs-expand-icon {
-                background: #ff4533;
-                border-color: #ff4533;
-                color: #ffffff;
-              }
 
               /* Gallery Lightbox Modal */
               .labs-gallery-backdrop {
@@ -246,7 +163,7 @@ export default function LabsBuildsPage() {
                 align-items: center;
                 justify-content: center;
                 cursor: pointer;
-                transition: all 0.16s ease;
+                transition: background 0.16s ease, color 0.16s ease;
               }
               .labs-gallery-close:hover {
                 background: rgba(255, 255, 255, 0.15);
@@ -299,7 +216,7 @@ export default function LabsBuildsPage() {
                 cursor: pointer;
                 backdrop-filter: blur(12px);
                 -webkit-backdrop-filter: blur(12px);
-                transition: all 0.2s ease;
+                transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
                 z-index: 3;
               }
               .labs-gallery-nav:hover {
@@ -313,8 +230,6 @@ export default function LabsBuildsPage() {
               .labs-gallery-nav.next {
                 right: 14px;
               }
-
-              /* Bottom Gallery Filmstrip */
               .labs-gallery-strip-wrap {
                 width: 100%;
                 max-width: 1200px;
@@ -374,7 +289,6 @@ export default function LabsBuildsPage() {
                 font-weight: 600;
                 color: #ffffff;
               }
-
               @media (max-width: 768px) {
                 .labs-page {
                   padding: 92px 16px 64px;
@@ -420,9 +334,9 @@ export default function LabsBuildsPage() {
           }}
         />
 
-        {/* Hero-Style Spinning Orb Behind Top Header */}
         <div
           className="glow-box sec-hero-orb"
+          aria-hidden="true"
           style={{
             top: "-270px",
             bottom: "auto",
@@ -447,30 +361,7 @@ export default function LabsBuildsPage() {
             </p>
           </div>
 
-          <div id="labs-builds-grid" className="labs-grid">
-            {LABS_VIDEOS.map((item) => (
-              <article
-                key={item.id}
-                className="labs-card"
-                onClick={() => setActiveVideo(item)}
-              >
-                <div className="labs-video-wrap">
-                  <video
-                    src={item.src}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="metadata"
-                    controlsList="nodownload"
-                    disablePictureInPicture
-                    onContextMenu={(e) => e.preventDefault()}
-                    className="labs-video"
-                  />
-                </div>
-              </article>
-            ))}
-          </div>
+          <LabsBuildsGallery videos={LABS_VIDEOS} />
 
           <div style={{ display: "flex", justifyContent: "center", marginTop: "56px" }}>
             <p
@@ -487,117 +378,6 @@ export default function LabsBuildsPage() {
           </div>
         </div>
       </main>
-
-      {activeVideo && (
-        <div
-          className="labs-gallery-backdrop"
-          onClick={() => setActiveVideo(null)}
-        >
-          {/* Top Bar */}
-          <div
-            className="labs-gallery-top"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="labs-gallery-meta">
-              <span className="labs-gallery-counter">
-                {activeVideo.code} / {String(LABS_VIDEOS.length).padStart(2, "0")}
-              </span>
-            </div>
-
-            <button
-              type="button"
-              className="labs-gallery-close"
-              onClick={() => setActiveVideo(null)}
-              aria-label="Close gallery"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-            </button>
-          </div>
-
-          {/* Center Video Stage */}
-          <div
-            className="labs-gallery-stage"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="labs-gallery-frame">
-              <button
-                type="button"
-                className="labs-gallery-nav prev"
-                onClick={goPrev}
-                aria-label="Previous project"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="15 18 9 12 15 6" />
-                </svg>
-              </button>
-
-              <video
-                key={activeVideo.src}
-                src={activeVideo.src}
-                autoPlay
-                loop
-                muted
-                controls
-                controlsList="nodownload"
-                disablePictureInPicture
-                onContextMenu={(e) => e.preventDefault()}
-                playsInline
-                className="labs-gallery-video"
-              />
-
-              <button
-                type="button"
-                className="labs-gallery-nav next"
-                onClick={goNext}
-                aria-label="Next project"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="9 18 15 12 9 6" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          {/* Bottom Filmstrip Thumbnail Gallery */}
-          <div
-            className="labs-gallery-strip-wrap"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="labs-gallery-strip">
-              {LABS_VIDEOS.map((item) => {
-                const isActive = item.id === activeVideo.id;
-                return (
-                  <button
-                    key={item.id}
-                    ref={(el) => {
-                      thumbRefs.current[item.id] = el;
-                    }}
-                    type="button"
-                    onClick={() => setActiveVideo(item)}
-                    className={`labs-thumb ${isActive ? "active" : ""}`}
-                    aria-label={`View ${item.title}`}
-                  >
-                    <video
-                      src={item.src}
-                      muted
-                      playsInline
-                      preload="metadata"
-                      controlsList="nodownload"
-                      disablePictureInPicture
-                      onContextMenu={(e) => e.preventDefault()}
-                      className="labs-thumb-video"
-                    />
-                    <span className="labs-thumb-badge">{item.code}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
 
       <Footer />
     </>

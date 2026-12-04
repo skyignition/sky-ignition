@@ -72,8 +72,8 @@ export default function FAQ() {
         </div>
 
         <div className="faq-list">
-          {faqs.map((faq, idx) => (
-            <details className="faq-item" open={faq.open} key={idx}>
+          {faqs.map((faq) => (
+            <details className="faq-item" open={faq.open} key={faq.question}>
               <summary>{faq.question}</summary>
               <p>{faq.answer}</p>
             </details>
@@ -99,7 +99,7 @@ export default function FAQ() {
             }}
           >
             <span>View all 14 FAQs</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="12 5 19 12 12 19" />
             </svg>

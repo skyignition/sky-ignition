@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { SvgSprites, Navbar, Footer } from "@/components";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 export const metadata = {
   title: "Engineering Standards & Security | Sky Ignition Labs",
@@ -153,7 +154,6 @@ export default function SecurityPage() {
 
   return (
     <>
-      <SvgSprites />
       <Navbar />
 
       <main className="editorial-page">
@@ -556,8 +556,8 @@ export default function SecurityPage() {
               When development is treated as an afterthought or outsourced to fragile AI wrappers, your agency is the one left holding the bill when things go wrong.
             </p>
 
-            {risks.map((risk, idx) => (
-              <div key={idx} className="editorial-item">
+            {risks.map((risk) => (
+              <div key={risk.title} className="editorial-item">
                 <h3 className="editorial-h3">{risk.title}</h3>
                 <p><strong>The Pain:</strong> {risk.pain}</p>
                 <p><strong>The Cost to You:</strong> {risk.cost}</p>
@@ -574,9 +574,9 @@ export default function SecurityPage() {
               We build websites, portals, and AI systems with the same security standards used in production enterprise software, without slowing down your delivery.
             </p>
 
-            {standards.map((std, idx) => (
-              <div key={idx} className="editorial-check-item">
-                <span className="editorial-check-icon">✓</span>
+            {standards.map((std) => (
+              <div key={std.title} className="editorial-check-item">
+                <span className="editorial-check-icon" aria-hidden="true">✓</span>
                 <div className="editorial-check-content">
                   <h4>{std.title}</h4>
                   <p>{std.desc}</p>
@@ -596,16 +596,16 @@ export default function SecurityPage() {
               Automated scanners only catch surface-level issues. We run this 15-point manual check before every build we launch, and we&apos;ll run the exact same audit on any live client site, booking flow, or AI agent you want inspected, delivered as a plain-English, white-label report.
             </p>
 
-            {pillars.map((pillar, pIdx) => (
-              <div key={pIdx} className="pillar-section">
+            {pillars.map((pillar) => (
+              <div key={pillar.tag} className="pillar-section">
                 <h2 className="pillar-title">
                   <span className="pillar-prefix">{pillar.tag}:</span>
                   {pillar.title}
                 </h2>
                 <p className="pillar-desc">{pillar.desc}</p>
 
-                {pillar.points.map((pt, ptIdx) => (
-                  <div key={ptIdx} className="point-item">
+                {pillar.points.map((pt) => (
+                  <div key={pt.num} className="point-item">
                     <div className="point-header">
                       <span className="point-num">{pt.num}.</span>
                       {pt.title}

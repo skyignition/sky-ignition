@@ -1,474 +1,26 @@
-"use client";
-
-import { useState, useEffect, useRef } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
+const AestheticsDemoClient = dynamic(() => import("./AestheticsDemoClient"));
+
+export const metadata = {
+  title: "Conversational Booking System Demo | Sky Ignition Labs",
+  description:
+    "Live sandbox of our conversational AI triage and 2-way GoHighLevel booking system for aesthetics clinics and medspas.",
+};
+
 export default function AuraAestheticsDemoPage() {
-  const [messages, setMessages] = useState([
-    {
-      id: "m-1",
-      sender: "bot",
-      time: "Just now",
-      text: "Hello! Welcome to Aura Aesthetics & MedSpa. I'm your clinical intake coordinator. Are you exploring preventative skin wellness, or are you looking for corrective resurfacing / injectable treatments?",
-      options: [
-        { label: "✨ Preventative Skin Wellness", value: "preventative" },
-        { label: "💉 Injectables & Fillers", value: "injectables" },
-        { label: "🔬 Corrective Laser / Resurfacing", value: "corrective_laser" },
-      ],
-    },
-  ]);
-
-  const [inputVal, setInputVal] = useState("");
-  const [isTyping, setIsTyping] = useState(false);
-  const [step, setStep] = useState(1); // 1: goal, 2: past consult history, 3: select time slot, 4: contact details, 5: confirmed
-
-  // Live CRM State for Split-Screen Debugger
-  const [crmData, setCrmData] = useState({
-    lead_id: "lead_aura_9482x",
-    created_at: "2026-03-24T10:14:00.000Z",
-    status: "QUALIFYING_IN_PROGRESS",
-    lead_name: null,
-    phone: null,
-    treatment_interest: null,
-    consultation_history: null,
-    qualification_score: "Evaluating...",
-    lead_tier: "UNRATED",
-    urgency_window: "Within 72 Hours",
-    calendar_sync_status: "AWAITING_SLOT_SELECTION",
-    selected_slot: null,
-    calendar_event_id: null,
-    crm_destination: "GoHighLevel + HIPAA Webhook (Active)",
-    latency_ms: "24ms",
-  });
-
-  const [lastPayloadDiff, setLastPayloadDiff] = useState("lead_id, status");
-
-  const [selectedSlot, setSelectedSlot] = useState(null);
-  const [contactName, setContactName] = useState("");
-  const [contactPhone, setContactPhone] = useState("");
-  const [bookingConfirmed, setBookingConfirmed] = useState(false);
-
-  // Dummy confirmation call state
-  const [callPhase, setCallPhase] = useState("idle"); // "idle" | "ringing" | "connected" | "ended"
-  const [callSeconds, setCallSeconds] = useState(0);
-  const [callScript, setCallScript] = useState("");
-  const ringTimerRef = useRef(null);
-  const ringIntervalRef = useRef(null);
-  const callTimerRef = useRef(null);
-  const audioCtxRef = useRef(null);
-
-  const messagesBoxRef = useRef(null);
-
-  const scrollToBottom = () => {
-    const el = messagesBoxRef.current;
-    if (el) {
-      el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
-    }
-  };
-
-  useEffect(() => {
-    scrollToBottom();
-  }, [messages, isTyping]);
-
-  useEffect(() => {
-    setCrmData((prev) => ({
-      ...prev,
-      created_at: new Date().toISOString(),
-    }));
-  }, []);
-
-  // Stop ringtone & speech helper
-  const stopDummyCall = (nextPhase = "idle") => {
-    if (ringTimerRef.current) {
-      clearTimeout(ringTimerRef.current);
-      ringTimerRef.current = null;
-    }
-    if (ringIntervalRef.current) {
-      clearInterval(ringIntervalRef.current);
-      ringIntervalRef.current = null;
-    }
-    if (callTimerRef.current) {
-      clearInterval(callTimerRef.current);
-      callTimerRef.current = null;
-    }
-    if (audioCtxRef.current) {
-      try {
-        audioCtxRef.current.close();
-      } catch { }
-      audioCtxRef.current = null;
-    }
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
-    setCallPhase(nextPhase);
-  };
-
-  // Synthesize a realistic dual-tone phone ring burst (440Hz + 480Hz)
-  const playRingBurst = () => {
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      if (!audioCtxRef.current || audioCtxRef.current.state === "closed") {
-        audioCtxRef.current = new AudioCtx();
-      }
-      const ctx = audioCtxRef.current;
-      if (ctx.state === "suspended") ctx.resume();
-
-      const now = ctx.currentTime;
-      const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.06, now + 0.04);
-      gain.gain.setValueAtTime(0.06, now + 0.85);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.92);
-      gain.connect(ctx.destination);
-
-      [440, 480].forEach((freq) => {
-        const osc = ctx.createOscillator();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now);
-        osc.connect(gain);
-        osc.start(now);
-        osc.stop(now + 0.95);
-      });
-    } catch { }
-  };
-
-  const pickBestVoice = () => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return null;
-    const all = window.speechSynthesis.getVoices();
-    const preferred = [
-      "Google US English",
-      "Microsoft Aria Online (Natural)",
-      "Microsoft Jenny Online (Natural)",
-      "Samantha",
-      "Daniel",
-    ];
-    for (const name of preferred) {
-      const found = all.find((v) => v.name.includes(name));
-      if (found) return found;
-    }
-    return all.find((v) => v.lang && v.lang.startsWith("en")) || all[0] || null;
-  };
-
-  const connectDummyCall = (scriptText) => {
-    if (ringTimerRef.current) {
-      clearTimeout(ringTimerRef.current);
-      ringTimerRef.current = null;
-    }
-    if (ringIntervalRef.current) {
-      clearInterval(ringIntervalRef.current);
-      ringIntervalRef.current = null;
-    }
-    if (audioCtxRef.current) {
-      try {
-        audioCtxRef.current.close();
-      } catch { }
-      audioCtxRef.current = null;
-    }
-
-    setCallPhase("connected");
-    setCallSeconds(0);
-    callTimerRef.current = setInterval(() => {
-      setCallSeconds((s) => s + 1);
-    }, 1000);
-
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(scriptText);
-      const voice = pickBestVoice();
-      if (voice) utterance.voice = voice;
-      utterance.rate = 1.03;
-      utterance.pitch = 1.0;
-      utterance.onend = () => {
-        if (callTimerRef.current) {
-          clearInterval(callTimerRef.current);
-          callTimerRef.current = null;
-        }
-        setCallPhase("ended");
-      };
-      utterance.onerror = () => {
-        if (callTimerRef.current) {
-          clearInterval(callTimerRef.current);
-          callTimerRef.current = null;
-        }
-        setCallPhase("ended");
-      };
-      window.speechSynthesis.speak(utterance);
-    }
-  };
-
-  const startDummyConfirmationCall = (name, treatment, slot) => {
-    stopDummyCall("ringing");
-    const script = `Hello ${name}. This is Aesthetics and Clinic calling to confirm your ${treatment || "aesthetic consultation"} appointment on ${slot?.day || "your selected day"} at ${slot?.time || "your selected time"} with ${slot?.provider || "Dr. Aris"}. Your calendar invite has been synced. We look forward to seeing you. Goodbye!`;
-    setCallScript(script);
-
-    playRingBurst();
-    ringIntervalRef.current = setInterval(playRingBurst, 1400);
-    ringTimerRef.current = setTimeout(() => {
-      connectDummyCall(script);
-    }, 2600);
-  };
-
-  useEffect(() => {
-    const onVisibility = () => {
-      if (document.hidden) stopDummyCall("idle");
-    };
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      document.removeEventListener("visibilitychange", onVisibility);
-      stopDummyCall("idle");
-    };
-  }, []);
-
-  // Handle Option selection
-  const handleSelectOption = (option) => {
-    if (step === 1) {
-      // User picked treatment goal
-      const userMsg = {
-        id: `u-${Date.now()}`,
-        sender: "user",
-        time: "Just now",
-        text: option.label,
-      };
-      setMessages((prev) => [...prev, userMsg]);
-      setIsTyping(true);
-
-      setCrmData((prev) => ({
-        ...prev,
-        status: "INTAKE_STAGE_1_COMPLETE",
-        treatment_interest: option.label.replace(/^[^\w]+/, "").trim(),
-        qualification_score: "78 / 100 (High-Ticket Candidate)",
-        lead_tier: "TIER_A_AESTHETICS",
-      }));
-      setLastPayloadDiff("treatment_interest, qualification_score, lead_tier");
-
-      setTimeout(() => {
-        setIsTyping(false);
-        setStep(2);
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: `b-${Date.now()}`,
-            sender: "bot",
-            time: "Just now",
-            text: "Got it! That helps our clinical team tailor the protocol. Have you had a private aesthetic consultation or treatment with us in the past 6 months?",
-            options: [
-              { label: "No, this is my first time visiting", value: "new_client" },
-              { label: "Yes, returning patient (under 6 mos)", value: "returning_recent" },
-              { label: "Yes, but it's been over a year", value: "returning_lapsed" },
-            ],
-          },
-        ]);
-      }, 700);
-    } else if (step === 2) {
-      // User picked consult history
-      const userMsg = {
-        id: `u-${Date.now()}`,
-        sender: "user",
-        time: "Just now",
-        text: option.label,
-      };
-      setMessages((prev) => [...prev, userMsg]);
-      setIsTyping(true);
-
-      setCrmData((prev) => ({
-        ...prev,
-        status: "QUALIFIED_READY_TO_BOOK",
-        consultation_history: option.label,
-        qualification_score: "94 / 100 (Instant Triage Priority)",
-        calendar_sync_status: "LIVE_SLOTS_PULLED",
-      }));
-      setLastPayloadDiff("consultation_history, qualification_score, calendar_sync_status");
-
-      setTimeout(() => {
-        setIsTyping(false);
-        setStep(3);
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: `b-${Date.now()}`,
-            sender: "bot",
-            time: "Just now",
-            text: "Perfect. I just queried Dr. Aris's live clinical calendar. Here are the 3 priority evaluation slots available this week, pick whichever works best for you:",
-            isSlots: true,
-            slots: [
-              { id: "slot-1", day: "Tomorrow (Tuesday)", time: "10:30 AM EST", provider: "Dr. Aris (Suite 3)" },
-              { id: "slot-2", day: "Wednesday", time: "2:15 PM EST", provider: "Dr. Aris (Suite 3)" },
-              { id: "slot-3", day: "Thursday", time: "4:00 PM EST", provider: "Dr. Aris (Suite 3)" },
-            ],
-          },
-        ]);
-      }, 750);
-    }
-  };
-
-  // Handle Slot Click
-  const handleSlotPick = (slot) => {
-    setSelectedSlot(slot);
-    setStep(4);
-
-    const userMsg = {
-      id: `u-${Date.now()}`,
-      sender: "user",
-      time: "Just now",
-      text: `Selected: ${slot.day} at ${slot.time}`,
-    };
-    setMessages((prev) => [...prev, userMsg]);
-    setIsTyping(true);
-
-    const eventId = `cal_evt_${Math.random().toString(36).substring(2, 9)}`;
-    setCrmData((prev) => ({
-      ...prev,
-      selected_slot: `${slot.day} - ${slot.time}`,
-      calendar_event_id: eventId,
-      calendar_sync_status: "SLOT_HELD_10_MIN_RESERVATION",
-    }));
-    setLastPayloadDiff("selected_slot, calendar_event_id, calendar_sync_status");
-
-    setTimeout(() => {
-      setIsTyping(false);
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: `b-${Date.now()}`,
-          sender: "bot",
-          time: "Just now",
-          text: `Awesome, that slot is reserved for 10 minutes. What's the best full name and mobile number to dispatch the instant calendar invite and SMS confirmation to?`,
-          isContactForm: true,
-        },
-      ]);
-    }, 650);
-  };
-
-  // Submit Contact Form
-  const handleConfirmBooking = (e) => {
-    e.preventDefault();
-    if (!contactName.trim() || !contactPhone.trim()) return;
-
-    setBookingConfirmed(true);
-    setStep(5);
-
-    const userMsg = {
-      id: `u-${Date.now()}`,
-      sender: "user",
-      time: "Just now",
-      text: `${contactName} (${contactPhone})`,
-    };
-    setMessages((prev) => [...prev, userMsg]);
-    setIsTyping(true);
-
-    const confirmedEventId = crmData.calendar_event_id || `cal_evt_${Math.random().toString(36).substring(2, 9)}`;
-    setCrmData((prev) => ({
-      ...prev,
-      status: "APPOINTMENT_CONFIRMED_GHL_SYNCED",
-      lead_name: contactName,
-      phone: contactPhone,
-      calendar_event_id: confirmedEventId,
-      calendar_sync_status: "SYNCED_2WAY_CALENDAR_ACTIVE",
-      qualification_score: "98 / 100 (Booked Patient)",
-    }));
-    setLastPayloadDiff("status, lead_name, phone, calendar_sync_status, qualification_score");
-
-    setTimeout(() => {
-      setIsTyping(false);
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: `b-${Date.now()}`,
-          sender: "bot",
-          time: "Just now",
-          text: `🎉 You're all set, ${contactName}! Your appointment with Dr. Aris is confirmed for ${selectedSlot?.day} at ${selectedSlot?.time}. An SMS confirmation has been dispatched with digital clinic intake instructions.`,
-          isSuccessCard: true,
-        },
-      ]);
-      startDummyConfirmationCall(
-        contactName,
-        crmData.treatment_interest,
-        selectedSlot
-      );
-    }, 800);
-  };
-
-  // Freeform user text input
-  const handleCustomSend = (e) => {
-    e.preventDefault();
-    if (!inputVal.trim()) return;
-
-    const userText = inputVal.trim();
-    setInputVal("");
-    setMessages((prev) => [
-      ...prev,
-      { id: `u-${Date.now()}`, sender: "user", time: "Just now", text: userText },
-    ]);
-    setIsTyping(true);
-
-    setTimeout(() => {
-      setIsTyping(false);
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: `b-${Date.now()}`,
-          sender: "bot",
-          time: "Just now",
-          text: "I've logged that clinical note directly into your triage profile. Please select an option above or pick a time slot below to lock in your consultation.",
-        },
-      ]);
-    }, 600);
-  };
-
-  // Reset Demo Function
-  const handleReset = () => {
-    stopDummyCall("idle");
-    setStep(1);
-    setSelectedSlot(null);
-    setContactName("");
-    setContactPhone("");
-    setBookingConfirmed(false);
-    setIsTyping(false);
-    setCrmData({
-      lead_id: `lead_aura_${Math.floor(1000 + Math.random() * 9000)}x`,
-      created_at: new Date().toISOString(),
-      status: "QUALIFYING_IN_PROGRESS",
-      lead_name: null,
-      phone: null,
-      treatment_interest: null,
-      consultation_history: null,
-      qualification_score: "Evaluating...",
-      lead_tier: "UNRATED",
-      urgency_window: "Within 72 Hours",
-      calendar_sync_status: "AWAITING_SLOT_SELECTION",
-      selected_slot: null,
-      calendar_event_id: null,
-      crm_destination: "GoHighLevel + HIPAA Webhook (Active)",
-      latency_ms: "24ms",
-    });
-    setLastPayloadDiff("lead_id, status");
-    setMessages([
-      {
-        id: "m-1",
-        sender: "bot",
-        time: "Just now",
-        text: "Hello! Welcome to Aura Aesthetics & MedSpa. I'm your clinical intake coordinator. Are you exploring preventative skin wellness, or are you looking for corrective resurfacing / injectable treatments?",
-        options: [
-          { label: "✨ Preventative Skin Wellness", value: "preventative" },
-          { label: "💉 Injectables & Fillers", value: "injectables" },
-          { label: "🔬 Corrective Laser / Resurfacing", value: "corrective_laser" },
-        ],
-      },
-    ]);
-  };
-
   return (
     <>
       <Navbar />
 
-      <main className="demo-page-wrap">
+      <main className="ac-page-wrap">
         <style
           dangerouslySetInnerHTML={{
             __html: `
-            .demo-page-wrap {
+            .ac-page-wrap {
               min-height: 100vh;
               background-color: #0B0B0D;
               background-image:
@@ -482,12 +34,12 @@ export default function AuraAestheticsDemoPage() {
               position: relative;
               overflow-x: hidden;
             }
-            .demo-hero-banner {
+            .ac-hero-banner {
               max-width: 1260px;
               margin: 0 auto 36px;
               padding: 0 24px;
             }
-            .demo-breadcrumb {
+            .ac-breadcrumb {
               display: inline-flex;
               align-items: center;
               gap: 8px;
@@ -498,44 +50,11 @@ export default function AuraAestheticsDemoPage() {
               text-transform: uppercase;
               letter-spacing: 0.05em;
             }
-            .demo-breadcrumb a {
+            .ac-breadcrumb a {
               color: #38bdf8 !important;
               text-decoration: none;
             }
-            .demo-badge-row {
-              display: flex;
-              align-items: center;
-              gap: 12px;
-              flex-wrap: wrap;
-              margin-bottom: 14px;
-            }
-            .agency-pill {
-              display: inline-flex;
-              align-items: center;
-              gap: 6px;
-              background: rgba(255, 69, 51, 0.12);
-              border: 1px solid rgba(255, 69, 51, 0.35);
-              color: #ff5f4e;
-              font-size: 12px;
-              font-weight: 600;
-              padding: 5px 12px;
-              border-radius: 999px;
-              text-transform: uppercase;
-              letter-spacing: 0.04em;
-            }
-            .tech-pill {
-              display: inline-flex;
-              align-items: center;
-              gap: 6px;
-              background: rgba(56, 189, 248, 0.1);
-              border: 1px solid rgba(56, 189, 248, 0.3);
-              color: #38bdf8;
-              font-size: 12px;
-              font-weight: 600;
-              padding: 5px 12px;
-              border-radius: 999px;
-            }
-            .demo-title {
+            .ac-title {
               font-size: clamp(28px, 4vw, 44px);
               font-weight: 700;
               line-height: 1.15;
@@ -543,7 +62,7 @@ export default function AuraAestheticsDemoPage() {
               margin: 0 0 14px 0;
               text-align: left;
             }
-            .demo-subtext {
+            .ac-subtext {
               font-size: 16px;
               line-height: 1.6;
               color: rgba(255, 255, 255, 0.68);
@@ -653,7 +172,7 @@ export default function AuraAestheticsDemoPage() {
               font-size: 11.5px;
               font-family: monospace;
               cursor: pointer;
-              transition: all 0.2s ease;
+              transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
             }
             .chat-reset-btn:hover {
               background: rgba(255, 69, 51, 0.15);
@@ -668,6 +187,8 @@ export default function AuraAestheticsDemoPage() {
               display: flex;
               flex-direction: column;
               gap: 14px;
+              scrollbar-width: thin;
+              scrollbar-color: #27272F #0B0B0D;
             }
             .msg-row {
               display: flex;
@@ -706,7 +227,6 @@ export default function AuraAestheticsDemoPage() {
               box-shadow: 0 4px 16px rgba(255, 69, 51, 0.3);
             }
 
-            /* Option Pills in Chat */
             .chat-options-group {
               display: flex;
               flex-direction: column;
@@ -723,7 +243,7 @@ export default function AuraAestheticsDemoPage() {
               font-weight: 500;
               text-align: left;
               cursor: pointer;
-              transition: all 0.2s ease;
+              transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
               display: flex;
               align-items: center;
               justify-content: space-between;
@@ -734,7 +254,6 @@ export default function AuraAestheticsDemoPage() {
               transform: translateX(4px);
             }
 
-            /* Interactive Time-Slot Chips */
             .slots-card-wrap {
               display: flex;
               flex-direction: column;
@@ -742,12 +261,15 @@ export default function AuraAestheticsDemoPage() {
               margin-top: 10px;
             }
             .slot-chip {
+              width: 100%;
+              text-align: left;
+              font-family: inherit;
               background: rgba(56, 189, 248, 0.06);
               border: 1px solid rgba(56, 189, 248, 0.25);
               padding: 10px 14px;
               border-radius: 10px;
               cursor: pointer;
-              transition: all 0.2s ease;
+              transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
               display: flex;
               align-items: center;
               justify-content: space-between;
@@ -781,7 +303,6 @@ export default function AuraAestheticsDemoPage() {
               border-radius: 6px;
             }
 
-            /* Inline Contact Form inside Chat */
             .inline-booking-form {
               margin-top: 12px;
               background: rgba(0, 0, 0, 0.4);
@@ -814,13 +335,12 @@ export default function AuraAestheticsDemoPage() {
               font-weight: 600;
               font-size: 13px;
               cursor: pointer;
-              transition: all 0.2s ease;
+              transition: background-color 0.2s ease;
             }
             .inline-confirm-btn:hover {
               background: #ff5f4e;
             }
 
-            /* Success Card in Chat */
             .success-card {
               margin-top: 10px;
               background: rgba(34, 197, 94, 0.08);
@@ -845,7 +365,6 @@ export default function AuraAestheticsDemoPage() {
               line-height: 1.4;
             }
 
-            /* Typing indicator */
             .typing-indicator {
               display: flex;
               align-items: center;
@@ -939,29 +458,6 @@ export default function AuraAestheticsDemoPage() {
               color: rgba(255, 255, 255, 0.9);
               text-transform: uppercase;
             }
-            .crm-sync-tag {
-              display: inline-flex;
-              align-items: center;
-              gap: 5px;
-              background: rgba(34, 197, 94, 0.12);
-              border: 1px solid rgba(34, 197, 94, 0.3);
-              color: #22c55e;
-              font-family: monospace;
-              font-size: 10.5px;
-              padding: 3px 8px;
-              border-radius: 6px;
-            }
-            .crm-sync-dot {
-              width: 6px;
-              height: 6px;
-              border-radius: 50%;
-              background: #22c55e;
-              animation: blink 1.2s infinite;
-            }
-            @keyframes blink {
-              0%, 100% { opacity: 1; }
-              50% { opacity: 0.3; }
-            }
 
             .crm-metrics-strip {
               display: grid;
@@ -999,10 +495,6 @@ export default function AuraAestheticsDemoPage() {
               scrollbar-width: thin;
               scrollbar-color: #27272F #0B0B0D;
             }
-            .chat-sim-messages {
-              scrollbar-width: thin;
-              scrollbar-color: #27272F #0B0B0D;
-            }
             .chat-sim-messages::-webkit-scrollbar,
             .crm-json-body::-webkit-scrollbar {
               width: 5px;
@@ -1030,80 +522,6 @@ export default function AuraAestheticsDemoPage() {
             }
             .json-null {
               color: #f87171;
-            }
-            .json-highlight {
-              background: rgba(255, 69, 51, 0.16);
-              padding: 2px 4px;
-              border-radius: 4px;
-              border-left: 2px solid #ff4533;
-            }
-
-            .crm-footer-notice {
-              padding: 12px 18px;
-              background: #0f0f14;
-              border-top: 1px solid rgba(255, 255, 255, 0.08);
-              display: flex;
-              align-items: center;
-              justify-content: space-between;
-              font-size: 11.5px;
-              color: rgba(255, 255, 255, 0.6);
-            }
-            .crm-footer-notice strong {
-              color: #ff4533;
-            }
-
-            /* Explanatory Selling Points Underneath */
-            .demo-agency-pitch-grid {
-              max-width: 1260px;
-              margin: 48px auto 0;
-              padding: 0 24px;
-              display: grid;
-              grid-template-columns: repeat(3, 1fr);
-              gap: 22px;
-            }
-            @media (max-width: 860px) {
-              .demo-agency-pitch-grid {
-                grid-template-columns: 1fr;
-              }
-            }
-            .pitch-card {
-              background: #0b0b0e;
-              border: 1px solid rgba(255, 255, 255, 0.09);
-              border-radius: 16px;
-              padding: 24px;
-              display: flex;
-              flex-direction: column;
-              gap: 12px;
-            }
-            .pitch-icon {
-              width: 36px;
-              height: 36px;
-              border-radius: 10px;
-              background: rgba(255, 69, 51, 0.14);
-              color: #ff4533;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              font-size: 17px;
-            }
-            .pitch-card h3 {
-              font-size: 17px;
-              font-weight: 600;
-              margin: 0;
-              color: #ffffff;
-            }
-            .pitch-card p {
-              font-size: 13.5px;
-              line-height: 1.55;
-              color: rgba(255, 255, 255, 0.65);
-              margin: 0;
-            }
-            .pitch-card .pitch-metric {
-              margin-top: auto;
-              font-family: monospace;
-              font-size: 11.5px;
-              color: #38bdf8;
-              font-weight: 600;
             }
 
             /* Simulated Confirmation Call Card */
@@ -1135,6 +553,7 @@ export default function AuraAestheticsDemoPage() {
               gap: 10px;
             }
             .sim-call-icon {
+              position: relative;
               width: 36px;
               height: 36px;
               border-radius: 50%;
@@ -1146,12 +565,18 @@ export default function AuraAestheticsDemoPage() {
               justify-content: center;
               flex-shrink: 0;
             }
-            .sim-call-icon.ringing {
-              animation: callPulse 1s infinite;
+            .sim-call-icon.ringing::after {
+              content: "";
+              position: absolute;
+              inset: -2px;
+              border-radius: 50%;
+              border: 2px solid rgba(56, 189, 248, 0.55);
+              animation: callPulse 1s ease-out infinite;
+              pointer-events: none;
             }
             @keyframes callPulse {
-              0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.45); }
-              50% { box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
+              0% { transform: scale(1); opacity: 0.7; }
+              100% { transform: scale(1.45); opacity: 0; }
             }
             .sim-call-name {
               font-size: 13.5px;
@@ -1191,7 +616,7 @@ export default function AuraAestheticsDemoPage() {
               border: 1px solid rgba(255, 255, 255, 0.12);
               background: rgba(255, 255, 255, 0.05);
               color: #ffffff;
-              transition: all 0.15s ease;
+              transition: background-color 0.15s ease, border-color 0.15s ease;
             }
             .sim-call-btn.primary {
               background: #38bdf8;
@@ -1207,9 +632,8 @@ export default function AuraAestheticsDemoPage() {
           }}
         />
 
-        {/* Hero Banner Header */}
-        <div className="demo-hero-banner">
-          <div className="demo-breadcrumb">
+        <div className="ac-hero-banner">
+          <div className="ac-breadcrumb">
             <Link href="/">Home</Link>
             <span>/</span>
             <Link href="/#sandbox">Sandbox</Link>
@@ -1217,11 +641,11 @@ export default function AuraAestheticsDemoPage() {
             <span style={{ color: "#ffffff" }}>Live Demo 03: AI Triage &amp; Booking</span>
           </div>
 
-          <h1 className="demo-title">
+          <h1 className="ac-title">
             Conversational <span style={{ color: "#38bdf8" }}>Booking System</span>
           </h1>
 
-          <p className="demo-subtext">
+          <p className="ac-subtext">
             <strong>Live Sandbox:</strong> Test the booking chat on the left and watch the live CRM payload build on the right.
           </p>
 
@@ -1230,290 +654,8 @@ export default function AuraAestheticsDemoPage() {
           </div>
         </div>
 
-        {/* Live Interactive Split Screen */}
-        <div className="demo-split-stage">
-          {/* Left Side: Chat Window */}
-          <div className="chat-sim-container">
-            <div className="chat-sim-header">
-              <div className="chat-clinic-info">
-                <div className="clinic-avatar">A</div>
-                <div className="clinic-text">
-                  <h4>Aura Aesthetics &amp; MedSpa</h4>
-                  <div className="clinic-status">
-                    <span className="clinic-dot" />
-                    <span>Live Clinical Intake AI • Online</span>
-                  </div>
-                </div>
-              </div>
-              <div className="chat-header-actions">
-                <button
-                  type="button"
-                  className="chat-reset-btn"
-                  onClick={handleReset}
-                  title="Reset demo back to beginning"
-                >
-                  ↻ Reset Demo
-                </button>
-              </div>
-            </div>
-
-            <div ref={messagesBoxRef} className="chat-sim-messages">
-              {messages.map((m) => (
-                <div key={m.id} className={`msg-row ${m.sender}`}>
-                  <span className="msg-meta">
-                    {m.sender === "bot" ? "Clinical Coordinator" : "Visitor"} • {m.time}
-                  </span>
-                  <div className="msg-bubble">{m.text}</div>
-
-                  {/* Multi-Choice Option Buttons */}
-                  {m.options && step <= 2 && (
-                    <div className="chat-options-group">
-                      {m.options.map((opt, i) => (
-                        <button
-                          key={i}
-                          type="button"
-                          className="chat-option-btn"
-                          onClick={() => handleSelectOption(opt)}
-                        >
-                          <span>{opt.label}</span>
-                          <span style={{ color: "#ff4533" }}>→</span>
-                        </button>
-                      ))}
-                    </div>
-                  )}
-
-                  {/* Interactive Time-Slot Chips */}
-                  {m.isSlots && !selectedSlot && (
-                    <div className="slots-card-wrap">
-                      {m.slots.map((s) => (
-                        <div
-                          key={s.id}
-                          className="slot-chip"
-                          onClick={() => handleSlotPick(s)}
-                        >
-                          <div className="slot-left">
-                            <span className="slot-day">{s.day}</span>
-                            <span className="slot-provider">{s.provider}</span>
-                          </div>
-                          <span className="slot-time-badge">{s.time}</span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  {/* Contact Form */}
-                  {m.isContactForm && !bookingConfirmed && (
-                    <form onSubmit={handleConfirmBooking} className="inline-booking-form">
-                      <input
-                        type="text"
-                        placeholder="Your Full Name (e.g. Sarah Jenkins)"
-                        value={contactName}
-                        maxLength={50}
-                        onChange={(e) => setContactName(e.target.value.slice(0, 50))}
-                        required
-                      />
-                      <input
-                        type="tel"
-                        placeholder="Mobile Phone (for SMS calendar invite)"
-                        value={contactPhone}
-                        onChange={(e) => setContactPhone(e.target.value)}
-                        required
-                      />
-                      <button type="submit" className="inline-confirm-btn">
-                        Lock In Appointment &amp; Sync to Calendar →
-                      </button>
-                    </form>
-                  )}
-
-                  {/* Success Confirmation Card */}
-                  {m.isSuccessCard && (
-                    <div className="success-card">
-                      <div className="success-title">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                          <polyline points="20 6 9 17 4 12" />
-                        </svg>
-                        <span>Calendar Synced • 2-Way GHL Sync Complete</span>
-                      </div>
-                      <div className="success-sub">
-                        Event ID <strong>{crmData.calendar_event_id}</strong> pushed to Dr. Aris's active scheduling buffer.
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ))}
-
-              {isTyping && (
-                <div className="typing-indicator">
-                  <div className="typing-dot" />
-                  <div className="typing-dot" />
-                  <div className="typing-dot" />
-                </div>
-              )}
-
-            </div>
-
-            <form onSubmit={handleCustomSend} className="chat-sim-input-row">
-              <input
-                type="text"
-                className="chat-sim-input"
-                placeholder="Type a clinical question or reply..."
-                value={inputVal}
-                onChange={(e) => setInputVal(e.target.value)}
-              />
-              <button type="submit" className="chat-sim-send-btn">
-                Send
-              </button>
-            </form>
-          </div>
-
-          {/* Right Side: Split-Screen CRM Debugger */}
-          <div className="crm-debugger-container">
-            <div className="crm-debugger-header">
-              <div className="crm-header-left">
-                <div className="crm-window-dots">
-                  <span className="crm-wdot" style={{ background: "#ff5f56" }} />
-                  <span className="crm-wdot" style={{ background: "#ffbd2e" }} />
-                  <span className="crm-wdot" style={{ background: "#27c93f" }} />
-                </div>
-                <span className="crm-title">Split-Screen CRM Telemetry &amp; Sync</span>
-              </div>
-            </div>
-
-            <div className="crm-metrics-strip">
-              <div className="crm-metric-col">
-                <span className="crm-m-label">Qualification Score</span>
-                <span className="crm-m-value" style={{ color: "#22c55e" }}>
-                  {crmData.qualification_score}
-                </span>
-              </div>
-              <div className="crm-metric-col">
-                <span className="crm-m-label">Lead Tier</span>
-                <span className="crm-m-value" style={{ color: "#38bdf8" }}>
-                  {crmData.lead_tier}
-                </span>
-              </div>
-              <div className="crm-metric-col">
-                <span className="crm-m-label">Updated Fields</span>
-                <span className="crm-m-value" style={{ color: "#ff4533", fontSize: "11px", fontFamily: "monospace" }}>
-                  {lastPayloadDiff}
-                </span>
-              </div>
-            </div>
-
-            <div className="crm-json-body">
-              <pre style={{ margin: 0 }}>
-                {`{\n`}
-                {`  `}<span className="json-key">"system_event"</span>: <span className="json-string">"CRM_REALTIME_INGEST"</span>,{`\n`}
-                {`  `}<span className="json-key">"lead_id"</span>: <span className="json-string">"{crmData.lead_id}"</span>,{`\n`}
-                {`  `}<span className="json-key">"created_at"</span>: <span className="json-string">"{crmData.created_at}"</span>,{`\n`}
-                {`  `}<span className="json-key">"status"</span>: <span className="json-string" style={{ color: crmData.status.includes("CONFIRMED") ? "#34d399" : "#ffbd2e" }}>"{crmData.status}"</span>,{`\n`}
-                {`  `}<span className="json-key">"lead_name"</span>: {crmData.lead_name ? <span className="json-string">"{crmData.lead_name}"</span> : <span className="json-null">null</span>},{`\n`}
-                {`  `}<span className="json-key">"phone"</span>: {crmData.phone ? <span className="json-string">"{crmData.phone}"</span> : <span className="json-null">null</span>},{`\n`}
-                {`  `}<span className="json-key">"treatment_interest"</span>: {crmData.treatment_interest ? <span className="json-string">"{crmData.treatment_interest}"</span> : <span className="json-null">null</span>},{`\n`}
-                {`  `}<span className="json-key">"consultation_history"</span>: {crmData.consultation_history ? <span className="json-string">"{crmData.consultation_history}"</span> : <span className="json-null">null</span>},{`\n`}
-                {`  `}<span className="json-key">"qualification_score"</span>: <span className="json-string">"{crmData.qualification_score}"</span>,{`\n`}
-                {`  `}<span className="json-key">"lead_tier"</span>: <span className="json-string">"{crmData.lead_tier}"</span>,{`\n`}
-                {`  `}<span className="json-key">"calendar_sync_status"</span>: <span className="json-string">"{crmData.calendar_sync_status}"</span>,{`\n`}
-                {`  `}<span className="json-key">"selected_slot"</span>: {crmData.selected_slot ? <span className="json-string">"{crmData.selected_slot}"</span> : <span className="json-null">null</span>},{`\n`}
-                {`  `}<span className="json-key">"calendar_event_id"</span>: {crmData.calendar_event_id ? <span className="json-string">"{crmData.calendar_event_id}"</span> : <span className="json-null">null</span>},{`\n`}
-                {`  `}<span className="json-key">"crm_destination"</span>: <span className="json-string">"{crmData.crm_destination}"</span>,{`\n`}
-                {`  `}<span className="json-key">"zero_click_booking"</span>: <span style={{ color: "#38bdf8" }}>true</span>{`\n`}
-                {`}`}
-              </pre>
-            </div>
-
-          </div>
-        </div>
-
+        <AestheticsDemoClient />
       </main>
-
-      {/* Simulated Outbound Confirmation Call */}
-      {callPhase !== "idle" && (
-        <div className="sim-call-card" role="dialog" aria-label="Simulated Confirmation Call">
-          <div className="sim-call-top">
-            <div className="sim-call-id">
-              <div className={`sim-call-icon ${callPhase === "ringing" ? "ringing" : ""}`}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg>
-              </div>
-              <div>
-                <div className="sim-call-name">Aesthetics &amp; Clinic AI</div>
-                <div className="sim-call-sub">
-                  {callPhase === "ringing"
-                    ? `Ringing ${contactPhone}...`
-                    : callPhase === "connected"
-                      ? "Connected • Reading Confirmation"
-                      : "Confirmation Call Completed"}
-                </div>
-              </div>
-            </div>
-            {callPhase === "connected" && (
-              <span className="sim-call-timer">
-                00:{String(callSeconds).padStart(2, "0")}
-              </span>
-            )}
-          </div>
-
-          {callPhase === "connected" && callScript && (
-            <div className="sim-call-caption">{callScript}</div>
-          )}
-
-          <div className="sim-call-actions">
-            {callPhase === "ringing" && (
-              <>
-                <button
-                  type="button"
-                  className="sim-call-btn primary"
-                  onClick={() => connectDummyCall(callScript)}
-                >
-                  Answer Now
-                </button>
-                <button
-                  type="button"
-                  className="sim-call-btn danger"
-                  onClick={() => stopDummyCall("idle")}
-                >
-                  Decline
-                </button>
-              </>
-            )}
-            {callPhase === "connected" && (
-              <button
-                type="button"
-                className="sim-call-btn danger"
-                onClick={() => stopDummyCall("ended")}
-              >
-                End Call
-              </button>
-            )}
-            {callPhase === "ended" && (
-              <>
-                <button
-                  type="button"
-                  className="sim-call-btn primary"
-                  onClick={() =>
-                    startDummyConfirmationCall(
-                      contactName,
-                      crmData.treatment_interest,
-                      selectedSlot
-                    )
-                  }
-                >
-                  Replay Call
-                </button>
-                <button
-                  type="button"
-                  className="sim-call-btn"
-                  onClick={() => stopDummyCall("idle")}
-                >
-                  Dismiss
-                </button>
-              </>
-            )}
-          </div>
-        </div>
-      )}
 
       <Footer />
     </>

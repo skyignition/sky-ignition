@@ -1,7 +1,6 @@
-"use client";
+import dynamic from "next/dynamic";
 
-import { useState, useEffect, useCallback, useRef } from "react";
-import Link from "next/link";
+const PortfolioCarousel = dynamic(() => import("./PortfolioCarousel"));
 
 const PORTFOLIO_SLIDES = [
   {
@@ -127,96 +126,7 @@ const PORTFOLIO_SLIDES = [
   },
 ];
 
-function getCircularOffset(index, activeIndex, total) {
-  let diff = index - activeIndex;
-  if (diff > total / 2) diff -= total;
-  if (diff < -total / 2) diff += total;
-  return diff;
-}
-
 export default function PortfolioCaseStudies() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const touchStartX = useRef(null);
-  const total = PORTFOLIO_SLIDES.length;
-
-  const handlePrev = useCallback(() => {
-    setActiveIndex((prev) => (prev === 0 ? total - 1 : prev - 1));
-  }, [total]);
-
-  const handleNext = useCallback(() => {
-    setActiveIndex((prev) => (prev === total - 1 ? 0 : prev + 1));
-  }, [total]);
-
-  const handleTouchStart = (e) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-
-  const handleTouchEnd = (e) => {
-    if (touchStartX.current === null) return;
-    const diff = e.changedTouches[0].clientX - touchStartX.current;
-    if (Math.abs(diff) > 36) {
-      if (diff > 0) handlePrev();
-      else handleNext();
-    }
-    touchStartX.current = null;
-  };
-
-  useEffect(() => {
-    const onKeyDown = (e) => {
-      if (e.key === "ArrowLeft") handlePrev();
-      if (e.key === "ArrowRight") handleNext();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [handlePrev, handleNext]);
-
-  const current = PORTFOLIO_SLIDES[activeIndex];
-
-  const getStackStyle = (offset) => {
-    const abs = Math.abs(offset);
-
-    if (abs === 0) {
-      return {
-        transform: "translate3d(0%, 0px, 0px) rotate(0deg) scale(1)",
-        opacity: 1,
-        filter: "brightness(1)",
-        zIndex: 20,
-        pointerEvents: "auto",
-      };
-    }
-
-    if (abs === 1) {
-      const dir = offset > 0 ? 1 : -1;
-      return {
-        transform: `translate3d(${dir * 16}%, 8px, -60px) rotate(${dir * 4.5}deg) scale(0.92)`,
-        opacity: 0.92,
-        filter: "brightness(0.68)",
-        zIndex: 12,
-        pointerEvents: "auto",
-      };
-    }
-
-    if (abs === 2) {
-      const dir = offset > 0 ? 1 : -1;
-      return {
-        transform: `translate3d(${dir * 26}%, 16px, -120px) rotate(${dir * 8}deg) scale(0.84)`,
-        opacity: 0.45,
-        filter: "brightness(0.45)",
-        zIndex: 6,
-        pointerEvents: "auto",
-      };
-    }
-
-    const dir = offset > 0 ? 1 : -1;
-    return {
-      transform: `translate3d(${dir * 32}%, 22px, -180px) rotate(${dir * 10}deg) scale(0.76)`,
-      opacity: 0,
-      filter: "brightness(0.35)",
-      zIndex: 1,
-      pointerEvents: "none",
-    };
-  };
-
   return (
     <section id="projects" className="pcs-stack-section">
       <style
@@ -295,7 +205,6 @@ export default function PortfolioCaseStudies() {
               transform-origin: center center;
               backface-visibility: hidden;
               -webkit-backface-visibility: hidden;
-              will-change: transform, opacity, filter;
               transition:
                 transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
                 opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
@@ -620,10 +529,12 @@ export default function PortfolioCaseStudies() {
                 overflow: hidden;
               }
               .pcs-mob-progress-fill {
+                width: 100%;
                 height: 100%;
                 border-radius: 999px;
                 background: #ff4533;
-                transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+                transform-origin: left center;
+                transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
               }
               .pcs-mob-arrows {
                 display: inline-flex;
@@ -701,199 +612,7 @@ export default function PortfolioCaseStudies() {
         </div>
       </div>
 
-      {/* Stacking Slider Stage */}
-      <div className="pcs-stack-container" style={{ position: "relative", zIndex: 2 }}>
-        <div className="pcs-big-orb" aria-hidden="true">
-          <div className="glow-layer glow-1" />
-          <div className="glow-layer glow-2" />
-        </div>
-
-        {/* DESKTOP & TABLET: Tilted 3D Stacking Slider */}
-        <div className="pcs-desktop-only">
-          <div
-            className="pcs-stack-stage"
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-          >
-            {PORTFOLIO_SLIDES.map((slide, idx) => {
-              const offset = getCircularOffset(idx, activeIndex, total);
-              const isActive = offset === 0;
-              return (
-                <div
-                  key={slide.id}
-                  className={`pcs-stack-card ${isActive ? "is-active" : ""}`}
-                  style={getStackStyle(offset)}
-                  onClick={() => {
-                    if (!isActive) setActiveIndex(idx);
-                  }}
-                  role="button"
-                  tabIndex={isActive ? 0 : -1}
-                  aria-label={`${slide.count} ${slide.project}`}
-                >
-                  <img
-                    src={slide.image}
-                    alt={slide.project}
-                    className="pcs-stack-img"
-                    draggable={false}
-                  />
-                </div>
-              );
-            })}
-
-            {/* Floating Left & Right Circular Arrows */}
-            <div className="pcs-float-arrows">
-              <button
-                type="button"
-                onClick={handlePrev}
-                className="pcs-float-arrow"
-                aria-label="Previous project"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="15 18 9 12 15 6" />
-                </svg>
-              </button>
-
-              <button
-                type="button"
-                onClick={handleNext}
-                className="pcs-float-arrow"
-                aria-label="Next project"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="9 18 15 12 9 6" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          {/* Minimal Dot Indicator */}
-          <div className="pcs-dots-row">
-            {PORTFOLIO_SLIDES.map((slide, idx) => (
-              <button
-                key={slide.id}
-                type="button"
-                aria-label={`Go to ${slide.count} ${slide.project}`}
-                onClick={() => setActiveIndex(idx)}
-                className={`pcs-dot-btn ${activeIndex === idx ? "active" : ""}`}
-              />
-            ))}
-          </div>
-
-          {/* Bottom Editorial Bar */}
-          <div className="pcs-bottom-bar">
-            <div className="pcs-bottom-text">
-              <h3 className="pcs-bottom-title">
-                <span className="pcs-count-inline">{current.count}.</span>
-                {current.project}
-              </h3>
-              <p className="pcs-bottom-desc">
-                {current.category} - {current.description}
-              </p>
-            </div>
-
-            <div className="pcs-bottom-actions">
-              <Link href={current.href} className="pcs-btn-primary">
-                <span>{current.cta}</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </Link>
-
-              <Link href="/case-studies" className="pcs-btn-secondary">
-                <span>View All Case Studies</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* MOBILE: Clean Unified Swipe Showcase Card */}
-        <div className="pcs-mobile-only">
-          <div className="pcs-mob-card">
-            <div
-              className="pcs-mob-viewport"
-              onTouchStart={handleTouchStart}
-              onTouchEnd={handleTouchEnd}
-            >
-              <div
-                className="pcs-mob-track"
-                style={{ transform: `translate3d(-${activeIndex * 100}%, 0, 0)` }}
-              >
-                {PORTFOLIO_SLIDES.map((slide) => (
-                  <div key={`mob-${slide.id}`} className="pcs-mob-slide">
-                    <img
-                      src={slide.image}
-                      alt={slide.project}
-                      className="pcs-mob-img"
-                      draggable={false}
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="pcs-mob-body">
-              <div className="pcs-mob-meta-row">
-                <span className="pcs-mob-cat">{current.category}</span>
-                <span className="pcs-mob-counter">
-                  {current.count} / {String(total).padStart(2, "0")}
-                </span>
-              </div>
-
-              <h3 className="pcs-mob-title">{current.project}</h3>
-
-              <div className="pcs-mob-nav-row">
-                <div className="pcs-mob-progress-track">
-                  <div
-                    className="pcs-mob-progress-fill"
-                    style={{ width: `${((activeIndex + 1) / total) * 100}%` }}
-                  />
-                </div>
-                <div className="pcs-mob-arrows">
-                  <button
-                    type="button"
-                    onClick={handlePrev}
-                    className="pcs-mob-arrow-btn"
-                    aria-label="Previous project"
-                  >
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
-                      <polyline points="15 18 9 12 15 6" />
-                    </svg>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleNext}
-                    className="pcs-mob-arrow-btn"
-                    aria-label="Next project"
-                  >
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
-                      <polyline points="9 18 15 12 9 6" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-
-              <div className="pcs-mob-actions">
-                <Link href={current.href} className="pcs-mob-cta">
-                  <span>{current.cta}</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                    <polyline points="12 5 19 12 12 19" />
-                  </svg>
-                </Link>
-                <Link href="/case-studies" className="pcs-mob-all-link">
-                  <span>View all {total} case studies</span>
-                  <span>→</span>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <PortfolioCarousel slides={PORTFOLIO_SLIDES} />
     </section>
   );
 }

@@ -7,7 +7,7 @@ const BASE_CALENDLY_URL =
 
 export default function CalendlyEmbed() {
   const containerRef = useRef(null);
-  const [isReady, setIsReady] = useState(false);
+  const [status, setStatus] = useState("loading");
 
   useEffect(() => {
     const container = containerRef.current;
@@ -25,7 +25,11 @@ export default function CalendlyEmbed() {
         url: fullUrl,
         parentElement: container,
       });
-      setIsReady(true);
+      setStatus("ready");
+    };
+
+    const handleError = () => {
+      if (!isCancelled) setStatus("error");
     };
 
     if (!document.querySelector('link[href*="assets.calendly.com/assets/external/widget.css"]')) {
@@ -35,10 +39,16 @@ export default function CalendlyEmbed() {
       document.head.appendChild(link);
     }
 
+    let script = null;
+    const onLoad = () => {
+      if (script) script.dataset.loaded = "1";
+      initWidget();
+    };
+
     if (window.Calendly) {
       initWidget();
     } else {
-      let script = document.querySelector(
+      script = document.querySelector(
         'script[src="https://assets.calendly.com/assets/external/widget.js"]'
       );
       if (!script) {
@@ -46,22 +56,24 @@ export default function CalendlyEmbed() {
         script.src = "https://assets.calendly.com/assets/external/widget.js";
         script.async = true;
         document.body.appendChild(script);
+      } else if (script.dataset.loaded === "1" && window.Calendly) {
+        initWidget();
       }
-      script.addEventListener("load", initWidget);
-      return () => {
-        isCancelled = true;
-        script?.removeEventListener("load", initWidget);
-      };
+      script.addEventListener("load", onLoad);
+      script.addEventListener("error", handleError);
     }
 
     return () => {
       isCancelled = true;
+      script?.removeEventListener("load", onLoad);
+      script?.removeEventListener("error", handleError);
+      container.innerHTML = "";
     };
   }, []);
 
   return (
     <div style={{ position: "relative", width: "100%", minHeight: "700px", background: "#ffffff", borderRadius: "14px", overflow: "hidden" }}>
-      {!isReady && (
+      {status !== "ready" && (
         <div
           style={{
             position: "absolute",
@@ -76,19 +88,41 @@ export default function CalendlyEmbed() {
             fontSize: "14px",
             fontWeight: 500,
             zIndex: 1,
+            padding: "24px",
+            textAlign: "center",
           }}
         >
-          <span
-            style={{
-              width: "26px",
-              height: "26px",
-              borderRadius: "50%",
-              border: "2.5px solid rgba(255, 68, 51, 0.22)",
-              borderTopColor: "#ff4433",
-              animation: "calendlySpin 0.8s linear infinite",
-            }}
-          />
-          <span>Loading live calendar slots...</span>
+          {status === "error" ? (
+            <a
+              href={BASE_CALENDLY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                padding: "10px 18px",
+                borderRadius: "8px",
+                background: "#ff4433",
+                color: "#ffffff",
+                fontWeight: 600,
+                textDecoration: "none",
+              }}
+            >
+              Book directly on Calendly
+            </a>
+          ) : (
+            <>
+              <span
+                style={{
+                  width: "26px",
+                  height: "26px",
+                  borderRadius: "50%",
+                  border: "2.5px solid rgba(255, 68, 51, 0.22)",
+                  borderTopColor: "#ff4433",
+                  animation: "calendlySpin 0.8s linear infinite",
+                }}
+              />
+              <span>Loading live calendar slots...</span>
+            </>
+          )}
         </div>
       )}
       <div

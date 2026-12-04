@@ -1,12 +1,40 @@
-"use client";
+import dynamic from "next/dynamic";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
-import { SvgSprites, Navbar, Footer } from "@/components";
-import CalendlyEmbed from "@/components/CalendlyEmbed";
+const CalendlyEmbed = dynamic(() => import("@/components/CalendlyEmbed"), {
+  loading: () => (
+    <div
+      style={{
+        width: "100%",
+        height: "700px",
+        borderRadius: "16px",
+        background: "#0d0d10",
+        border: "1px solid rgba(255, 255, 255, 0.08)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        color: "rgba(255, 255, 255, 0.55)",
+        fontSize: "13px",
+      }}
+    >
+      Loading booking calendar…
+    </div>
+  ),
+});
+
+export const metadata = {
+  title: "Book a Partner Call | Sky Ignition Labs",
+  description:
+    "Pick a time that works for you. We'll walk through our live builds, share our partner rate sheet, and scope your next client project.",
+  alternates: {
+    canonical: "https://skyignitionlabs.com/book",
+  },
+};
 
 export default function BookCallPage() {
   return (
     <>
-      <SvgSprites />
       <Navbar />
       <main className="book-page">
         <style
@@ -114,25 +142,6 @@ export default function BookCallPage() {
                 color: rgba(255, 255, 255, 0.48);
                 margin-left: 6px;
               }
-              .book-live-pill {
-                display: inline-flex;
-                align-items: center;
-                gap: 7px;
-                padding: 5px 12px;
-                border-radius: 999px;
-                background: rgba(52, 211, 153, 0.08);
-                border: 1px solid rgba(52, 211, 153, 0.22);
-                font-size: 12px;
-                font-weight: 500;
-                color: #34d399;
-              }
-              .book-live-dot {
-                width: 6px;
-                height: 6px;
-                border-radius: 50%;
-                background: #34d399;
-                box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
-              }
               @media (max-width: 640px) {
                 .book-page {
                   padding: 104px 14px 56px;
@@ -174,7 +183,7 @@ export default function BookCallPage() {
                 </div>
                 <div className="book-host-text">
                   Faizan &amp; Talha
-                  <span className="book-host-sub">· Google Meet / Zoom · 30 Min</span>
+                  <span className="book-host-sub">· Google Meet · 30 Min</span>
                 </div>
               </div>
             </div>

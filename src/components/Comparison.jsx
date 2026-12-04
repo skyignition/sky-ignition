@@ -1,60 +1,61 @@
+const ROWS = [
+  {
+    problem: (
+      <>
+        Unpredictable <span className="hl-problem">hourly billing that eats your margin</span>
+      </>
+    ),
+    highlight: "Flat  pricing",
+    rest: " so you know your exact profit before you sell",
+  },
+  {
+    problem: (
+      <>
+        Developers who <span className="hl-problem">go silent or miss deadlines</span>
+      </>
+    ),
+    highlight: "Dedicated Account Lead + Lead Engineer",
+    rest: " on every build",
+  },
+  {
+    problem: (
+      <>
+        <span className="hl-problem">Late turnarounds on basic builds</span>
+      </>
+    ),
+    highlight: "5-7 day turnarounds",
+    rest: " on landing pages and core web builds",
+  },
+  {
+    problem: (
+      <>
+        Fragile, &ldquo;<span className="hl-problem">vibe-coded</span>&rdquo; builds that break under real traffic
+      </>
+    ),
+    highlight: "Clean, maintainable code",
+    rest: " built to handle real user traffic",
+  },
+  {
+    problem: (
+      <>
+        <span className="hl-problem">Exposed</span> API keys, weak auth, and security blind spots
+      </>
+    ),
+    highlight: "Built-in security checks",
+    rest: " to protect client data and your reputation",
+  },
+  {
+    problem: (
+      <>
+        You have to QA every <span className="hl-problem">broken link and mobile bug</span>
+      </>
+    ),
+    highlight: "Full internal QA",
+    rest: " before you ever show a staging link to the client",
+  },
+];
+
 export default function Comparison() {
-  const rows = [
-    {
-      problem: (
-        <>
-          Unpredictable <span className="hl-problem">hourly billing that eats your margin</span>
-        </>
-      ),
-      highlight: "Flat  pricing",
-      rest: " so you know your exact profit before you sell",
-    },
-    {
-      problem: (
-        <>
-          Developers who <span className="hl-problem">go silent or miss deadlines</span>
-        </>
-      ),
-      highlight: "Dedicated Account Lead + Lead Engineer",
-      rest: " on every build",
-    },
-    {
-      problem: (
-        <>
-          <span className="hl-problem">Late turnarounds on basic builds</span>
-        </>
-      ),
-      highlight: "5-7 day turnarounds",
-      rest: " on landing pages and core web builds",
-    },
-    {
-      problem: (
-        <>
-          Fragile, &ldquo;<span className="hl-problem">vibe-coded</span>&rdquo; builds that break under real traffic
-        </>
-      ),
-      highlight: "Clean, maintainable code",
-      rest: " built to handle real user traffic",
-    },
-    {
-      problem: (
-        <>
-          <span className="hl-problem">Exposed</span> API keys, weak auth, and security blind spots
-        </>
-      ),
-      highlight: "Built-in security checks",
-      rest: " to protect client data and your reputation",
-    },
-    {
-      problem: (
-        <>
-          You have to QA every <span className="hl-problem">broken link and mobile bug</span>
-        </>
-      ),
-      highlight: "Full internal QA",
-      rest: " before you ever show a staging link to the client",
-    },
-  ];
 
   return (
     <section id="comparison" className="comp-section-v2">
@@ -72,7 +73,7 @@ export default function Comparison() {
               }
             }
             .comp-v2-container {
-              max-width: 1180px;
+              max-width: 1400px;
               margin: 0 auto;
               padding: 0 24px;
             }
@@ -123,41 +124,6 @@ export default function Comparison() {
               margin: 0;
             }
 
-            /* Variation Divider Tag */
-            .var-divider-label {
-              display: flex;
-              align-items: center;
-              gap: 14px;
-              margin: 72px 0 32px;
-            }
-            .var-divider-label:first-of-type {
-              margin-top: 0;
-            }
-            .var-pill {
-              font-family: monospace;
-              font-size: 11px;
-              font-weight: 700;
-              letter-spacing: 0.1em;
-              text-transform: uppercase;
-              color: #ff4533;
-              background: rgba(255, 69, 51, 0.1);
-              border: 1px solid rgba(255, 69, 51, 0.25);
-              padding: 5px 12px;
-              border-radius: 999px;
-              white-space: nowrap;
-            }
-            .var-line {
-              height: 1px;
-              flex: 1;
-              background: rgba(255, 255, 255, 0.08);
-            }
-
-            /* =========================================================
-               VARIATION 1: Translucent Glass Border Card Table
-               ========================================================= */
-            .comp-v2-container {
-              max-width: 1400px !important;
-            }
             .comp-open-table {
               width: 100%;
               max-width: 1360px;
@@ -316,6 +282,33 @@ export default function Comparison() {
                 flex-shrink: 0;
               }
             }
+            .hl-word {
+              color: #38bdf8;
+              font-weight: 600;
+              background: rgba(56, 189, 248, 0.14);
+              padding: 2px 7px;
+              border-radius: 5px;
+            }
+            .hl-problem {
+              color: #ff4533;
+              font-weight: 600;
+            }
+            .comp-v2-brand-badge {
+              width: 28px;
+              height: 28px;
+              border-radius: 50%;
+              background: #ffffff;
+              color: #000000;
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              flex-shrink: 0;
+            }
+            .comp-v2-icon {
+              width: 16px;
+              height: 16px;
+              flex-shrink: 0;
+            }
             @media (max-width: 640px) {
               .comp-v2-container {
                 padding: 0 16px;
@@ -349,164 +342,6 @@ export default function Comparison() {
                 font-size: 13px;
                 line-height: 1.35;
               }
-            }
-            .hl-word {
-              color: #38bdf8;
-              font-weight: 600;
-              background: rgba(56, 189, 248, 0.14);
-              padding: 2px 7px;
-              border-radius: 5px;
-            }
-            .hl-problem {
-              color: #ff4533;
-              font-weight: 600;
-            }
-
-            /* =========================================================
-               VARIATION 2: Editorial Paragraph with Highlighted Words
-               ========================================================= */
-            .comp-editorial-wrap {
-              max-width: 960px;
-              margin: 0 auto;
-              padding: 16px 0;
-              display: flex;
-              flex-direction: column;
-              gap: 32px;
-            }
-            .comp-editorial-p {
-              font-size: clamp(22px, 2.7vw, 34px);
-              font-weight: 400;
-              line-height: 1.48;
-              letter-spacing: -0.025em;
-              color: rgba(255, 255, 255, 0.38);
-            }
-            .comp-editorial-p .hl-white {
-              color: #ffffff;
-              font-weight: 500;
-            }
-            .comp-editorial-p .hl-accent {
-              color: #ff4533;
-              font-family: var(--font-serif), 'Instrument Serif', serif;
-              font-style: italic;
-              font-weight: 400;
-              font-size: 1.12em;
-              letter-spacing: 0;
-              padding: 0 4px;
-            }
-            .comp-editorial-p .hl-pill {
-              display: inline-block;
-              color: #ffffff;
-              font-weight: 500;
-              background: rgba(255, 255, 255, 0.07);
-              border: 1px solid rgba(255, 255, 255, 0.14);
-              border-radius: 10px;
-              padding: 0px 12px;
-              margin: 0 2px;
-            }
-
-            /* =========================================================
-               VARIATION 3: High-Readability 2-Column Cards with Highlights
-               ========================================================= */
-            .comp-v2-grid {
-              display: grid;
-              grid-template-columns: repeat(2, 1fr);
-              gap: 32px;
-              align-items: stretch;
-            }
-            @media (max-width: 820px) {
-              .comp-v2-grid {
-                grid-template-columns: 1fr;
-                gap: 36px;
-              }
-            }
-            .comp-v2-col {
-              display: flex;
-              flex-direction: column;
-            }
-            .comp-v2-col-title {
-              font-size: 24px;
-              font-weight: 500;
-              letter-spacing: -0.025em;
-              line-height: 1.2;
-              text-align: center;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              gap: 12px;
-              min-height: 38px;
-              margin-bottom: 26px;
-            }
-            .comp-v2-col-title.old-way {
-              color: #525252;
-            }
-            .comp-v2-col-title.new-way {
-              color: #ffffff;
-            }
-            .comp-v2-col-title .serif-italic {
-              font-family: var(--font-serif), 'Instrument Serif', serif;
-              font-style: italic;
-              font-weight: 400;
-              font-size: 27px;
-              letter-spacing: 0;
-            }
-            .comp-v2-brand-badge {
-              width: 28px;
-              height: 28px;
-              border-radius: 50%;
-              background: #ffffff;
-              color: #000000;
-              display: inline-flex;
-              align-items: center;
-              justify-content: center;
-              flex-shrink: 0;
-            }
-            .comp-v2-card {
-              border-radius: 22px;
-              padding: 38px 32px;
-              display: flex;
-              flex-direction: column;
-              gap: 22px;
-              flex: 1;
-              position: relative;
-              overflow: hidden;
-            }
-            .comp-v2-card.old-card {
-              background: #0d0d0d;
-              border: 1px solid rgba(255, 255, 255, 0.07);
-            }
-            .comp-v2-card.new-card {
-              background:
-                radial-gradient(280px 200px at 96% 4%, rgba(224, 92, 46, 0.58) 0%, rgba(165, 52, 22, 0.24) 48%, rgba(0, 0, 0, 0) 100%),
-                #040404;
-              border: 1px solid rgba(255, 255, 255, 0.09);
-              box-shadow: inset -1px 1px 0 rgba(255, 120, 70, 0.22);
-            }
-            .comp-v2-row {
-              display: flex;
-              align-items: center;
-              gap: 12px;
-              font-size: 15px;
-              line-height: 1.5;
-              letter-spacing: -0.01em;
-              position: relative;
-              z-index: 1;
-            }
-            .comp-v2-row.old-row {
-              color: #8a8a8a;
-              font-weight: 400;
-            }
-            .comp-v2-row.new-row {
-              color: rgba(255, 255, 255, 0.72);
-              font-weight: 400;
-            }
-            .comp-v2-row.new-row strong {
-              color: #ffffff;
-              font-weight: 600;
-            }
-            .comp-v2-icon {
-              width: 16px;
-              height: 16px;
-              flex-shrink: 0;
             }
           `,
         }}
@@ -542,8 +377,8 @@ export default function Comparison() {
             </div>
           </div>
 
-          {rows.map((r, idx) => (
-            <div key={idx} className="comp-table-row">
+          {ROWS.map((r) => (
+            <div key={r.highlight} className="comp-table-row">
               <div className="comp-cell-old">
                 <svg
                   className="comp-v2-icon"
@@ -553,6 +388,7 @@ export default function Comparison() {
                   strokeWidth="1.8"
                   strokeLinecap="round"
                   strokeLinejoin="round"
+                  aria-hidden="true"
                 >
                   <line x1="18" y1="6" x2="6" y2="18" />
                   <line x1="6" y1="6" x2="18" y2="18" />
@@ -568,6 +404,7 @@ export default function Comparison() {
                   strokeWidth="2.2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
+                  aria-hidden="true"
                 >
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
@@ -580,14 +417,13 @@ export default function Comparison() {
           ))}
         </div>
 
-        {/* Mobile Stacked Cards (Top: The Old Way, Bottom: Sky Ignition Labs) */}
         <div className="comp-mobile-stack">
           <div className="comp-mobile-card old-card-mobile">
             <div className="comp-mobile-card-title old-title">
               The Old Way (Freelancers &amp; In-House)
             </div>
-            {rows.map((r, idx) => (
-              <div key={`mob-old-${idx}`} className="comp-mobile-item old-item">
+            {ROWS.map((r) => (
+              <div key={`mob-old-${r.highlight}`} className="comp-mobile-item old-item">
                 <svg
                   className="comp-v2-icon"
                   viewBox="0 0 24 24"
@@ -596,6 +432,7 @@ export default function Comparison() {
                   strokeWidth="1.8"
                   strokeLinecap="round"
                   strokeLinejoin="round"
+                  aria-hidden="true"
                 >
                   <line x1="18" y1="6" x2="6" y2="18" />
                   <line x1="6" y1="6" x2="18" y2="18" />
@@ -607,7 +444,7 @@ export default function Comparison() {
 
           <div className="comp-mobile-card new-card-mobile">
             <div className="comp-mobile-card-title new-title">
-              <span className="comp-v2-brand-badge">
+              <span className="comp-v2-brand-badge" aria-hidden="true">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#000000" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
                   <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
@@ -619,8 +456,8 @@ export default function Comparison() {
                 Sky Ignition <span className="serif-italic">Labs</span>
               </span>
             </div>
-            {rows.map((r, idx) => (
-              <div key={`mob-new-${idx}`} className="comp-mobile-item new-item">
+            {ROWS.map((r) => (
+              <div key={`mob-new-${r.highlight}`} className="comp-mobile-item new-item">
                 <svg
                   className="comp-v2-icon"
                   viewBox="0 0 24 24"
@@ -629,6 +466,7 @@ export default function Comparison() {
                   strokeWidth="2.2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
+                  aria-hidden="true"
                 >
                   <polyline points="20 6 9 17 4 12" />
                 </svg>

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { SvgSprites, Navbar, Footer, ChatWidget } from "@/components";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 export const metadata = {
   title: "White-Label Web & AI Engineering FAQs | Sky Ignition Labs",
@@ -82,11 +83,12 @@ const faqJsonLd = {
 export default function FAQPage() {
   return (
     <>
-      <SvgSprites />
       <Navbar />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+        }}
       />
       <main
         style={{
@@ -115,7 +117,7 @@ export default function FAQPage() {
           >
             {ALL_FAQS.map((item, idx) => (
               <article
-                key={idx}
+                key={item.q}
                 style={{
                   display: "grid",
                   gridTemplateColumns: "48px 1fr",
@@ -206,7 +208,6 @@ export default function FAQPage() {
         </div>
       </main>
       <Footer />
-      <ChatWidget />
     </>
   );
 }

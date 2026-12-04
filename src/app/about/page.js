@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { SvgSprites, Navbar, Footer, ChatWidget } from "@/components";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 export const metadata = {
   title:
@@ -97,9 +98,10 @@ export default function AboutPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
       />
-      <SvgSprites />
       <Navbar />
 
       <main className="about-page">
@@ -533,7 +535,6 @@ export default function AboutPage() {
       </main>
 
       <Footer />
-      <ChatWidget />
     </>
   );
 }

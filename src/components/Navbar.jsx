@@ -8,10 +8,11 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [showcaseOpen, setShowcaseOpen] = useState(false);
   const [mobileShowcaseOpen, setMobileShowcaseOpen] = useState(false);
-  const [projectsOffsetTop, setProjectsOffsetTop] = useState(null);
   const [hideForLabsBuilds, setHideForLabsBuilds] = useState(false);
   const showcaseRef = useRef(null);
+  const headerRef = useRef(null);
   const pathname = usePathname();
+  const prevPathnameRef = useRef(pathname);
 
   const isHome = pathname === "/";
   const isServices = pathname === "/services";
@@ -23,19 +24,25 @@ export default function Navbar() {
   const isShowcaseActive = isCaseStudies || isIndividualCaseStudy || isLabsBuilds || isDemo;
 
   useEffect(() => {
-    setShowcaseOpen(false);
-    setMobileShowcaseOpen(false);
+    if (prevPathnameRef.current !== pathname) {
+      prevPathnameRef.current = pathname;
+      setIsOpen(false);
+      setShowcaseOpen(false);
+      setMobileShowcaseOpen(false);
+    }
   }, [pathname]);
 
   useEffect(() => {
+    if (!showcaseOpen && !isOpen) return;
     const handleClickOutside = (e) => {
-      if (showcaseRef.current && !showcaseRef.current.contains(e.target)) {
+      if (showcaseOpen && showcaseRef.current && !showcaseRef.current.contains(e.target)) {
         setShowcaseOpen(false);
       }
     };
     const handleKeyDown = (e) => {
       if (e.key === "Escape") {
         setShowcaseOpen(false);
+        setIsOpen(false);
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
@@ -44,40 +51,71 @@ export default function Navbar() {
       document.removeEventListener("mousedown", handleClickOutside);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, []);
+  }, [showcaseOpen, isOpen]);
 
   useEffect(() => {
+    const header = headerRef.current;
     if (!isHome && !isLabsBuilds) {
-      setProjectsOffsetTop(null);
-      setHideForLabsBuilds(false);
+      if (header) {
+        header.style.transform = "";
+        header.style.transition = "";
+      }
       return;
     }
-    const handleScroll = () => {
+
+    let rafId = 0;
+    let lastHidden = null;
+
+    const update = () => {
+      rafId = 0;
       if (isHome) {
+        if (!header) return;
+        if (window.innerWidth <= 860) {
+          header.style.transform = "";
+          header.style.transition = "";
+          return;
+        }
         const el = document.getElementById("projects");
         if (!el) return;
         const rect = el.getBoundingClientRect();
-        // When user reaches #projects (PORTFOLIO & CASE STUDIES), stick navbar to the section top
-        // so it scrolls away with the section; once user scrolls past #projects, return to normal fixed top: 18px.
         if (rect.top <= 76 && rect.bottom > 76) {
-          setProjectsOffsetTop(Math.max(rect.top - 58, -96));
+          const offsetY = Math.max(rect.top - 58, -96) - 18;
+          header.style.transition = "none";
+          header.style.transform = `translate3d(-50%, ${offsetY}px, 0)`;
         } else {
-          setProjectsOffsetTop(null);
+          header.style.transition = "transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease";
+          header.style.transform = "translate3d(-50%, 0px, 0)";
         }
       } else if (isLabsBuilds) {
         const el = document.getElementById("labs-builds-grid");
         if (!el) return;
         const rect = el.getBoundingClientRect();
         const shouldHide = rect.top <= 96 && rect.bottom > 96;
-        setHideForLabsBuilds(shouldHide);
-        if (shouldHide) {
-          setShowcaseOpen(false);
+        if (shouldHide !== lastHidden) {
+          lastHidden = shouldHide;
+          setHideForLabsBuilds(shouldHide);
+          if (shouldHide) {
+            setShowcaseOpen(false);
+          }
         }
       }
     };
+
+    const handleScroll = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(update);
+    };
+
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    update();
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+      if (header) {
+        header.style.transform = "";
+        header.style.transition = "";
+      }
+    };
   }, [isHome, isLabsBuilds]);
 
   useEffect(() => {
@@ -91,29 +129,28 @@ export default function Navbar() {
     };
   }, [isOpen]);
 
+  const isHiddenForLabsBuilds = isLabsBuilds && hideForLabsBuilds && !isOpen;
+
   return (
     <>
       <header
-        className={`nav-wrap ${hideForLabsBuilds && !isOpen ? "nav-hidden-builds" : ""}`}
+        ref={headerRef}
+        className={`nav-wrap ${isHiddenForLabsBuilds ? "nav-hidden-builds" : ""}`}
         style={
           isIndividualCaseStudy || isDemo
             ? { position: "relative", top: 0, paddingTop: "24px", marginBottom: "-70px" }
-            : hideForLabsBuilds && !isOpen
+            : isHiddenForLabsBuilds
             ? {
-                top: "-110px",
+                top: "18px",
+                transform: "translate3d(-50%, -128px, 0)",
                 opacity: 0,
                 pointerEvents: "none",
-                transition: "top 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease",
-              }
-            : projectsOffsetTop !== null
-            ? {
-                top: `${projectsOffsetTop}px`,
-                transition: "none",
+                transition: "transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease",
               }
             : {
                 top: "18px",
                 opacity: 1,
-                transition: "top 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease",
+                transition: "transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease",
               }
         }
       >
@@ -328,7 +365,7 @@ export default function Navbar() {
                   max-width: 92vw !important;
                 }
                 .nav-wrap.nav-hidden-builds {
-                  top: -110px !important;
+                  transform: translate3d(-50%, -128px, 0) !important;
                   opacity: 0 !important;
                   pointer-events: none !important;
                 }
@@ -537,6 +574,7 @@ export default function Navbar() {
               width="22"
               height="22"
               viewBox="0 0 24 24"
+              aria-hidden="true"
               style={{ stroke: "#ff4533", color: "#ff4533", filter: "drop-shadow(0 0 8px rgba(255,69,51,0.5))" }}
             >
               <use href="#logo-icon" />
@@ -582,6 +620,7 @@ export default function Navbar() {
                   strokeWidth="2.4"
                   strokeLinecap="round"
                   strokeLinejoin="round"
+                  aria-hidden="true"
                 >
                   <polyline points="6 9 12 15 18 9" />
                 </svg>
@@ -596,7 +635,7 @@ export default function Navbar() {
                     onClick={() => setShowcaseOpen(false)}
                   >
                     <span>Case Studies</span>
-                    <svg className="nav-dropdown-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg className="nav-dropdown-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <line x1="5" y1="12" x2="19" y2="12" />
                       <polyline points="12 5 19 12 12 19" />
                     </svg>
@@ -608,7 +647,7 @@ export default function Navbar() {
                     onClick={() => setShowcaseOpen(false)}
                   >
                     <span>Labs Builds</span>
-                    <svg className="nav-dropdown-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg className="nav-dropdown-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <line x1="5" y1="12" x2="19" y2="12" />
                       <polyline points="12 5 19 12 12 19" />
                     </svg>
@@ -620,7 +659,7 @@ export default function Navbar() {
                     onClick={() => setShowcaseOpen(false)}
                   >
                     <span>AI Demos</span>
-                    <svg className="nav-dropdown-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg className="nav-dropdown-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <line x1="5" y1="12" x2="19" y2="12" />
                       <polyline points="12 5 19 12 12 19" />
                     </svg>
@@ -633,36 +672,35 @@ export default function Navbar() {
               className="nav-capsule-link audit-link"
             >
               <span>Free Audit</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.9 }}>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.9 }} aria-hidden="true">
                 <polyline points="6 9 12 15 18 9" />
               </svg>
             </Link>
           </div>
 
-          {/* Right Action Group: Book a call (Always Outside) + Mobile Menu Trigger */}
           <div className="nav-right-actions">
-            <a
+            <Link
               href="/book"
               className="nav-capsule-btn"
               onClick={() => setIsOpen(false)}
             >
               Book a call
-            </a>
+            </Link>
 
             <button
               type="button"
               className="nav-menu-trigger"
-              onClick={() => setIsOpen(!isOpen)}
+              onClick={() => setIsOpen((prev) => !prev)}
               aria-label="Toggle navigation menu"
               aria-expanded={isOpen}
             >
               {isOpen ? (
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
                   <line x1="18" y1="6" x2="6" y2="18" />
                   <line x1="6" y1="6" x2="18" y2="18" />
                 </svg>
               ) : (
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
                   <line x1="4" y1="7" x2="20" y2="7" />
                   <line x1="4" y1="12" x2="20" y2="12" />
                   <line x1="4" y1="17" x2="20" y2="17" />
@@ -673,8 +711,11 @@ export default function Navbar() {
         </nav>
       </header>
 
-      {/* Fullscreen Mobile Navigation Menu */}
-      <div className={`nav-fullscreen-overlay ${isOpen ? "open" : ""}`}>
+      <div
+        className={`nav-fullscreen-overlay ${isOpen ? "open" : ""}`}
+        aria-hidden={!isOpen}
+        inert={!isOpen}
+      >
         <div className="nav-fs-list">
           <Link
             href="/"

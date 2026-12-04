@@ -1,7 +1,15 @@
-"use client";
-
 import Link from "next/link";
-import { SvgSprites, Navbar, Footer, ChatWidget } from "@/components";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+
+export const metadata = {
+  title: "White-Label Engineering Services | Sky Ignition Labs",
+  description:
+    "Everything your agency needs to deliver websites, AI agents, and custom apps without hiring developers.",
+  alternates: {
+    canonical: "https://skyignitionlabs.com/services",
+  },
+};
 
 function WebMockup() {
   return (
@@ -433,7 +441,6 @@ const SERVICES = [
 export default function ServicesPage() {
   return (
     <>
-      <SvgSprites />
       <Navbar />
       <main className="srv-page">
         <style
@@ -1070,7 +1077,7 @@ export default function ServicesPage() {
                 .v1-cta {
                   padding: 0 16px;
                 }
-                .v1-cta-box {
+                .editorial-cta-box {
                   padding: 40px 20px;
                 }
               }
@@ -1133,8 +1140,8 @@ export default function ServicesPage() {
                   <p className="v1-desc">{service.description}</p>
                   <h3 className="v1-inc-label">What&apos;s included?</h3>
                   <ul className="v1-list">
-                    {service.included.map((item, i) => (
-                      <li key={i}>{item}</li>
+                    {service.included.map((item) => (
+                      <li key={item}>{item}</li>
                     ))}
                   </ul>
                 </div>
@@ -1175,7 +1182,6 @@ export default function ServicesPage() {
         </section>
       </main>
       <Footer />
-      <ChatWidget />
     </>
   );
 }

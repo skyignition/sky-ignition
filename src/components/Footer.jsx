@@ -72,17 +72,17 @@ export default function Footer() {
               width: 38px;
               height: 38px;
               border-radius: 10px;
-              background: #121216 !important;
-              border: 1px solid #2a2a32 !important;
-              color: #e4e4e7 !important;
-              opacity: 1 !important;
-              filter: none !important;
+              background: #121216;
+              border: 1px solid #2a2a32;
+              color: #e4e4e7;
+              opacity: 1;
+              filter: none;
               display: inline-flex;
               align-items: center;
               justify-content: center;
               text-decoration: none;
               flex-shrink: 0;
-              transition: all 0.2s ease;
+              transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
             }
             .footer-social-btn svg {
               width: 16px;
@@ -132,7 +132,7 @@ export default function Footer() {
         <div className="footer-top">
           <div className="footer-brand">
             <div style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "20px", fontWeight: 700 }}>
-              <svg width="22" height="22" viewBox="0 0 24 24" className="text-[#ff4533]">
+              <svg width="22" height="22" viewBox="0 0 24 24" className="text-[#ff4533]" aria-hidden="true">
                 <use href="#logo-icon" />
               </svg>
               Sky Ignition Labs
@@ -160,7 +160,7 @@ export default function Footer() {
                   title={s.name}
                   className="footer-social-btn"
                 >
-                  {s.icon}
+                  <span aria-hidden="true" style={{ display: "inline-flex" }}>{s.icon}</span>
                 </a>
               ))}
             </div>

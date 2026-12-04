@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { SvgSprites, Navbar, Footer } from "@/components";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 export const metadata = {
   title: "Terms & Conditions | Sky Ignition Labs",
@@ -10,98 +11,8 @@ export const metadata = {
 export default function TermsPage() {
   return (
     <>
-      <SvgSprites />
       <Navbar />
       <main className="legal-page">
-        <style
-          dangerouslySetInnerHTML={{
-            __html: `
-              .legal-page {
-                background: #000000;
-                color: #ffffff;
-                min-height: 100vh;
-                padding: 136px 24px 96px;
-                font-family: var(--font-main), 'Satoshi', sans-serif;
-              }
-              .legal-container {
-                max-width: 740px;
-                margin: 0 auto;
-              }
-              .legal-header {
-                padding-bottom: 32px;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-                margin-bottom: 40px;
-              }
-              .legal-h1 {
-                font-size: clamp(30px, 3.6vw, 42px);
-                font-weight: 500;
-                letter-spacing: -0.03em;
-                line-height: 1.18;
-                margin: 0 0 12px;
-                text-align: left;
-                max-width: 100%;
-              }
-              .legal-meta {
-                font-size: 13.5px;
-                color: rgba(255, 255, 255, 0.48);
-                letter-spacing: -0.01em;
-              }
-              .legal-section {
-                padding-top: 28px;
-                margin-bottom: 28px;
-                border-top: 1px solid rgba(255, 255, 255, 0.06);
-              }
-              .legal-section:first-of-type {
-                padding-top: 0;
-                border-top: none;
-              }
-              .legal-section h2 {
-                font-size: 18.5px;
-                font-weight: 600;
-                letter-spacing: -0.02em;
-                line-height: 1.35;
-                color: #ffffff;
-                margin: 0 0 12px 0;
-              }
-              .legal-section p,
-              .legal-section li {
-                font-size: 15.5px;
-                line-height: 1.78;
-                color: rgba(255, 255, 255, 0.76);
-              }
-              .legal-section p {
-                margin: 0 0 12px 0;
-              }
-              .legal-section ul {
-                padding-left: 20px;
-                margin: 10px 0 0;
-                display: flex;
-                flex-direction: column;
-                gap: 10px;
-              }
-              .legal-section strong {
-                color: #ffffff;
-                font-weight: 600;
-              }
-              .legal-section a {
-                color: #ff4533;
-                text-decoration: underline;
-                text-underline-offset: 3px;
-              }
-              @media (max-width: 640px) {
-                .legal-page {
-                  padding: 112px 18px 64px;
-                }
-                .legal-section p,
-                .legal-section li {
-                  font-size: 15px;
-                  line-height: 1.72;
-                }
-              }
-            `,
-          }}
-        />
-
         <div className="legal-container">
           <div className="legal-header">
             <h1 className="legal-h1">

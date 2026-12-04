@@ -1,31 +1,10 @@
-"use client";
+import Link from "next/link";
+import dynamic from "next/dynamic";
+import HeroGlow from "./HeroGlow";
 
-import { useEffect, useState } from "react";
-import SkyCanvas from "./SkyCanvas";
+const SkyCanvas = dynamic(() => import("./SkyCanvas"));
 
 export default function Hero() {
-  const [scrollFactor, setScrollFactor] = useState(0);
-
-  useEffect(() => {
-    function handleScroll() {
-      // Over the first 400px of scroll, calculate progress from 0 to 1
-      const scrollY = window.scrollY || window.pageYOffset;
-      const progress = Math.min(Math.max(scrollY / 400, 0), 1);
-      setScrollFactor(progress);
-    }
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Increase intensity on scroll without changing the colors or animation:
-  // Brightness: 1.0 (base) -> 1.35
-  // Scale: 1.0 -> 1.15
-  const brightness = 1.0 + scrollFactor * 0.35;
-  const scale = 1.0 + scrollFactor * 0.15;
-
   return (
     <section className="hero" id="hero">
       <style
@@ -44,7 +23,7 @@ export default function Hero() {
             .hero-btns .btn {
               border-radius: 6px !important;
             }
-              .hero-headline-break,
+            .hero-headline-break,
             .hero-subtext-break {
               display: block;
             }
@@ -107,26 +86,16 @@ export default function Hero() {
         </p>
 
         <div className="hero-btns">
-          <a href="/book" className="btn btn-primary">
+          <Link href="/book" className="btn btn-primary">
             Book a call
-          </a>
+          </Link>
           <a href="#sandbox" className="btn btn-secondary">
             Try Our Builds
           </a>
         </div>
       </div>
 
-      <div
-        className="glow-box"
-        style={{
-          transform: `translateX(-50%) scale(${scale})`,
-          filter: `brightness(${brightness})`,
-          transition: "transform 0.15s ease-out, filter 0.15s ease-out",
-        }}
-      >
-        <div className="glow-layer glow-1"></div>
-        <div className="glow-layer glow-2"></div>
-      </div>
+      <HeroGlow />
     </section>
   );
 }

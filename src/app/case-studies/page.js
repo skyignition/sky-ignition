@@ -1,15 +1,15 @@
-"use client";
-
-import { useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import { SvgSprites, Navbar, Footer, ChatWidget } from "@/components";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
-const CATEGORIES = [
-  "All Builds",
-  "Booking & Funnels",
-  "SaaS & Platforms",
-  "Luxury & Brand",
-];
+const CaseStudiesExplorer = dynamic(() => import("@/components/CaseStudiesExplorer"));
+
+export const metadata = {
+  title: "Case Studies | Sky Ignition Labs",
+  description:
+    "Explore our white-label engineering archive across local service funnels, SaaS marketplaces, healthcare booking portals, and luxury brand experiences.",
+};
 
 const CASE_STUDIES = [
   {
@@ -22,7 +22,7 @@ const CASE_STUDIES = [
       "Built from scratch with online booking, interactive detailing menus, and fast mobile load times.",
     tags: ["React", "Booking Flow", "Service Menus"],
     images: ["/images/dlux1.png", "/images/dlux2.png", "/images/dlux-main.png"],
-    embedUrl: "",
+    href: "/case-studies/dlux-car-wash",
   },
   {
     id: "faizanbanks",
@@ -34,7 +34,7 @@ const CASE_STUDIES = [
       "Mentorship platform searchable trade archives, and direct enrollment.",
     tags: ["HTML / Custom UI", "Intake Funnel", "Branded Email Alerts"],
     images: ["/images/faizanbanks.png", "/images/faizanbanks-main.png"],
-    embedUrl: "https://www.faizanbanks.com/",
+    href: "/case-studies/faizan-banks",
   },
   {
     id: "guaranteed-rent",
@@ -45,8 +45,13 @@ const CASE_STUDIES = [
     description:
       "Automated AI intake flow that qualifies landlords, collects property details, and books valuation calls.",
     tags: ["Multi-Step Funnel", "AI Lead Scoring", "Lead Capture"],
-    images: ["/images/property-lead-ai-1.png", "/images/property-lead-ai-2.png", "/images/property-lead-ai-3.png", "/images/property-lead-ai-valuation-result.png"],
-    embedUrl: "",
+    images: [
+      "/images/property-lead-ai-1.png",
+      "/images/property-lead-ai-2.png",
+      "/images/property-lead-ai-3.png",
+      "/images/property-lead-ai-valuation-result.png",
+    ],
+    href: "/case-studies/guaranteed-rent",
   },
   {
     id: "job-venture",
@@ -58,7 +63,7 @@ const CASE_STUDIES = [
       "Two-sided job board with real-time filtering, employer dashboards, and applicant tracking.",
     tags: ["Next.js", "Supabase", "Admin Dashboard"],
     images: ["/images/job-venture-1.png", "/images/job-venture-2.png", "/images/job-venture-main.png"],
-    embedUrl: "https://job-venture-fullstack.vercel.app/",
+    href: "/case-studies/job-venture",
   },
   {
     id: "revenue",
@@ -70,7 +75,7 @@ const CASE_STUDIES = [
       "High-speed agency site with clear service breakdowns, case study pages, and lead capture flows.",
     tags: ["Agency Funnel", "Blog Pages", "Conversion UI"],
     images: ["/images/revenue1.png"],
-    embedUrl: "",
+    href: "/case-studies/revenue-room",
   },
   {
     id: "mindcare",
@@ -82,7 +87,7 @@ const CASE_STUDIES = [
       "Accessible therapy website with clear service pages, client intake forms, and direct session scheduling.",
     tags: ["Healthcare UI", "Session Booking", "Conversion Copy"],
     images: ["/images/mindcare1.png", "/images/mindcare-main.png"],
-    embedUrl: "",
+    href: "/case-studies/mind-care-counselling",
   },
   {
     id: "chronos",
@@ -94,7 +99,7 @@ const CASE_STUDIES = [
       "Custom watch storefront with filterable stock, direct and fast high-res galleries.",
     tags: ["Luxury Commerce", "Inventory UI", "Premium Colors"],
     images: ["/images/chronos1.png", "/images/chronos-main.png"],
-    embedUrl: "",
+    href: "/case-studies/chronos",
   },
   {
     id: "olympus",
@@ -106,7 +111,7 @@ const CASE_STUDIES = [
       "Editorial fitness site built around training programs, facility showcases, and direct membership signups.",
     tags: ["Editorial Motion", "Membership Tiers", "Brand Identity"],
     images: ["/images/olympus1.png", "/images/olympus-main.png"],
-    embedUrl: "",
+    href: "/case-studies/olympus",
   },
   {
     id: "luxe",
@@ -118,7 +123,7 @@ const CASE_STUDIES = [
       "Minimalist architecture portfolio tuned for fast high-resolution photography, project breakdowns, and consultation requests.",
     tags: ["Luxury Editorial", "Before/After UI", "Filterable Archive"],
     images: ["/images/luxe1.png", "/images/luxe2.png", "/images/luxe3.png", "/images/luxe-main.png"],
-    embedUrl: "",
+    href: "/case-studies/luxe",
   },
   {
     id: "surface-one",
@@ -130,7 +135,7 @@ const CASE_STUDIES = [
       "Conversion-focused detailing funnel with ceramic coating packages, service tiers, and instant quote requests.",
     tags: ["Booking", "Service Funnel", "Mobile-First"],
     images: ["/images/surface1.png", "/images/surface2.png", "/images/surface-main.png"],
-    embedUrl: "",
+    href: "/case-studies/surface-one-auto-care",
   },
   {
     id: "furniro",
@@ -142,162 +147,13 @@ const CASE_STUDIES = [
       "Pixel-accurate Figma-to-Tailwind storefront with product filtering, cart logic, and responsive mobile checkout.",
     tags: ["Tailwind CSS", "Figma to Code", "Responsive UI"],
     images: ["/images/furniro1.png", "/images/furniro-main.png"],
-    embedUrl: "",
+    href: "/case-studies/furniro",
   },
 ];
 
-const CASE_STUDY_ROUTES = {
-  dlux: "/case-studies/dlux-car-wash",
-  faizanbanks: "/case-studies/faizan-banks",
-  "guaranteed-rent": "/case-studies/guaranteed-rent",
-  "job-venture": "/case-studies/job-venture",
-  revenue: "/case-studies/revenue-room",
-  mindcare: "/case-studies/mind-care-counselling",
-  chronos: "/case-studies/chronos",
-  olympus: "/case-studies/olympus",
-  surface: "/case-studies/surface-one-auto-care",
-  "surface-one": "/case-studies/surface-one-auto-care",
-  luxe: "/case-studies/luxe",
-  furniro: "/case-studies/furniro",
-};
-
-function CaseStudyCard({ study, onOpenPreview }) {
-  const [imgIdx, setImgIdx] = useState(0);
-  const hasMultiple = study.images.length > 1;
-  const caseStudyHref = CASE_STUDY_ROUTES[study.id];
-
-  const prevImg = (e) => {
-    e.stopPropagation();
-    setImgIdx((prev) => (prev === 0 ? study.images.length - 1 : prev - 1));
-  };
-
-  const nextImg = (e) => {
-    e.stopPropagation();
-    setImgIdx((prev) => (prev === study.images.length - 1 ? 0 : prev + 1));
-  };
-
-  return (
-    <article className="cs-card">
-      {/* Left Info Column */}
-      <div className="cs-info">
-        <div className="cs-kicker-row">
-          <span className="cs-num">{study.num}</span>
-          <span className="cs-kicker-dot" />
-          <span className="cs-kicker-text">{study.kicker}</span>
-        </div>
-
-        <h2 className="cs-title">{study.title}</h2>
-        <p className="cs-desc">{study.description}</p>
-
-        <div className="cs-tags">
-          {study.tags.map((t) => (
-            <span key={t} className="cs-tag">
-              {t}
-            </span>
-          ))}
-        </div>
-
-        <div className="cs-actions">
-          {caseStudyHref ? (
-            <Link href={caseStudyHref} className="cs-view-btn">
-              <span>EXPLORE DEEP-DIVE CASE STUDY</span>
-              <span className="cs-view-icon-box">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7" />
-                  <polyline points="7 7 17 7 17 17" />
-                </svg>
-              </span>
-            </Link>
-          ) : study.embedUrl ? (
-            <button
-              type="button"
-              onClick={() => onOpenPreview(study)}
-              className="cs-view-btn"
-            >
-              <span>LAUNCH LIVE PREVIEW</span>
-              <span className="cs-view-icon-box">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7" />
-                  <polyline points="7 7 17 7 17 17" />
-                </svg>
-              </span>
-            </button>
-          ) : (
-            <Link href="/#contact" className="cs-view-btn">
-              <span>REQUEST SIMILAR BUILD</span>
-              <span className="cs-view-icon-box">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7" />
-                  <polyline points="7 7 17 7 17 17" />
-                </svg>
-              </span>
-            </Link>
-          )}
-        </div>
-      </div>
-
-      {/* Right Full-Visible Image Frame */}
-      <div className="cs-media-frame">
-        <img
-          src={study.images[imgIdx]}
-          alt={`${study.title} screen ${imgIdx + 1}`}
-          className="cs-media-img"
-        />
-
-        {hasMultiple && (
-          <>
-            <button
-              type="button"
-              className="cs-arrow cs-arrow-left"
-              onClick={prevImg}
-              aria-label="Previous screenshot"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="15 18 9 12 15 6" />
-              </svg>
-            </button>
-
-            <button
-              type="button"
-              className="cs-arrow cs-arrow-right"
-              onClick={nextImg}
-              aria-label="Next screenshot"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </button>
-
-            <div className="cs-dots">
-              {study.images.map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  aria-label={`Screenshot ${idx + 1}`}
-                  onClick={() => setImgIdx(idx)}
-                  className={`cs-dot ${imgIdx === idx ? "active" : ""}`}
-                />
-              ))}
-            </div>
-          </>
-        )}
-      </div>
-    </article>
-  );
-}
-
 export default function CaseStudiesPage() {
-  const [activeCategory, setActiveCategory] = useState("All Builds");
-  const [previewStudy, setPreviewStudy] = useState(null);
-
-  const filtered =
-    activeCategory === "All Builds"
-      ? CASE_STUDIES
-      : CASE_STUDIES.filter((s) => s.category === activeCategory);
-
   return (
     <>
-      <SvgSprites />
       <Navbar />
 
       <main className="cs-page">
@@ -365,7 +221,7 @@ export default function CaseStudiesPage() {
                 font-size: 13px;
                 font-weight: 500;
                 cursor: pointer;
-                transition: all 0.2s ease;
+                transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
               }
               .cs-filter-btn:hover {
                 color: #ffffff;
@@ -484,7 +340,7 @@ export default function CaseStudiesPage() {
                 align-items: center;
                 justify-content: center;
                 color: #ffffff;
-                transition: all 0.22s ease;
+                transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
               }
               .cs-view-btn:hover {
                 color: #ff4533;
@@ -634,43 +490,6 @@ export default function CaseStudiesPage() {
                 background: #ff5a4a;
               }
 
-              /* Modal */
-              .cs-modal-backdrop {
-                position: fixed;
-                inset: 0;
-                z-index: 9999;
-                background: rgba(0, 0, 0, 0.86);
-                backdrop-filter: blur(10px);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                padding: 24px;
-              }
-              .cs-modal-box {
-                width: 100%;
-                max-width: 1120px;
-                height: 82vh;
-                background: #0c0c0e;
-                border: 1px solid rgba(255, 255, 255, 0.14);
-                border-radius: 20px;
-                overflow: hidden;
-                display: flex;
-                flex-direction: column;
-              }
-              .cs-modal-top {
-                padding: 14px 20px;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-              }
-              .cs-modal-iframe {
-                flex: 1;
-                width: 100%;
-                border: none;
-                background: #ffffff;
-              }
-
               @media (max-width: 960px) {
                 .cs-card {
                   grid-template-columns: 1fr;
@@ -794,7 +613,6 @@ export default function CaseStudiesPage() {
           }}
         />
 
-        {/* Hero-Style Spinning Orb Behind Top Header */}
         <div
           className="glow-box cs-hero-orb"
           style={{
@@ -805,13 +623,13 @@ export default function CaseStudiesPage() {
             opacity: 0.36,
             zIndex: 0,
           }}
+          aria-hidden="true"
         >
           <div className="glow-layer glow-1"></div>
           <div className="glow-layer glow-2"></div>
         </div>
 
         <div className="cs-container" style={{ position: "relative", zIndex: 2 }}>
-          {/* Header */}
           <div className="cs-hero">
             <span className="badge">SELECTED CASE STUDIES</span>
             <h1 className="cs-h1">
@@ -823,32 +641,8 @@ export default function CaseStudiesPage() {
             </p>
           </div>
 
-          {/* Category Filters */}
-          <div className="cs-filters">
-            {CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setActiveCategory(cat)}
-                className={`cs-filter-btn ${activeCategory === cat ? "active" : ""}`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+          <CaseStudiesExplorer studies={CASE_STUDIES} />
 
-          {/* Case Study List */}
-          <div className="cs-list">
-            {filtered.map((study) => (
-              <CaseStudyCard
-                key={study.id}
-                study={study}
-                onOpenPreview={setPreviewStudy}
-              />
-            ))}
-          </div>
-
-          {/* Bottom Orb CTA */}
           <section className="cs-cta-box">
             <div className="cs-cta-inner">
               <h3>
@@ -856,74 +650,22 @@ export default function CaseStudiesPage() {
                 <span className="serif-italic">Your Agency Brand?</span>
               </h3>
               <p>
-                Book a quick 30-minute partner intro with Faizan &amp; Talha. We&apos;ll share our flat  rate sheet and scope your first risk-free staging build.
+                Book a quick 30-minute partner intro with Faizan &amp; Talha. We&apos;ll share our flat rate sheet and scope your first risk-free staging build.
               </p>
               <Link href="/book" className="cs-cta-btn">
                 <span>Book a 30-Minute Partner Call</span>
-                <span>→</span>
+                <span aria-hidden="true">→</span>
               </Link>
             </div>
-            <div className="glow-box">
+            <div className="glow-box" aria-hidden="true">
               <div className="glow-layer glow-1"></div>
               <div className="glow-layer glow-2"></div>
             </div>
           </section>
         </div>
-
-        {/* Live Website Embed Modal */}
-        {previewStudy && previewStudy.embedUrl && (
-          <div
-            className="cs-modal-backdrop"
-            onClick={() => setPreviewStudy(null)}
-          >
-            <div
-              className="cs-modal-box"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="cs-modal-top">
-                <div style={{ fontSize: "14px", fontWeight: 600 }}>
-                  {previewStudy.title} - Live Preview
-                </div>
-                <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-                  <a
-                    href={previewStudy.embedUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ fontSize: "12.5px", fontWeight: 600, color: "#ff4533", textDecoration: "none" }}
-                  >
-                    Open in new tab �, 
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => setPreviewStudy(null)}
-                    style={{
-                      background: "rgba(255,255,255,0.08)",
-                      border: "none",
-                      color: "#fff",
-                      width: "28px",
-                      height: "28px",
-                      borderRadius: "8px",
-                      cursor: "pointer",
-                    }}
-                    aria-label="Close preview"
-                  >
-                    ✕
-                  </button>
-                </div>
-              </div>
-              <iframe
-                src={previewStudy.embedUrl}
-                title={previewStudy.title}
-                className="cs-modal-iframe"
-                loading="lazy"
-              />
-            </div>
-          </div>
-        )}
       </main>
 
       <Footer />
-      <ChatWidget />
     </>
   );
 }

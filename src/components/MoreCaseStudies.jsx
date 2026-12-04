@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import CTA from "./CTA";
 
 const CLIENT_CASE_STUDIES = [
@@ -76,11 +73,9 @@ const CONCEPT_INTERFACES = [
   },
 ];
 
-export default function MoreCaseStudies() {
-  const pathname = usePathname() || "";
-
-  const otherClients = CLIENT_CASE_STUDIES.filter((c) => c.slug !== pathname).slice(0, 2);
-  const concepts = CONCEPT_INTERFACES.filter((c) => c.slug !== pathname).slice(0, 3);
+export default function MoreCaseStudies({ currentSlug = "" }) {
+  const otherClients = CLIENT_CASE_STUDIES.filter((c) => c.slug !== currentSlug).slice(0, 2);
+  const concepts = CONCEPT_INTERFACES.filter((c) => c.slug !== currentSlug).slice(0, 3);
 
   return (
     <section className="mcs-section">
@@ -168,7 +163,6 @@ export default function MoreCaseStudies() {
               gap: 14px;
               text-decoration: none;
               color: inherit;
-              group: true;
             }
             .mcs-thumb-wrap {
               width: 100%;
@@ -328,7 +322,10 @@ export default function MoreCaseStudies() {
                   src={study.image}
                   alt={study.title}
                   className="mcs-thumb"
+                  width={640}
+                  height={400}
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div className="mcs-client-foot">
@@ -365,7 +362,10 @@ export default function MoreCaseStudies() {
                   src={item.image}
                   alt={item.title}
                   className="mcs-thumb"
+                  width={480}
+                  height={300}
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
               <div className="mcs-concept-body">

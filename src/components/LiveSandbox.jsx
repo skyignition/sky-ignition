@@ -1,27 +1,31 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
+import {
+  VoiceTray,
+  SolarTray,
+  AestheticsTray,
+  GuardrailTray,
+} from "./LiveSandboxTrays";
+
+function ArrowIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M5 12h14" />
+      <path d="m12 5 7 7-7 7" />
+    </svg>
+  );
+}
 
 export default function LiveSandbox() {
-  const [voiceActive, setVoiceActive] = useState(true);
-  const [solarKw, setSolarKw] = useState(8.4);
-  const [selectedSlot, setSelectedSlot] = useState("2:00 PM");
-  const [guardrailPhase, setGuardrailPhase] = useState("sandboxed"); // "sandboxed" | "inspecting" | "blocked"
-
-  const solarPrice = Math.round((solarKw * 2952.38) / 100) * 100;
-  const solarPct = ((solarKw - 4.0) / (16.0 - 4.0)) * 100;
-
-  const runGuardrailTest = () => {
-    if (guardrailPhase !== "sandboxed") return;
-    setGuardrailPhase("inspecting");
-    setTimeout(() => {
-      setGuardrailPhase("blocked");
-      setTimeout(() => {
-        setGuardrailPhase("sandboxed");
-      }, 1800);
-    }, 650);
-  };
 
   return (
     <section id="sandbox" className="sandbox-section">
@@ -135,46 +139,6 @@ export default function LiveSandbox() {
           display: flex;
           flex-direction: column;
           justify-content: center;
-        }
-        .ls-tray-top {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 10px;
-        }
-        .ls-status-badge {
-          display: inline-flex;
-          align-items: center;
-          gap: 7px;
-          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-          font-size: 10.5px;
-          font-weight: 600;
-          letter-spacing: 0.05em;
-          text-transform: uppercase;
-          color: var(--accent);
-          background: rgba(8, 9, 13, 0.85);
-          border: 1px solid var(--accent-border);
-          padding: 4px 10px;
-          border-radius: 999px;
-        }
-        .ls-status-dot {
-          width: 6px;
-          height: 6px;
-          border-radius: 50%;
-          background: var(--accent);
-          box-shadow: 0 0 8px var(--accent);
-        }
-        .ls-status-dot.pulsing {
-          animation: lsPulseDot 1.8s ease-in-out infinite;
-        }
-        @keyframes lsPulseDot {
-          0%, 100% { opacity: 1; transform: scale(1); }
-          50% { opacity: 0.35; transform: scale(0.8); }
-        }
-        .ls-tray-hint {
-          font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-          font-size: 10.5px;
-          color: rgba(255, 255, 255, 0.45);
         }
 
         /* Widget 01: Interactive Voice Waveform */
@@ -428,33 +392,7 @@ export default function LiveSandbox() {
         <div className="ls-bento-grid">
           {/* Card 01: Sky Commerce CRM & Voice AI (7 cols) */}
           <article className="ls-bento-card ls-span-7 ls-theme-voice">
-            <div className="ls-tray">
-              <div
-                className={`ls-voice-stage ${voiceActive ? "is-active" : ""}`}
-                role="button"
-                tabIndex={0}
-                aria-label="Toggle live voice waveform"
-                onClick={() => setVoiceActive((v) => !v)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setVoiceActive((v) => !v);
-                  }
-                }}
-              >
-                <span className="ls-wave-bar" style={{ "--h": "10px", "--d": "0.00s" }} />
-                <span className="ls-wave-bar" style={{ "--h": "18px", "--d": "0.12s" }} />
-                <span className="ls-wave-bar" style={{ "--h": "28px", "--d": "0.24s" }} />
-                <span className="ls-wave-bar" style={{ "--h": "16px", "--d": "0.08s" }} />
-                <span className="ls-wave-bar" style={{ "--h": "32px", "--d": "0.30s" }} />
-                <span className="ls-wave-bar" style={{ "--h": "22px", "--d": "0.18s" }} />
-                <span className="ls-wave-bar" style={{ "--h": "34px", "--d": "0.05s" }} />
-                <span className="ls-wave-bar" style={{ "--h": "20px", "--d": "0.28s" }} />
-                <span className="ls-wave-bar" style={{ "--h": "26px", "--d": "0.14s" }} />
-                <span className="ls-wave-bar" style={{ "--h": "14px", "--d": "0.22s" }} />
-                <span className="ls-wave-bar" style={{ "--h": "10px", "--d": "0.10s" }} />
-              </div>
-            </div>
+            <VoiceTray />
 
             <div className="ls-card-body">
               <h3 className="ls-title">Sky Commerce CRM &amp; Voice AI</h3>
@@ -467,39 +405,14 @@ export default function LiveSandbox() {
             <Link href="/demos/ecommerce-crm-ai" className="ls-card-footer">
               <span className="ls-cta-text">Try Voice Demo</span>
               <span className="ls-cta-circle" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
-                </svg>
+                <ArrowIcon />
               </span>
             </Link>
           </article>
 
           {/* Card 02: Solar & Remodeling (5 cols) */}
           <article className="ls-bento-card ls-span-5 ls-theme-solar">
-            <div className="ls-tray">
-              <div className="ls-solar-panel">
-                <div className="ls-solar-readout">
-                  <span className="ls-solar-lbl">Est. System Output</span>
-                  <span className="ls-solar-val">
-                    {solarKw.toFixed(1)} kW Array · ${solarPrice.toLocaleString()}
-                  </span>
-                </div>
-                <input
-                  type="range"
-                  className="ls-solar-slider"
-                  min="4.0"
-                  max="16.0"
-                  step="0.2"
-                  value={solarKw}
-                  onChange={(e) => setSolarKw(parseFloat(e.target.value))}
-                  aria-label="Estimated solar array output in kilowatts"
-                  style={{
-                    background: `linear-gradient(to right, var(--accent) 0%, var(--accent) ${solarPct}%, rgba(255,255,255,0.12) ${solarPct}%, rgba(255,255,255,0.12) 100%)`,
-                  }}
-                />
-              </div>
-            </div>
+            <SolarTray />
 
             <div className="ls-card-body">
               <h3 className="ls-title">Solar &amp; Remodeling</h3>
@@ -512,31 +425,14 @@ export default function LiveSandbox() {
             <Link href="/demos/solar-estimator" className="ls-card-footer">
               <span className="ls-cta-text">Try Quote Demo</span>
               <span className="ls-cta-circle" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
-                </svg>
+                <ArrowIcon />
               </span>
             </Link>
           </article>
 
           {/* Card 03: Aesthetics & Clinic (5 cols) */}
           <article className="ls-bento-card ls-span-5 ls-theme-clinic">
-            <div className="ls-tray">
-              <div className="ls-slot-grid" role="group" aria-label="Available appointment slots">
-                {["10:30 AM", "2:00 PM", "4:15 PM"].map((slot) => (
-                  <button
-                    key={slot}
-                    type="button"
-                    onClick={() => setSelectedSlot(slot)}
-                    className={`ls-slot-btn ${selectedSlot === slot ? "is-selected" : ""}`}
-                    aria-pressed={selectedSlot === slot}
-                  >
-                    {slot}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <AestheticsTray />
 
             <div className="ls-card-body">
               <h3 className="ls-title">Aesthetics &amp; Clinic</h3>
@@ -549,50 +445,14 @@ export default function LiveSandbox() {
             <Link href="/demos/aesthetics-clinic" className="ls-card-footer">
               <span className="ls-cta-text">Try Booking Demo</span>
               <span className="ls-cta-circle" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
-                </svg>
+                <ArrowIcon />
               </span>
             </Link>
           </article>
 
           {/* Card 04: Secure AI Scope Assistant (7 cols) */}
           <article className="ls-bento-card ls-span-7 ls-theme-security">
-            <div className="ls-tray">
-              <div
-                className="ls-guard-bar"
-                role="button"
-                tabIndex={0}
-                aria-label="Run prompt injection test"
-                onClick={runGuardrailTest}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    runGuardrailTest();
-                  }
-                }}
-              >
-                <div className="ls-guard-left">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                    <path d="m9 12 2 2 4-4" />
-                  </svg>
-                  <span>
-                    {guardrailPhase === "inspecting"
-                      ? "Testing prompt payload..."
-                      : "Injection Filter"}
-                  </span>
-                </div>
-                <span className="ls-guard-state">
-                  {guardrailPhase === "inspecting"
-                    ? "Inspecting"
-                    : guardrailPhase === "blocked"
-                    ? "Blocked · 0 Leaks"
-                    : "Sandboxed"}
-                </span>
-              </div>
-            </div>
+            <GuardrailTray />
 
             <div className="ls-card-body">
               <h3 className="ls-title">Secure AI Scope Assistant</h3>
@@ -605,10 +465,7 @@ export default function LiveSandbox() {
             <Link href="/demos/hardened-ai" className="ls-card-footer">
               <span className="ls-cta-text">Try Security Demo</span>
               <span className="ls-cta-circle" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
-                </svg>
+                <ArrowIcon />
               </span>
             </Link>
           </article>

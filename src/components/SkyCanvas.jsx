@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { memo, useEffect, useRef } from "react";
 
-export default function SkyCanvas() {
+function SkyCanvas() {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -11,56 +11,56 @@ export default function SkyCanvas() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let w = (canvas.width = canvas.parentElement?.offsetWidth || window.innerWidth);
-    let h = (canvas.height = canvas.parentElement?.offsetHeight || window.innerHeight);
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    function resize() {
-      if (!canvas) return;
-      w = canvas.width = canvas.parentElement?.offsetWidth || window.innerWidth;
-      h = canvas.height = canvas.parentElement?.offsetHeight || window.innerHeight;
-    }
+    let w = 0;
+    let h = 0;
+    let dpr = 1;
 
-    window.addEventListener("resize", resize);
+    const measure = () => {
+      const parent = canvas.parentElement;
+      const nextW = parent?.offsetWidth || window.innerWidth;
+      const nextH = parent?.offsetHeight || window.innerHeight;
+      const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+      return { nextW, nextH, nextDpr };
+    };
 
-    // Subtle monochrome celestial stars (doubled count with Poisson-like minimum distance spacing)
+    const initSize = measure();
+    w = initSize.nextW;
+    h = initSize.nextH;
+    dpr = initSize.nextDpr;
+    canvas.width = Math.max(1, Math.round(w * dpr));
+    canvas.height = Math.max(1, Math.round(h * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // O(N) jittered grid star distribution (avoids O(N^2) rejection loop)
+    const targetStars = w < 640 ? 96 : 180;
+    const aspect = Math.max(0.5, w / Math.max(h, 1));
+    const cols = Math.max(6, Math.round(Math.sqrt(targetStars * aspect)));
+    const rows = Math.max(4, Math.ceil(targetStars / cols));
+    const cellW = w / cols;
+    const cellH = h / rows;
+
     const stars = [];
-    const STAR_COUNT = 180;
-    const MIN_DISTANCE = 38;
-    const maxAttempts = 50;
-
-    for (let i = 0; i < STAR_COUNT; i++) {
-      let x, y, tooClose;
-      let attempts = 0;
-
-      do {
-        x = Math.random() * w;
-        y = Math.random() * h;
-        tooClose = false;
-
-        for (let j = 0; j < stars.length; j++) {
-          const dx = stars[j].x - x;
-          const dy = stars[j].y - y;
-          if (dx * dx + dy * dy < MIN_DISTANCE * MIN_DISTANCE) {
-            tooClose = true;
-            break;
-          }
-        }
-        attempts++;
-      } while (tooClose && attempts < maxAttempts);
-
-      stars.push({
-        x: x,
-        y: y,
-        r: Math.random() * 1.05 + 0.35,
-        alpha: Math.random() * 0.6 + 0.15,
-        speed: Math.random() * 0.015 + 0.005,
-        dir: Math.random() < 0.5 ? 1 : -1,
-      });
+    for (let row = 0; row < rows && stars.length < targetStars; row++) {
+      for (let col = 0; col < cols && stars.length < targetStars; col++) {
+        const x = (col + 0.15 + Math.random() * 0.7) * cellW;
+        const y = (row + 0.15 + Math.random() * 0.7) * cellH;
+        stars.push({
+          x,
+          y,
+          r: Math.random() * 1.05 + 0.35,
+          alpha: Math.random() * 0.6 + 0.15,
+          speed: Math.random() * 0.015 + 0.005,
+          dir: Math.random() < 0.5 ? 1 : -1,
+        });
+      }
     }
 
-    // Occasional subtle warm ignition ember drifting gently from bottom
+    const EMBER_COUNT = w < 640 ? 12 : 18;
     const embers = [];
-    const EMBER_COUNT = 18;
     for (let i = 0; i < EMBER_COUNT; i++) {
       embers.push({
         x: Math.random() * w,
@@ -72,73 +72,151 @@ export default function SkyCanvas() {
       });
     }
 
-    // Elegant, non-distracting celestial shooting stars (restored original leftward trajectory)
     const shootingStars = [];
     const MAX_SHOOTING_STARS = 1;
 
     function spawnShootingStar() {
-      const speedX = -(Math.random() * 1.5 + 2.5); // Calm, gentle glide
+      const speedX = -(Math.random() * 1.5 + 2.5);
       const speedY = Math.random() * 1.0 + 1.2;
-      const length = Math.random() * 90 + 120; // Elegant length, balanced visibility
-
+      const normV = Math.hypot(speedX, speedY);
       shootingStars.push({
-        x: Math.random() * (w * 0.6) + w * 0.35, // Start upper right / center
+        x: Math.random() * (w * 0.6) + w * 0.35,
         y: Math.random() * (h * 0.28) + 15,
         vx: speedX,
         vy: speedY,
-        length: length,
+        dirX: speedX / normV,
+        dirY: speedY / normV,
+        length: Math.random() * 90 + 120,
         progress: 0,
         maxLife: Math.random() * 65 + 75,
         headRadius: 1.0,
       });
     }
 
-    const intervalId = setInterval(() => {
-      if (shootingStars.length < MAX_SHOOTING_STARS && Math.random() < 0.75) {
-        spawnShootingStar();
+    function drawStaticFrame() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#ffffff";
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        ctx.globalAlpha = s.alpha;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
       }
-    }, 7500);
+      ctx.fillStyle = "#ff6e50";
+      for (let i = 0; i < embers.length; i++) {
+        const e = embers[i];
+        ctx.globalAlpha = e.alpha;
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
 
-    const timeoutId = setTimeout(spawnShootingStar, 2000);
+    let resizeRaf = 0;
+    const handleResize = () => {
+      if (resizeRaf) return;
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = 0;
+        const { nextW, nextH, nextDpr } = measure();
+        if (nextW === w && nextH === h && nextDpr === dpr) return;
+        const scaleX = w > 0 ? nextW / w : 1;
+        const scaleY = h > 0 ? nextH / h : 1;
+        for (let i = 0; i < stars.length; i++) {
+          stars[i].x *= scaleX;
+          stars[i].y *= scaleY;
+        }
+        for (let i = 0; i < embers.length; i++) {
+          embers[i].x *= scaleX;
+          embers[i].y *= scaleY;
+        }
+        w = nextW;
+        h = nextH;
+        dpr = nextDpr;
+        canvas.width = Math.max(1, Math.round(w * dpr));
+        canvas.height = Math.max(1, Math.round(h * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (prefersReducedMotion) drawStaticFrame();
+      });
+    };
 
-    let animationFrameId;
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(handleResize) : null;
+    if (resizeObserver && canvas.parentElement) {
+      resizeObserver.observe(canvas.parentElement);
+    } else {
+      window.addEventListener("resize", handleResize, { passive: true });
+    }
 
-    function loop() {
+    if (prefersReducedMotion) {
+      drawStaticFrame();
+      return () => {
+        if (resizeRaf) cancelAnimationFrame(resizeRaf);
+        if (resizeObserver) resizeObserver.disconnect();
+        else window.removeEventListener("resize", handleResize);
+      };
+    }
+
+    let isInView = true;
+    let isTabVisible = !document.hidden;
+    let animationFrameId = 0;
+    let lastTime = 0;
+
+    function loop(now) {
+      if (!isInView || !isTabVisible) {
+        animationFrameId = 0;
+        lastTime = 0;
+        return;
+      }
+
+      const dt = lastTime ? Math.min(now - lastTime, 50) : 16.6667;
+      lastTime = now;
+      const step = dt / 16.6667;
+
       ctx.clearRect(0, 0, w, h);
 
-      // Draw subtle stars
-      for (let s of stars) {
-        s.alpha += s.speed * s.dir;
-        if (s.alpha > 0.75 || s.alpha < 0.1) s.dir = -s.dir;
-
-        ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
+      ctx.fillStyle = "#ffffff";
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        s.alpha += s.speed * s.dir * step;
+        if (s.alpha > 0.75) {
+          s.alpha = 0.75;
+          s.dir = -1;
+        } else if (s.alpha < 0.1) {
+          s.alpha = 0.1;
+          s.dir = 1;
+        }
+        ctx.globalAlpha = s.alpha;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Draw subtle warm embers (monochrome amber/coral, low opacity)
-      for (let e of embers) {
-        e.y += e.vy;
-        e.x += e.vx;
+      ctx.fillStyle = "#ff6e50";
+      for (let i = 0; i < embers.length; i++) {
+        const e = embers[i];
+        e.y += e.vy * step;
+        e.x += e.vx * step;
 
         if (e.y < 0) {
           e.y = h + Math.random() * 20;
           e.x = Math.random() * w;
         }
 
-        ctx.fillStyle = `rgba(255, 110, 80, ${e.alpha})`;
+        ctx.globalAlpha = e.alpha;
         ctx.beginPath();
         ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // Draw Elegant, Non-Distracting Shooting Star (Original Leftward Trajectory)
+      ctx.globalAlpha = 1;
+
       for (let i = shootingStars.length - 1; i >= 0; i--) {
         const star = shootingStars[i];
-        star.x += star.vx;
-        star.y += star.vy;
-        star.progress += 1;
+        star.x += star.vx * step;
+        star.y += star.vy * step;
+        star.progress += step;
 
         const lifeRatio = star.progress / star.maxLife;
         let opacity = 0;
@@ -147,15 +225,11 @@ export default function SkyCanvas() {
         } else if (lifeRatio < 0.65) {
           opacity = 0.65;
         } else {
-          opacity = ((1.0 - lifeRatio) / 0.35) * 0.65;
+          opacity = Math.max(0, ((1.0 - lifeRatio) / 0.35) * 0.65);
         }
 
-        const normV = Math.hypot(star.vx, star.vy);
-        const dirX = star.vx / normV;
-        const dirY = star.vy / normV;
-
-        const tailX = star.x - dirX * star.length;
-        const tailY = star.y - dirY * star.length;
+        const tailX = star.x - star.dirX * star.length;
+        const tailY = star.y - star.dirY * star.length;
 
         const grad = ctx.createLinearGradient(star.x, star.y, tailX, tailY);
         grad.addColorStop(0, `rgba(255, 255, 255, ${opacity})`);
@@ -170,11 +244,12 @@ export default function SkyCanvas() {
         ctx.lineTo(tailX, tailY);
         ctx.stroke();
 
-        // Subtle soft head
-        ctx.fillStyle = `rgba(255, 255, 255, ${opacity * 0.9})`;
+        ctx.fillStyle = "#ffffff";
+        ctx.globalAlpha = opacity * 0.9;
         ctx.beginPath();
         ctx.arc(star.x, star.y, star.headRadius, 0, Math.PI * 2);
         ctx.fill();
+        ctx.globalAlpha = 1;
 
         if (star.progress >= star.maxLife || star.x < -100 || star.y > h + 100) {
           shootingStars.splice(i, 1);
@@ -184,19 +259,68 @@ export default function SkyCanvas() {
       animationFrameId = requestAnimationFrame(loop);
     }
 
-    loop();
+    const startLoop = () => {
+      if (!animationFrameId && isInView && isTabVisible) {
+        lastTime = 0;
+        animationFrameId = requestAnimationFrame(loop);
+      }
+    };
+
+    const stopLoop = () => {
+      if (animationFrameId) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = 0;
+      }
+    };
+
+    const intersectionObserver =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            ([entry]) => {
+              isInView = entry.isIntersecting;
+              if (isInView) startLoop();
+              else stopLoop();
+            },
+            { threshold: 0 }
+          )
+        : null;
+    if (intersectionObserver) intersectionObserver.observe(canvas);
+
+    const handleVisibility = () => {
+      isTabVisible = !document.hidden;
+      if (isTabVisible) startLoop();
+      else stopLoop();
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+
+    const intervalId = setInterval(() => {
+      if (isInView && isTabVisible && shootingStars.length < MAX_SHOOTING_STARS && Math.random() < 0.75) {
+        spawnShootingStar();
+      }
+    }, 7500);
+
+    const timeoutId = setTimeout(() => {
+      if (isInView && isTabVisible) spawnShootingStar();
+    }, 2000);
+
+    startLoop();
 
     return () => {
-      window.removeEventListener("resize", resize);
+      stopLoop();
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      if (resizeObserver) resizeObserver.disconnect();
+      else window.removeEventListener("resize", handleResize);
+      if (intersectionObserver) intersectionObserver.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibility);
       clearInterval(intervalId);
       clearTimeout(timeoutId);
-      cancelAnimationFrame(animationFrameId);
     };
   }, []);
 
   return (
     <canvas
       ref={canvasRef}
+      aria-hidden="true"
       style={{
         position: "absolute",
         inset: 0,
@@ -208,3 +332,5 @@ export default function SkyCanvas() {
     />
   );
 }
+
+export default memo(SkyCanvas);

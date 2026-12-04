@@ -1,5 +1,4 @@
-export default function Marquee() {
-  const techLogos = [
+const TECH_LOGOS = [
     {
       name: "Next.js",
       svg: (
@@ -260,6 +259,7 @@ export default function Marquee() {
     },
   ];
 
+export default function Marquee() {
   return (
     <div className="marquee-sec">
       <style
@@ -319,22 +319,26 @@ export default function Marquee() {
                 font-size: 15px !important;
               }
             }
+            @media (prefers-reduced-motion: reduce) {
+              .marquee-track {
+                animation: none !important;
+              }
+            }
           `,
         }}
       />
       <p className="marquee-title">Built With Modern Production Tech</p>
       <div className="marquee-mask">
         <div className="marquee-track">
-          {techLogos.map((tech, idx) => (
-            <div key={`tech-1-${idx}`} className="marquee-logo-item" title={tech.name}>
-              {tech.svg}
+          {TECH_LOGOS.map((tech) => (
+            <div key={tech.name} className="marquee-logo-item" title={tech.name}>
+              <span aria-hidden="true" style={{ display: "inline-flex" }}>{tech.svg}</span>
               <span className="marquee-logo-label">{tech.name}</span>
             </div>
           ))}
-          {/* Duplicate set for endless smooth loop */}
-          {techLogos.map((tech, idx) => (
-            <div key={`tech-2-${idx}`} className="marquee-logo-item" title={tech.name}>
-              {tech.svg}
+          {TECH_LOGOS.map((tech) => (
+            <div key={`${tech.name}-dup`} className="marquee-logo-item" title={tech.name} aria-hidden="true">
+              <span style={{ display: "inline-flex" }}>{tech.svg}</span>
               <span className="marquee-logo-label">{tech.name}</span>
             </div>
           ))}

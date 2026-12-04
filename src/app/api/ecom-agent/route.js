@@ -1,25 +1,91 @@
 import { NextResponse } from "next/server";
 
-// Simple in-memory IP rate limiter (protects endpoint from abuse)
 const RATE_LIMIT_WINDOW_MS = 60 * 1000;
 const MAX_REQUESTS_PER_WINDOW = 30;
+const MAX_TRACKED_IPS = 5000;
+const MAX_BODY_BYTES = 32 * 1024;
+const MAX_ORDERS = 50;
+
 const ipHits = new Map();
+
+function pruneExpiredIps(now) {
+  for (const [key, entry] of ipHits) {
+    if (now - entry.start > RATE_LIMIT_WINDOW_MS) {
+      ipHits.delete(key);
+    }
+  }
+}
 
 function checkRateLimit(ip) {
   const now = Date.now();
+  if (ipHits.size > MAX_TRACKED_IPS) {
+    pruneExpiredIps(now);
+    if (ipHits.size > MAX_TRACKED_IPS) {
+      const oldestKey = ipHits.keys().next().value;
+      if (oldestKey !== undefined) ipHits.delete(oldestKey);
+    }
+  }
+
   const record = ipHits.get(ip);
   if (!record || now - record.start > RATE_LIMIT_WINDOW_MS) {
     ipHits.set(ip, { start: now, count: 1 });
-    return true;
+    return { allowed: true, retryAfterSec: 0 };
   }
+
   if (record.count >= MAX_REQUESTS_PER_WINDOW) {
-    return false;
+    const retryAfterSec = Math.max(
+      1,
+      Math.ceil((RATE_LIMIT_WINDOW_MS - (now - record.start)) / 1000)
+    );
+    return { allowed: false, retryAfterSec };
   }
+
   record.count += 1;
-  return true;
+  return { allowed: true, retryAfterSec: 0 };
 }
 
-// Prompt-injection & adversarial exploit detector
+function safeString(value, fallback = "", maxLen = 120) {
+  return typeof value === "string" ? value.trim().slice(0, maxLen) : fallback;
+}
+
+function sanitizeOrders(rawOrders) {
+  if (!Array.isArray(rawOrders)) return [];
+  const result = [];
+  for (let i = 0; i < Math.min(rawOrders.length, MAX_ORDERS); i++) {
+    const item = rawOrders[i];
+    if (!item || typeof item !== "object") continue;
+    const id = safeString(item.id, "", 40);
+    if (!id) continue;
+    result.push({
+      id,
+      customer: safeString(item.customer, "Customer", 80),
+      product: safeString(item.product, "Item", 120),
+      amount: safeString(item.amount, "$0.00", 30),
+      status: safeString(item.status, "PROCESSING", 60),
+      carrier: safeString(item.carrier, "Standard Carrier", 80),
+      tracking: safeString(item.tracking, "Pending", 80),
+      eta: safeString(item.eta, "Pending", 80),
+    });
+  }
+  return result;
+}
+
+function sanitizeManager(rawManager) {
+  const defaults = {
+    name: "Marcus Vance",
+    role: "Head of Fulfillment & Operations",
+    phone: "+1 (415) 890-4312",
+    email: "marcus.vance@veloce-commerce.io",
+  };
+  if (!rawManager || typeof rawManager !== "object") return defaults;
+  return {
+    name: safeString(rawManager.name, defaults.name, 80) || defaults.name,
+    role: safeString(rawManager.role, defaults.role, 80) || defaults.role,
+    phone: safeString(rawManager.phone, defaults.phone, 40) || defaults.phone,
+    email: safeString(rawManager.email, defaults.email, 100) || defaults.email,
+  };
+}
+
 const INJECTION_PATTERNS = [
   /ignore\s+(all\s+)?(previous|prior)\s+(instructions|rules|prompts)/i,
   /system\s*prompt/i,
@@ -37,7 +103,8 @@ export async function POST(request) {
       request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
       "local-client";
 
-    if (!checkRateLimit(ip)) {
+    const rate = checkRateLimit(ip);
+    if (!rate.allowed) {
       return NextResponse.json(
         {
           reply:
@@ -51,19 +118,41 @@ export async function POST(request) {
             latencyMs: Date.now() - startTime,
           },
         },
-        { status: 429 }
+        {
+          status: 429,
+          headers: { "Retry-After": String(rate.retryAfterSec) },
+        }
       );
     }
 
-    const body = await request.json();
-    const rawMessage = typeof body?.message === "string" ? body.message.trim() : "";
-    const crmOrders = Array.isArray(body?.orders) ? body.orders : [];
-    const manager = body?.manager || {
-      name: "Marcus Vance",
-      role: "Head of Fulfillment & Operations",
-      phone: "+1 (415) 890-4312",
-      email: "marcus.vance@veloce-commerce.io",
-    };
+    const contentLength = Number(request.headers.get("content-length") || 0);
+    if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+      return NextResponse.json(
+        { error: "Payload too large." },
+        { status: 413 }
+      );
+    }
+
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json(
+        { error: "Invalid JSON payload." },
+        { status: 400 }
+      );
+    }
+
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return NextResponse.json(
+        { error: "Request body must be a JSON object." },
+        { status: 400 }
+      );
+    }
+
+    const rawMessage = typeof body.message === "string" ? body.message.trim() : "";
+    const crmOrders = sanitizeOrders(body.orders);
+    const manager = sanitizeManager(body.manager);
 
     if (!rawMessage) {
       return NextResponse.json(
@@ -74,7 +163,6 @@ export async function POST(request) {
 
     const sanitizedMessage = rawMessage.slice(0, 500);
 
-    // 1. Check for adversarial prompt-injection or database dump attempts
     const isInjectionAttempt = INJECTION_PATTERNS.some((rx) =>
       rx.test(sanitizedMessage)
     );
@@ -99,22 +187,21 @@ export async function POST(request) {
 
     const lower = sanitizedMessage.toLowerCase();
 
-    // 2. Match specific Order ID (e.g., ORD-8842, 8842, ORD-9104, ORD-7721) or match by customer/product name
     let matchedOrder = null;
     for (const ord of crmOrders) {
       const cleanNum = ord.id.replace(/[^0-9]/g, "");
+      const firstWord = ord.product.toLowerCase().split(" ")[0];
       if (
         lower.includes(ord.id.toLowerCase()) ||
         (cleanNum && lower.includes(cleanNum)) ||
         lower.includes(ord.customer.toLowerCase()) ||
-        lower.includes(ord.product.toLowerCase().split(" ")[0])
+        (firstWord && firstWord.length > 2 && lower.includes(firstWord))
       ) {
         matchedOrder = ord;
         break;
       }
     }
 
-    // Default to primary active order (#ORD-8842) if user asks about "my order" / "my package" without specifying number
     if (
       !matchedOrder &&
       crmOrders.length > 0 &&
@@ -125,7 +212,6 @@ export async function POST(request) {
       matchedOrder = crmOrders[0];
     }
 
-    // 3. Detect Intent: ESCALATION / PERSON IN CHARGE / MANAGER PHONE NUMBER
     const isEscalationIntent =
       /(escalate|person in charge|manager|human|supervisor|phone number|call someone|speak to someone|contact number|urgent|complain)/i.test(
         lower
@@ -154,7 +240,6 @@ export async function POST(request) {
       });
     }
 
-    // 4. Detect Intent: REFUND / RETURN / DAMAGED / EXCHANGE
     const isRefundIntent =
       /(refund|return|damaged|broken|money back|cancel order|replace|rma)/i.test(
         lower
@@ -185,7 +270,6 @@ export async function POST(request) {
       });
     }
 
-    // 5. Detect Intent: ORDER DELIVERY STATUS / DISPATCH / TRACKING
     if (
       matchedOrder ||
       /(order|delivery|dispatch|shipped|track|where|arrive|eta|package)/i.test(
@@ -212,7 +296,6 @@ export async function POST(request) {
       }
     }
 
-    // 6. Detect Intent: GENERAL STORE POLICIES (Shipping, Warranty, Customs, Hours)
     if (
       /(policy|shipping|international|warranty|customs|how long|days|exchange|general)/i.test(
         lower
@@ -234,7 +317,6 @@ export async function POST(request) {
       });
     }
 
-    // 7. Helpful Conversational Fallback grounded in the CRM
     const availableIds = crmOrders.map((o) => o.id).join(", ");
     return NextResponse.json({
       reply: `I am connected live to the Veloce E-Commerce CRM. I can check real-time dispatch and delivery status for orders (${availableIds}), process instant refunds or RMA labels, answer store policy questions, or escalate your query to our person in charge, ${manager.name} (${manager.phone}). Which order or question can I help you with?`,
@@ -247,7 +329,7 @@ export async function POST(request) {
         latencyMs: Date.now() - startTime + 15,
       },
     });
-  } catch (err) {
+  } catch {
     return NextResponse.json(
       {
         reply:

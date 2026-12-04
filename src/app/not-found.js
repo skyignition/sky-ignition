@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { SvgSprites, Navbar, Footer } from "@/components";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 export const metadata = {
   title: "404 - Page Not Found | Sky Ignition Labs",
@@ -8,7 +9,6 @@ export const metadata = {
 export default function NotFound() {
   return (
     <>
-      <SvgSprites />
       <Navbar />
       <main
         style={{

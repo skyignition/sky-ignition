@@ -67,7 +67,7 @@ export default function CTA() {
             Have a client project in mind that goes <span className="serif">beyond these demos?</span>
           </h2>
           <p className="subtext">
-            Send your brief and we&apos;ll reply within 24 hours with a clear technical plan, timeline, and flat white-label quote.
+            Send your brief and we&apos;ll reply within 24 hours with a clear technical plan, timeline, and flat quote.
           </p>
           <Link href="/book" className="btn btn-primary">
             Scope a project with us
