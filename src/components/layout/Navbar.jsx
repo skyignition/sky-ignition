@@ -15,6 +15,7 @@ export default function Navbar() {
   const prevPathnameRef = useRef(pathname);
 
   const isHome = pathname === "/";
+  const isAbout = pathname === "/about";
   const isServices = pathname === "/services";
   const isSecurity = pathname === "/security";
   const isCaseStudies = pathname === "/case-studies";
@@ -674,13 +675,11 @@ export default function Navbar() {
               )}
             </div>
             <Link
-              href="/#audit"
-              className="nav-capsule-link audit-link"
+              href="/about"
+              className={`nav-capsule-link ${isAbout ? "active" : ""}`}
+              aria-current={isAbout ? "page" : undefined}
             >
-              <span>Free Audit</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.9 }} aria-hidden="true" focusable="false">
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
+              About
             </Link>
           </div>
 
@@ -845,17 +844,19 @@ export default function Navbar() {
           </div>
 
           <Link
-            href="/#audit"
-            className="nav-fs-item"
+            href="/about"
+            className={`nav-fs-item ${isAbout ? "active" : ""}`}
+            aria-current={isAbout ? "page" : undefined}
             onClick={() => setIsOpen(false)}
           >
             <div className="nav-fs-left">
               <span className="nav-fs-num" aria-hidden="true">05</span>
-              <span className="nav-fs-title">
-                Free <span className="serif-italic">Audit</span>
-              </span>
+              <span className="nav-fs-title">About</span>
             </div>
-            <span className="nav-fs-badge">15-Point Check</span>
+            <svg className="nav-fs-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+              <line x1="7" y1="17" x2="17" y2="7" />
+              <polyline points="7 7 17 7 17 17" />
+            </svg>
           </Link>
         </nav>
 

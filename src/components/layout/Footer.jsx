@@ -170,7 +170,7 @@ export default function Footer() {
             <nav className="footer-col" aria-labelledby="footer-nav-heading">
               <p id="footer-nav-heading" className="footer-col-title">Navigation</p>
               <Link href="/">Home</Link>
-              <Link href="/about">About Us</Link>
+              <Link href="/about">About</Link>
               <Link href="/services">Services</Link>
               <Link href="/security">Security &amp; QA</Link>
               <Link href="/#projects">Case Studies</Link>

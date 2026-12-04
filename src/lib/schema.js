@@ -105,8 +105,14 @@ export function buildFoundersNodes() {
       "@id": `${SITE_URL}/about#faizan-khan`,
       name: "Faizan Khan",
       jobTitle: "Co-Founder, Growth & Partnerships",
-      url: "https://www.linkedin.com/in/withfaizan/",
-      sameAs: ["https://www.linkedin.com/in/withfaizan/"],
+      url: `${SITE_URL}/about`,
+      sameAs: [
+        "https://www.linkedin.com/in/withfaizan/",
+        "https://github.com/faizanbanks",
+        "https://www.instagram.com/faizanbanks/",
+        "https://www.instagram.com/faizanxcalps/",
+        "https://www.facebook.com/faizanbanks",
+      ],
       worksFor: { "@id": ORG_ID },
     },
     {
@@ -114,8 +120,13 @@ export function buildFoundersNodes() {
       "@id": `${SITE_URL}/about#talha-shaikh`,
       name: "Talha Shaikh",
       jobTitle: "Co-Founder, Head Developer & Full-Stack Engineer",
-      url: "https://www.linkedin.com/in/talha-web-dev/",
-      sameAs: ["https://www.linkedin.com/in/talha-web-dev/"],
+      url: `${SITE_URL}/about`,
+      sameAs: [
+        "https://www.linkedin.com/in/talha-web-dev",
+        "https://github.com/talhashaikh150",
+        "https://www.instagram.com/talhashaikh6606/",
+        "https://www.facebook.com/talha.shaikh.378199",
+      ],
       worksFor: { "@id": ORG_ID },
     },
   ];

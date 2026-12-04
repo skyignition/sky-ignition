@@ -12,9 +12,9 @@ import {
 } from "@/lib/schema";
 
 export const metadata = buildPageMetadata({
-  title: "About Our Engineering Team",
+  title: "About Sky Ignition Labs | Faizan Khan & Talha Shaikh | White-Label Engineering Partner",
   description:
-    "Meet Faizan Khan and Talha Shaikh, co-founders of Sky Ignition Labs—an NDA-protected white-label Next.js and AI engineering studio built for agency margins.",
+    "Meet Faizan Khan and Talha Shaikh, co-founders of Sky Ignition Labs. We are a dedicated white-label web development, AI automation, and codebase security partner for agencies worldwide.",
   path: "/about",
 });
 
@@ -25,10 +25,14 @@ const jsonLd = {
       "@type": "AboutPage",
       "@id": `${SITE_URL}/about#webpage`,
       url: `${SITE_URL}/about`,
-      name: "About Our Engineering Team | Sky Ignition Labs",
+      name: "About Sky Ignition Labs | Faizan Khan & Talha Shaikh | White-Label Engineering Partner",
       about: { "@id": ORG_ID },
     },
-    buildOrganizationNode(),
+    {
+      ...buildOrganizationNode(),
+      description:
+        "B2B white-label engineering studio built for agencies worldwide.",
+    },
     ...buildFoundersNodes(),
     buildBreadcrumbList([
       { name: "Home", path: "/" },
@@ -403,7 +407,7 @@ export default function AboutPage() {
               Great agencies lose clients for one avoidable reason: technical bottlenecks. Whether it is unreliable freelancers, missed launch deadlines, or fragile AI-generated (&quot;vibe-coded&quot;) prototypes that break in production, poor engineering puts your agency&apos;s reputation on the line.
             </p>
             <p className="about-story-p">
-              We built Sky Ignition Labs to be the behind-the-scenes technical backbone agencies can actually rely on. You own the client relationship and the strategy; we handle the architecture, security hardening, and full-stack execution.
+              We built Sky Ignition Labs to be the invisible technical backbone agencies can actually rely on. You own the client relationship and the strategy; we handle the architecture, security hardening, and full-stack execution behind the scenes.
             </p>
           </section>
 
@@ -444,15 +448,26 @@ export default function AboutPage() {
                 <p className="about-founder-bio">
                   Talha leads technical architecture, codebase security, and full-stack engineering. Specializing in modern web stacks (Next.js, React, TypeScript, Node.js, PostgreSQL, and Supabase) alongside AI agent workflows, he ensures every platform we ship is fast, maintainable, and production-ready.
                 </p>
-                <a
-                  href="https://www.linkedin.com/in/talha-web-dev/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="about-founder-link"
-                >
-                  <span>Connect with Talha on LinkedIn</span>
-                  <span aria-hidden="true">→</span>
-                </a>
+                <div style={{ display: "flex", alignItems: "center", gap: "18px", flexWrap: "wrap" }}>
+                  <a
+                    href="https://www.linkedin.com/in/talha-web-dev"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="about-founder-link"
+                  >
+                    <span>Connect with Talha on LinkedIn</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <a
+                    href="https://github.com/TalhaShaikh150"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="about-founder-link"
+                  >
+                    <span>View Talha on GitHub</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
               </article>
             </div>
           </section>
